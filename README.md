@@ -22,7 +22,7 @@ Protokolün **tek kaynağı** Baserow'daki `SYS-009` kaydıdır; bu depodaki dos
 | Klasör | İçerik |
 |---|---|
 | [`01_SYSTEM_TREE/`](01_SYSTEM_TREE/) | Ana sistem ağacı, modül → tablo haritası |
-| [`02_DATABASE_SCHEMA/`](02_DATABASE_SCHEMA/) | 44 tablonun envanteri, tablo kartları, ilişki haritası (Mermaid), tüm formüller, röntgen, etki analizi, alan sözlüğü, şema anlık görüntüleri (otomatik üretilir) |
+| [`02_DATABASE_SCHEMA/`](02_DATABASE_SCHEMA/) | 50 tablonun envanteri (2026-12-03), tablo kartları, ilişki haritası (Mermaid), tüm formüller, röntgen, etki analizi, alan sözlüğü, şema anlık görüntüleri (otomatik üretilir) |
 | [`03_BUSINESS_RULES/`](03_BUSINESS_RULES/) | İş kuralları ve hesap mantıkları (kanıtlı / karar bekleyen ayrımıyla) |
 | [`04_CHANGE_HISTORY/`](04_CHANGE_HISTORY/) | Değişiklik günlüğü, kayıt şablonu ve otomatik şema farkı (`SCHEMA_DIFFS.md`) |
 | [`05_AI_PROTOCOLS/`](05_AI_PROTOCOLS/) | SYS-009 yansıması, eksik bilgi protokolü, log arşiv kuralı, SYS ↔ Git bağlantı standardı, Git erişim kılavuzu, geliştirme isteği akışı, platform kurulum metni |

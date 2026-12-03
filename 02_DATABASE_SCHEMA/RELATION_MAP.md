@@ -1,6 +1,6 @@
 # Tablo İlişki Haritası
 
-> Otomatik üretildi (`tools/build_schema_docs.py`), kaynak: canlı şema 2026-11-08T16:01:05+03:00. Kenar etiketi = iki tablo arasındaki ilişki alanı sayısı (çift yönlü alanlar tek sayılır).
+> Otomatik üretildi (`tools/build_schema_docs.py`), kaynak: canlı şema 2026-12-03T08:29:21+03:00. Kenar etiketi = iki tablo arasındaki ilişki alanı sayısı (çift yönlü alanlar tek sayılır).
 
 ## 1. Grup düzeyinde harita
 
@@ -12,8 +12,8 @@ flowchart LR
     G04["04 Belge ve Süreç (3 tablo)"]
     G05["05 Senaryo Motoru (6 tablo)"]
     G06["06 SYS Yönetim (11 tablo)"]
-    G07["07 Eski / Referans (1 tablo)"]
     G08["08 CHAT (konu ve sohbet hafızası) (3 tablo)"]
+    G09["09 KNW (bilgi grafı ve kaynak hafızası) (7 tablo)"]
     G01 ---|11| G02
     G01 ---|6| G03
     G01 ---|13| G04
@@ -21,7 +21,6 @@ flowchart LR
     G02 ---|1| G03
     G02 ---|2| G04
     G03 ---|2| G04
-    G06 ---|1| G07
 ```
 
 ## 2. Operasyonel tablolar (grup 01-04)
@@ -152,8 +151,6 @@ flowchart LR
     T1301819["SYS-009"]
     T1301820["SYS-010"]
     T1301821["SYS-011"]
-    T620460["Table"]:::ext
-    T620460 ---|1| T1301803
     T1301798 ---|1| T1301799
     T1301798 ---|1| T1301803
     T1301799 ---|1| T1301800
@@ -215,16 +212,22 @@ Parantez içindeki sayı, o tablodan hedefe giden ilişki alanı sayısıdır. H
 | SYS-003 | SYS-002 (1), SYS-007 (1) |
 | SYS-004 | SYS-002 (1), SYS-005 (1), SYS-008 (1) |
 | SYS-005 | SYS-002 (1), SYS-004 (1), SYS-008 (1), SYS-010 (1) |
-| SYS-006 | SYS-001 (1), SYS-002 (1), SYS-008 (1), SYS-010 (1), Table (1) |
+| SYS-006 | SYS-001 (1), SYS-002 (1), SYS-008 (1), SYS-010 (1) |
 | SYS-007 | SYS-002 (1), SYS-003 (1) |
 | SYS-008 | SYS-002 (1), SYS-004 (1), SYS-005 (1), SYS-006 (1), SYS-010 (1) |
 | SYS-009 | - |
 | SYS-010 | SYS-002 (1), SYS-005 (1), SYS-006 (1), SYS-008 (1), SYS-011 (1) |
 | SYS-011 | SYS-010 (1) |
-| Table | SYS-006 (1) |
 | CHAT-001 \| Konular | CHAT-002 \| Notlar (1), CHAT-003 \| Sorular (1) |
 | CHAT-002 \| Notlar | CHAT-001 \| Konular (1) |
 | CHAT-003 \| Sorular | CHAT-001 \| Konular (1) |
+| KNW-001 \| Konular | KNW-002 \| AI Görüşleri (1), KNW-003 \| İlişkiler (2), KNW-004 \| Kaynaklar (1), KNW-005 \| Düğümler (1) |
+| KNW-002 \| AI Görüşleri | KNW-001 \| Konular (1) |
+| KNW-003 \| İlişkiler | KNW-001 \| Konular (2) |
+| KNW-004 \| Kaynaklar | KNW-001 \| Konular (1) |
+| KNW-005 \| Düğümler | KNW-001 \| Konular (1), KNW-006 \| Kenarlar (2) |
+| KNW-006 \| Kenarlar | KNW-005 \| Düğümler (2) |
+| KNW-007 \| Tarama Kayıtları | - |
 
 ## 6. Firmalar rol alanları (mülkiyet ve sorumluluk zinciri)
 

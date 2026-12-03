@@ -1,6 +1,6 @@
 # SYS-009 Protokol Yansıması
 
-> **Bu dosya bir yansımadır, kaynak değildir.** Protokolün tek kaynağı Baserow `SYS-009` (`AI-BOOT-EXIT-001`) kaydıdır. Çelişki olursa SYS-009 geçerlidir. Yansıma, canlı SYS-009 kaydından çıkarılmıştır (v1.4 çıkarımı 2026-11-06 salt okunur; **v1.5 eki 2026-11-06 aynı gün SYS-009'a yazıldı, SYS-004 `CHG-SYS-013`**). Güncel protokol sürümü **1.8** (2026-11-22, KNW okuma/yazma kuralı; bu dosyanın v1.5'e kadar olan gövdesi aşağıdadır, v1.6 eki en sonda). Sürüm değiştiyse bu dosya eskidir: SYS-009'u oku ve bu dosyayı güncelle.
+> **Bu dosya bir yansımadır, kaynak değildir.** Protokolün tek kaynağı Baserow `SYS-009` (`AI-BOOT-EXIT-001`) kaydıdır. Çelişki olursa SYS-009 geçerlidir. Yansıma, canlı SYS-009 kaydından çıkarılmıştır (v1.4 çıkarımı 2026-11-06 salt okunur; **v1.5 eki 2026-11-06 aynı gün SYS-009'a yazıldı, SYS-004 `CHG-SYS-013`**). Güncel protokol sürümü **1.10** (2026-12-02, R12 kapanış kuralı; canlı SYS-009 `Protokol Sürümü` = 1.10, `Son Gözden Geçirme` 2026-12-02, okundu 2026-12-03). Bu dosyanın v1.5'e kadar olan gövdesi aşağıdadır; v1.6–v1.10 ekleri en sonda. Giriş adımları aşağıdaki gövdede eski numaralıdır, v1.10 eki onu geçersiz kılar. Sürüm değiştiyse bu dosya eskidir: SYS-009'u oku ve bu dosyayı güncelle.
 
 **Protokol adı:** CIN EXIM AI Giriş, Çalışma, Kayıt ve Devir Protokolü  
 **Durum (kayıttaki):** Kullanıcı onayladı – Baserow'a uygulandı; platformlar arası test bekliyor
@@ -14,7 +14,7 @@ Her yeni AI oturumu başında, ana CIN EXIM veritabanına ilk bağlanıldığın
 1. SYS-009'u oku.
 2. SYS-001 ana indeksini oku.
 3. SYS-010 son oturum/devir kaydını oku.
-4. SYS-008 açık/bekleyen görevleri oku.
+4. SYS-008 açık/bekleyen görevleri ve TASK-SIRA-001 sıralı listesini oku; biten görünen görevleri canlı kanıtla kontrol et (v1.10 R12).
 5. SYS-005 ilgili geçerli kararları oku.
 6. Yalnızca görev gerektiriyorsa SYS-002, SYS-006, SYS-004, SYS-003 ve ilgili operasyonel tabloları oku.
 7. Kısa başlangıç raporunda okunan kayıtları, erişilemeyen kaynakları, mevcut durumu ve açık işleri bildir.
@@ -42,7 +42,7 @@ SYS-010 oturum kaydına şunları yaz: talep/amaç, okunan SYS kayıtları, ince
 - Bu protokol AI'a kendi başına veri değiştirme yetkisi vermez.
 - SYS kayıt izni operasyonel kayıt izni değildir. Operasyonel tablolarda yalnızca kullanıcının açıkça onayladığı kapsamda değişiklik yapılır.
 - Kullanıcının açık izni olmadan tablo/alan oluşturma, silme, yeniden adlandırma; kapsam dışı kayıt değiştirme/silme; ilişki, formül, görünüm veya otomasyon değiştirme **yasaktır**.
-- `baserow yedek` (ID 615555) veritabanına yazma.
+- (v1.9'da kaldırıldı: `baserow yedek` veritabanı artık yok; canlı SYS-009 bu satırı taşımaz.)
 - Gerçek ticari verileri demo yedeğine koyma.
 - Yedek doğrulanmadan geri yüklenebilir/klonlanabilir deme.
 - Okumadığın/yazmadığın şeyi yapmış gibi davranma.
@@ -74,3 +74,8 @@ Göreve başlamadan önce Baserow KNW-001'de ilgili konuyu ara; "Kaldığımız 
 - **v1.7 (DEC-SYS-014):** R1 niyet satırı, R2 kısa nabız, R3 üç durum öneki (`Devam ediyor` / `Tamamlandı` / `Kesildi – devralındı`), R4 girişte kesilme kontrolü (salt okunur), R5 kapatma, R6 satırsız kesilme, R7 commit atfı, R8 "var" = yalnız Baserow/Drive/Git main, R9 kullanıcı komutu.
 - **v1.8 (DEC-SYS-015, CHG-SYS-031, 23.11.2026):** R10 sayaçlı nabız — her 5 soru-cevapta ya da büyük çıktıdan sonra SYS-010 `Oturum Durumu` kısa güncellenir, "sıradaki adım" dahil. R11 onaylı kapsamda devam — devralan YZ, kullanıcının daha önce açıkça onayladığı ve geri alınabilir işe devam eder; yapısal, onaysız, yedek ve gerçek ticari veri işlerinde rapor edip onay ister.
 - SYS-010 ID 10, 14, 17 kullanıcı onayıyla `Kesildi – devralındı` yapıldı (CLAUDE-20261123-003).
+
+## v1.9 ve v1.10 eki (Baserow SYS-009 geçerlidir)
+
+- **v1.9 (25.11.2026, kullanıcı talimatı, DEC-SYS-017):** `baserow yedek` (ID 615555) ifadesi kaldırıldı (veritabanı yok). **Drive kuralı:** Drive'a (SURECYONETIM) dosya/klasör koymadan önce `00_DEVIR_VE_HEDEF/DRIVE_KLASOR_KURALI_VE_HARITASI.md` okunur (KNW-004 SRC-016); uygun klasöre konur, yoksa kullanıcıya sorulur; onaysız yeni üst klasör açılmaz; her yeni dosya kaydedilir; Drive'da silme yok; yedek zip yalnız `03_YEDEK`'e.
+- **v1.10 (02.12.2026, kullanıcı onayı 14:45, DEC-SYS-029): R12 KAPANIŞ KURALI.** (a) Oturum bitmeden gerçekten bitirilen her SYS-008 görevi `Tamamlandı` yapılır (Görev Durumu + Durum (Seçmeli) + Tamamlanma Tarihi) ve `Test Sonucu`na **kanıt** yazılır (hangi kayıt/dosya, hangi sayı, hangi yöntem; eski metin silinmez, altına eklenir). (b) Kanıt yoksa `Tamamlandı` yazılmaz; `Uygulandı – doğrulama bekliyor` yazılır, sonraki YZ bağımsız doğrular. (c) Girişte TASK-SIRA-001 okunur; biten görünen görevler canlı kanıtla kontrol edilir. (d) Kota bitmek üzereyse SYS-010 `Oturum Durumu`na yalnız "sıradaki adım" yazılır. (e) "Doğrulandı" derken verinin hangi anın olduğu (canlı mı yedek anı mı) belirtilir. (f) TASK-SIRA-001 kılavuz satırdır, kapatılmaz. (g) Kendi yazdığın kayıt bağımsız doğrulanmış sayılmaz.

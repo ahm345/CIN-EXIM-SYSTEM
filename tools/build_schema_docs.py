@@ -34,6 +34,7 @@ GROUPS = {
     "06": "06 SYS Yönetim",
     "07": "07 Eski / Referans",
     "08": "08 CHAT (konu ve sohbet hafızası)",
+    "09": "09 KNW (bilgi grafı ve kaynak hafızası)",
 }
 
 META = {
@@ -79,6 +80,13 @@ META = {
     1306063: ("08", "CHAT-001 Konular: her konu bir satır (durum, güncel özet, açık noktalar, kararlar, arşiv yolu). Kural: 05_AI_PROTOCOLS/CHAT_PROTOCOL.md."),
     1306064: ("08", "CHAT-002 Notlar: konunun içindeki temizlenmiş kayıtlar (kullanıcı sözü, AI görüşü, karar adayı, karar); her not bir konuya bağlıdır."),
     1306065: ("08", "CHAT-003 Sorular: aynı soruya her AI'nın bağımsız cevabı (ayrı kolon), sentez ve iş emri taslağı, kullanıcı kararı."),
+    1337015: ("09", "KNW-001 Konular: bilgi konuları (alan, durum, Drive/Git yolu, kaldığımız yer, açık noktalar)."),
+    1337016: ("09", "KNW-002 AI Görüşleri: bir konuya bağlı AI görüşü ve doğrulama durumu."),
+    1337017: ("09", "KNW-003 İlişkiler: konular arası ilişki (bağlıdır, engelliyor, yerine geçer, çelişir, ayrıntılandırır)."),
+    1337018: ("09", "KNW-004 Kaynaklar: konunun dayandığı kaynaklar (Drive MD, Git dosyası, Baserow kaydı, URL) ve güvenilirlik."),
+    1343542: ("09", "KNW-005 Düğümler: bilgi grafı düğümleri (tablo, modül, süreç, görev, karar, kural, dosya vb.) ve gerçeklik/güvenilirlik etiketi."),
+    1343543: ("09", "KNW-006 Kenarlar: düğümler arası ilişki (veri bağlantısı, gerektirir, etkiler vb.), neden, koşul, kanıt ve etki derecesi."),
+    1343544: ("09", "KNW-007 Tarama Kayıtları: grafın Baserow/Git/Drive taramalarının sayım ve fark kaydı."),
     1301821: ("06", "SYS-011 AI Çalışma ve Olay Günlüğü: yalnızca hata, geri alma, beklenmedik durum, kullanıcı talebi."),
     620460: ("07", "Eski AI denetim raporu kaydı (SYS-006 ile bağlı). Korunur, silinmez."),
 }

@@ -21,7 +21,7 @@ Bir kaynağa erişemiyorsan söyle; okumuş gibi davranma.
 
 Döngü: **ANALİZ → BULGULAR → ÖNERİ → KULLANICI ONAYI → UYGULAMA → TEST → KAYIT.**
 
-Yasak (açık kullanıcı izni olmadan): Baserow'da tablo/alan oluşturma, silme, yeniden adlandırma; ilişki, formül, görünüm, otomasyon değiştirme; kapsam dışı kayıt değiştirme/silme. `baserow yedek` (ID 615555) veritabanına **hiç yazma**. Gerçek ticari veriyi demo yedeğine koyma. Yedek doğrulanmadan "geri yüklenebilir" deme.
+Yasak (açık kullanıcı izni olmadan): Baserow'da tablo/alan oluşturma, silme, yeniden adlandırma; ilişki, formül, görünüm, otomasyon değiştirme; kapsam dışı kayıt değiştirme/silme. (`baserow yedek` ID 615555 artık yok; SYS-009 1.9 sürümü kaldırdı.) Gerçek ticari veriyi demo yedeğine koyma. Yedek doğrulanmadan "geri yüklenebilir" deme.
 
 Ek kurallar:
 - **SYS yazma izni ≠ operasyonel veri yazma izni.** Kullanıcı kalıcı SYS kayıt izni vermediyse SYS'e yazmadan önce sor.

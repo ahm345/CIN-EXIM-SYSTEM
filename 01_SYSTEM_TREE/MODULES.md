@@ -17,7 +17,9 @@ Her modülde **"Önce bak"** sütunu, bir geliştirme isteğinde okunması gerek
 | 9 | **Senaryo motoru** | Senaryolar (1303465), Senaryo Finansman Dilimleri (1303466), Senaryo Ödeme Planı (1303467), Senaryo Varsayımları (1303468), Senaryo Değerlendirme (1303469), Senaryo Gelir Gider Akışı (1303470) | Toplam Borç Servisi, Toplam Gelir/Gider, Net Nakit Akışı, Borç Servisi, DSCR | **KI-03, KI-04**; tablolar şu an boş; erteleme alanları şemada hazır (Anapara Erteleme (Ay), Faiz Erteleme (Ay), Erteleme Faizi) |
 | 10 | **Bakım ve hizmet** | Bakım ve Yedek Parça (1299136), Hizmet Kayıtları (1299814) | Toplam USD, Bakım Kontrolü, Tutar USD | – |
 | 11 | **Belge ve yazışma** | Belgeler (1299133), Yazışmalar (1299811) | Geçerli mi, Gerekli Eksik/Tamam, Dosya Kontrolü | **KI-02**; belge kanıtı = dosya ekli + Durum `Tamam` (`Dosya Kontrolü` doğru referanstır) |
-| 12 | **SYS yönetim** | SYS-001 … SYS-011 (1301798–1301805, 1301819–1301821), Table (620460) | – | `05_AI_PROTOCOLS/`; SYS yazma izni ayrıdır |
+| 12 | **SYS yönetim** | SYS-001 … SYS-011 (1301798–1301805, 1301819–1301821) | – | `05_AI_PROTOCOLS/`; SYS yazma izni ayrıdır. Eski `Table` (620460) canlıda yok (KI-20) |
+| 13 | **CHAT hafızası** | CHAT-001 … CHAT-003 (1306063–1306065) | – | `05_AI_PROTOCOLS/CHAT_PROTOCOL.md` |
+| 14 | **KNW bilgi grafı** | KNW-001 … KNW-007 (1337015–1337018, 1343542–1343544) | – | Konu/ilişki/kaynak (001–004) ve düğüm/kenar/tarama (005–007); TASK-GRAF-007 açık |
 
 ## Geliştirme isteği → modül eşlemesi (örnekler)
 

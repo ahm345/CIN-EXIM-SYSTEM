@@ -1,75 +1,21 @@
 {
  "meta": {
-  "generated_at": "2026-11-08T16:01:05+03:00",
+  "generated_at": "2026-12-03T08:29:21+03:00",
   "source": "Baserow veritabanı 263856 (canlı şema, salt okunur)",
-  "table_count": 44,
-  "field_count": 896,
-  "link_field_count": 223,
+  "table_count": 50,
+  "field_count": 1018,
+  "link_field_count": 235,
   "formula_count": 91,
   "note": "Satır sayıları ve satır verisi burada YOKTUR; canlı okunmalıdır."
  },
  "tables": [
-  {
-   "id": 620460,
-   "name": "Table",
-   "group": "07",
-   "group_name": "07 Eski / Referans",
-   "purpose": "Eski AI denetim raporu kaydı (SYS-006 ile bağlı). Korunur, silinmez.",
-   "field_count": 8,
-   "primary_field": "yz raporu",
-   "fields": [
-    {
-     "id": 5046076,
-     "name": "yz raporu",
-     "type": "text",
-     "primary": true
-    },
-    {
-     "id": 5046077,
-     "name": "Notes",
-     "type": "long_text"
-    },
-    {
-     "id": 5046078,
-     "name": "Active",
-     "type": "boolean"
-    },
-    {
-     "id": 12068889,
-     "name": "Date",
-     "type": "date"
-    },
-    {
-     "id": 12068923,
-     "name": "rapor adı",
-     "type": "long_text"
-    },
-    {
-     "id": 12068924,
-     "name": "veri tabanı  adı",
-     "type": "long_text"
-    },
-    {
-     "id": 12068956,
-     "name": "yz adı",
-     "type": "text"
-    },
-    {
-     "id": 12073853,
-     "name": "SYS-006 | Sistem Denetim ve Testleri",
-     "type": "link_row",
-     "target_id": 1301803,
-     "target": "SYS-006 | Sistem Denetim ve Testleri"
-    }
-   ]
-  },
   {
    "id": 1299125,
    "name": "Firmalar",
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kiracı, sigortacı, taşıyıcı vb.). Mülkiyet zincirindeki roller buradan bağlanır.",
-   "field_count": 44,
+   "field_count": 45,
    "primary_field": "Firma Adı",
    "fields": [
     {
@@ -381,6 +327,11 @@
      "type": "link_row",
      "target_id": 1303466,
      "target": "Senaryo Finansman Dilimleri"
+    },
+    {
+     "id": 12685385,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -390,7 +341,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini toplayan formüller içerir.",
-   "field_count": 55,
+   "field_count": 57,
    "primary_field": "Proje Adı",
    "fields": [
     {
@@ -421,7 +372,11 @@
       "DDP",
       "FCA",
       "CIP",
-      "Sınır Teslimi"
+      "Sınır Teslimi",
+      "CPT",
+      "DPU",
+      "FAS",
+      "CFR"
      ]
     },
     {
@@ -782,6 +737,16 @@
      "type": "link_row",
      "target_id": 1303465,
      "target": "Senaryolar"
+    },
+    {
+     "id": 12344478,
+     "name": "Aktif",
+     "type": "boolean"
+    },
+    {
+     "id": 12685386,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -791,7 +756,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Projedeki ekipman lotları (tedarikçi, tutar). Makineleri ve sevkiyatları gruplar.",
-   "field_count": 17,
+   "field_count": 19,
    "primary_field": "Lot Adı",
    "fields": [
     {
@@ -907,6 +872,16 @@
      "type": "formula",
      "formula": "if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Tedarikçi')) = 0, 'TEDARİKÇİ EKSİK', if(count(field('İmalat ve Tedarik')) = 0, 'ÜRETİM SİPARİŞİ EKSİK', if(field('İpotek Tescil Edildi') = true && isblank(field('Teslim Tarihi')), 'TESLİM TARİHİ EKSİK', 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli'))))",
      "formula_type": "text"
+    },
+    {
+     "id": 12355690,
+     "name": "Aktif",
+     "type": "boolean"
+    },
+    {
+     "id": 12685387,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -916,7 +891,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Lot bazlı sipariş ve üretim takibi; FAT raporu belgesi bağlanır.",
-   "field_count": 15,
+   "field_count": 16,
    "primary_field": "Sipariş No",
    "fields": [
     {
@@ -1011,6 +986,11 @@
      "type": "formula",
      "formula": "if(count(field('İmalatçı')) = 0, 'İMALATÇI EKSİK', if(totext(field('Üretim Durumu')) = 'Kalite Kontrol (FAT)' && field('Kalite Kontrol Geçti') = false, 'FAT ONAYI BEKLİYOR', if(totext(field('Üretim Durumu')) = 'Sevkiyata Hazır' && field('Kalite Kontrol Geçti') = false, 'HATA: FAT ONAYI OLMADAN SEVKİYAT', if(field('Kalite Kontrol Geçti') = true && count(field('FAT Raporu')) = 0, 'FAT RAPORU EKSİK', if(isblank(field('Planlanan Bitiş')), 'PLAN TARİHİ EKSİK', 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli')))))",
      "formula_type": "text"
+    },
+    {
+     "id": 12685388,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -1020,7 +1000,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Finansman kredileri (kreditör, borçlu); teminat, belge ve geri ödeme planı özetleri.",
-   "field_count": 39,
+   "field_count": 40,
    "primary_field": "Kredi Adı",
    "fields": [
     {
@@ -1285,6 +1265,11 @@
      "type": "formula",
      "formula": "if(round(field('Planlanan Anapara Toplamı USD'), 2) = round(field('Tutar USD'), 2), 'OK – anapara eşleşiyor', 'HATA – anapara planı kredi tutarıyla eşleşmiyor')",
      "formula_type": "text"
+    },
+    {
+     "id": 12685389,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -1294,7 +1279,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Kredi teminatları (veren, lehtar, bildirim yapılan taraf).",
-   "field_count": 15,
+   "field_count": 16,
    "primary_field": "Teminat Adı",
    "fields": [
     {
@@ -1403,6 +1388,11 @@
      "type": "formula",
      "formula": "if(isblank(totext(field('Tür'))), 'HATA: teminat türü yok', if(count(field('Veren')) = 0, 'VEREN TARAF EKSİK', if(count(field('Lehtar')) = 0, 'LEHTAR EKSİK', if(totext(field('Hukuki Doğrulama')) = 'Gerekli', 'HUKUKİ DOĞRULAMA GEREKLİ', if(totext(field('Durum')) = 'Aktif' && isblank(field('Bitiş')), 'SÜRE / GEÇERLİLİK KONTROLÜ', 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli')))))",
      "formula_type": "text"
+    },
+    {
+     "id": 12685390,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -1412,7 +1402,7 @@
    "group": "03",
    "group_name": "03 Lojistik ve Gümrük",
    "purpose": "Sevkiyat kayıtları; taşıyıcı, gümrük, belge ve taşıma sigortası bağlantıları.",
-   "field_count": 27,
+   "field_count": 29,
    "primary_field": "Sevkiyat No",
    "fields": [
     {
@@ -1433,7 +1423,11 @@
       "DDP",
       "FCA",
       "CIP",
-      "Sınır Teslimi"
+      "Sınır Teslimi",
+      "CPT",
+      "DPU",
+      "FAS",
+      "CFR"
      ]
     },
     {
@@ -1463,7 +1457,12 @@
      "options": [
       "Demiryolu",
       "Karayolu",
-      "Deniz + Kara"
+      "Deniz + Kara",
+      "Havayolu",
+      "Denizyolu",
+      "Kara + Demiryolu",
+      "Deniz + Demiryolu",
+      "Hava + Kara"
      ]
     },
     {
@@ -1602,6 +1601,16 @@
      "type": "formula",
      "formula": "if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Lotlar')) = 0, 'LOT BAĞLANTISI EKSİK', if(count(field('Taşıyıcı')) = 0, 'TAŞIYICI EKSİK', if(totext(field('Durum')) = 'Teslim Edildi' && isblank(field('Teslim Alım Tarihi')), 'TESLİM TARİHİ EKSİK', if(field('Mülkiyet SPC\\'ye Geçti') = true && (isblank(field('Mülkiyet Devir Tarihi')) || count(field('Devir Dayanağı Belge')) = 0), 'MÜLKİYET DEVİR KANITI EKSİK', if(field('Eksik Belge') > 0, concat('EKSİK BELGE VAR: ', totext(field('Eksik Belge'))), 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli'))))))",
      "formula_type": "text"
+    },
+    {
+     "id": 12355689,
+     "name": "Aktif",
+     "type": "boolean"
+    },
+    {
+     "id": 12685391,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -1611,7 +1620,7 @@
    "group": "03",
    "group_name": "03 Lojistik ve Gümrük",
    "purpose": "Beyanname bazlı gümrük vergisi ve KDV hesapları; muafiyet bağlantısı.",
-   "field_count": 20,
+   "field_count": 21,
    "primary_field": "Beyanname No",
    "fields": [
     {
@@ -1744,6 +1753,11 @@
      "type": "formula",
      "formula": "if(field('Net KDV Tahakkuk USD') - field('İndirilebilir KDV USD') < 0, 0, field('Net KDV Tahakkuk USD') - field('İndirilebilir KDV USD'))",
      "formula_type": "number"
+    },
+    {
+     "id": 12685392,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -1753,7 +1767,7 @@
    "group": "04",
    "group_name": "04 Belge ve Süreç",
    "purpose": "Belge kayıtları ve dosya ekleri. Pek çok tablonun kanıt belgesidir; Dosya Kontrolü formülü burada.",
-   "field_count": 31,
+   "field_count": 38,
    "primary_field": "Belge Adı",
    "fields": [
     {
@@ -1802,7 +1816,12 @@
       "Fesih Bildirimi",
       "Geri Alma Teslim Tutanağı",
       "Ekspertiz / Durum Tespit Raporu",
-      "Yeniden Tahsis / Satış Onayı"
+      "Yeniden Tahsis / Satış Onayı",
+      "Deniz Konşimentosu (B/L)",
+      "CMR Karayolu Taşıma Belgesi",
+      "Hava Konşimentosu (AWB)",
+      "Niyet Mektubu (LOI)",
+      "Teklif"
      ]
     },
     {
@@ -1886,7 +1905,11 @@
       "CIP",
       "DAP",
       "DDP",
-      "Sınır Teslimi"
+      "Sınır Teslimi",
+      "CPT",
+      "DPU",
+      "FAS",
+      "CFR"
      ]
     },
     {
@@ -2008,6 +2031,49 @@
      "type": "link_row",
      "target_id": 1299137,
      "target": "Süreç Adımları"
+    },
+    {
+     "id": 12355687,
+     "name": "Aktif",
+     "type": "boolean"
+    },
+    {
+     "id": 12384682,
+     "name": "Drive Linki",
+     "type": "text"
+    },
+    {
+     "id": 12384683,
+     "name": "Format",
+     "type": "single_select",
+     "options": [
+      "md",
+      "docx",
+      "xlsx",
+      "pdf",
+      "Google Sheet",
+      "Diğer"
+     ]
+    },
+    {
+     "id": 12384684,
+     "name": "Örnek",
+     "type": "boolean"
+    },
+    {
+     "id": 12524034,
+     "name": "Belge Kodu",
+     "type": "text"
+    },
+    {
+     "id": 12524035,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    },
+    {
+     "id": 12524036,
+     "name": "Drive Dosya ID",
+     "type": "text"
     }
    ]
   },
@@ -2017,7 +2083,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Dönemsel kira ve tahsilat planı; stopaj, borç servisi, CFADS ve DSCR.",
-   "field_count": 18,
+   "field_count": 19,
    "primary_field": "Dönem",
    "fields": [
     {
@@ -2136,6 +2202,11 @@
      "type": "formula",
      "formula": "field('Net SPC\\'ye USD') - field('SPC İşletme Gideri USD')",
      "formula_type": "number"
+    },
+    {
+     "id": 12685393,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2145,7 +2216,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Proje / sevkiyat giderleri ve vergiler; USD karşılığı.",
-   "field_count": 12,
+   "field_count": 13,
    "primary_field": "Gider Adı",
    "fields": [
     {
@@ -2239,6 +2310,11 @@
      "id": 12067450,
      "name": "Gerçek Veri",
      "type": "boolean"
+    },
+    {
+     "id": 12685394,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2248,7 +2324,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Lot ve makine bazlı bakım ve yedek parça kalemleri.",
-   "field_count": 12,
+   "field_count": 13,
    "primary_field": "Kalem",
    "fields": [
     {
@@ -2332,6 +2408,11 @@
      "type": "formula",
      "formula": "if(count(field('Makine')) = 0, 'HATA: makine bağlantısı yok', if(isblank(field('Tarih')), 'TARİH EKSİK', if(totext(field('Durum')) = 'Yapıldı' && field('Toplam USD') = 0, 'MALİYET KONTROLÜ', 'KONTROL GEREKLİ')))",
      "formula_type": "text"
+    },
+    {
+     "id": 12685395,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2341,7 +2422,7 @@
    "group": "04",
    "group_name": "04 Belge ve Süreç",
    "purpose": "Süreç / olay adımları (varlık olayları dahil); kanıt belgesi ve sorumlu firma.",
-   "field_count": 27,
+   "field_count": 29,
    "primary_field": "Adım",
    "fields": [
     {
@@ -2415,7 +2496,11 @@
       "CIP",
       "DAP",
       "DDP",
-      "Sınır Teslimi"
+      "Sınır Teslimi",
+      "CPT",
+      "DPU",
+      "FAS",
+      "CFR"
      ]
     },
     {
@@ -2553,6 +2638,16 @@
      "type": "formula",
      "formula": "if(isblank(totext(field('Varlık Olayı'))), 'GENEL ADIM – VARLIK OLAYI DEĞİL', if(count(field('Makine')) = 0, 'MAKİNE BAĞLANTISI EKSİK', if(totext(field('Durum')) = 'Tamam' && count(field('Kanıt Belgesi')) = 0, 'TAMAM AMA KANIT BELGESİ YOK', if(isblank(field('Olay Tarihi')), 'OLAY TARİHİ EKSİK', 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli'))))",
      "formula_type": "text"
+    },
+    {
+     "id": 12355688,
+     "name": "Aktif",
+     "type": "boolean"
+    },
+    {
+     "id": 12685396,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2562,7 +2657,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Kredi geri ödeme satırları; kira planı ve gelir-gider dengesiyle bağlıdır.",
-   "field_count": 17,
+   "field_count": 18,
    "primary_field": "Dönem",
    "fields": [
     {
@@ -2671,6 +2766,11 @@
      "id": 12094237,
      "name": "Gerçek Veri",
      "type": "boolean"
+    },
+    {
+     "id": 12685397,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2680,7 +2780,7 @@
    "group": "04",
    "group_name": "04 Belge ve Süreç",
    "purpose": "Firmalar arası yazışma kayıtları.",
-   "field_count": 12,
+   "field_count": 13,
    "primary_field": "Konu",
    "fields": [
     {
@@ -2780,6 +2880,11 @@
       "Takip Gerekli",
       "Kapandı"
      ]
+    },
+    {
+     "id": 12685398,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2789,7 +2894,7 @@
    "group": "03",
    "group_name": "03 Lojistik ve Gümrük",
    "purpose": "Proje muafiyet ve teşvik kayıtları; gümrük işlemleriyle bağlıdır.",
-   "field_count": 10,
+   "field_count": 11,
    "primary_field": "Ad",
    "fields": [
     {
@@ -2865,6 +2970,11 @@
      "type": "link_row",
      "target_id": 1299132,
      "target": "Gümrük İşlemleri"
+    },
+    {
+     "id": 12685399,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -2874,7 +2984,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Makine (şasi / seri no) kaydı: hukuki malik, fiili kullanıcı, tahsis, sigorta ve yaşam döngüsü kontrolleri.",
-   "field_count": 46,
+   "field_count": 47,
    "primary_field": "Şasi / Seri No",
    "fields": [
     {
@@ -3186,6 +3296,11 @@
      "type": "link_row",
      "target_id": 1299137,
      "target": "Süreç Adımları"
+    },
+    {
+     "id": 12685400,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3195,7 +3310,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Makine / sözleşme bazlı hizmet kayıtları.",
-   "field_count": 14,
+   "field_count": 15,
    "primary_field": "Kayıt",
    "fields": [
     {
@@ -3295,6 +3410,11 @@
      "type": "link_row",
      "target_id": 1301364,
      "target": "Sözleşmeler"
+    },
+    {
+     "id": 12685404,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3304,7 +3424,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Proje gelir-gider dengesi; DSCR, CFADS ve geri ödeme satırlarıyla bağlıdır.",
-   "field_count": 19,
+   "field_count": 20,
    "primary_field": "Senaryo",
    "fields": [
     {
@@ -3428,6 +3548,11 @@
      "type": "formula",
      "formula": "field('SPC Net USD') - field('SPC İşletme Gideri USD')",
      "formula_type": "number"
+    },
+    {
+     "id": 12685471,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3437,7 +3562,7 @@
    "group": "02",
    "group_name": "02 Finansman ve Nakit Akışı",
    "purpose": "Kur kayıtları. Başka tabloyla bağlantısı yoktur (referans tablo).",
-   "field_count": 5,
+   "field_count": 6,
    "primary_field": "Kayıt",
    "fields": [
     {
@@ -3470,6 +3595,11 @@
      "id": 12047599,
      "name": "Kullanım Yeri",
      "type": "text"
+    },
+    {
+     "id": 12685475,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3479,7 +3609,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Sözleşmeler (satış, leasing, kira, alt kiralama, tahsis, teminat, hizmet vb.); ana sözleşme ile kendine bağlanabilir.",
-   "field_count": 24,
+   "field_count": 25,
    "primary_field": "Sözleşme Adı",
    "fields": [
     {
@@ -3664,6 +3794,11 @@
      "type": "link_row",
      "target_id": 1299137,
      "target": "Süreç Adımları"
+    },
+    {
+     "id": 12685384,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3673,7 +3808,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Makine - sözleşme - kullanan firma tahsisi; tarih ve durum. Çakışma kontrolü için kritik.",
-   "field_count": 11,
+   "field_count": 12,
    "primary_field": "Tahsis",
    "fields": [
     {
@@ -3746,6 +3881,11 @@
      "type": "link_row",
      "target_id": 1299137,
      "target": "Süreç Adımları"
+    },
+    {
+     "id": 12685401,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3755,7 +3895,7 @@
    "group": "01",
    "group_name": "01 İş Çekirdeği",
    "purpose": "Sigorta poliçeleri (makine veya sevkiyat bazlı); geçerlilik formülü içerir.",
-   "field_count": 14,
+   "field_count": 15,
    "primary_field": "Poliçe",
    "fields": [
     {
@@ -3845,6 +3985,11 @@
      "type": "link_row",
      "target_id": 1299131,
      "target": "Sevkiyatlar"
+    },
+    {
+     "id": 12685402,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3854,7 +3999,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-001 Sistem Ana İndeksi: aktif sürüm, AI başlangıç talimatı, yedekleme politikası.",
-   "field_count": 15,
+   "field_count": 16,
    "primary_field": "Sistem Kaydı",
    "fields": [
     {
@@ -3936,6 +4081,11 @@
      "type": "link_row",
      "target_id": 1301803,
      "target": "SYS-006 | Sistem Denetim ve Testleri"
+    },
+    {
+     "id": 12685476,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -3945,7 +4095,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-002 Sistem Sürüm Kayıtları: sürüm kodu, tablo/alan/ilişki/formül sayıları, eklenen/değişen/kaldırılan.",
-   "field_count": 24,
+   "field_count": 25,
    "primary_field": "Sürüm Kodu",
    "fields": [
     {
@@ -4084,6 +4234,11 @@
      "type": "link_row",
      "target_id": 1301820,
      "target": "SYS-010 | AI Oturum ve Devir Kayıtları"
+    },
+    {
+     "id": 12685487,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4093,7 +4248,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-003 Sistem Yedek Paketleri: yedek türü, konum, bütünlük ve geri yükleme testi.",
-   "field_count": 18,
+   "field_count": 19,
    "primary_field": "Yedek Paket Kodu",
    "fields": [
     {
@@ -4190,6 +4345,11 @@
      "type": "link_row",
      "target_id": 1301804,
      "target": "SYS-007 | Sistem Geri Yükleme ve Klonlama"
+    },
+    {
+     "id": 12685512,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4199,7 +4359,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-004 Sistem Değişiklik Günlüğü: yapısal / riskli değişikliklerin önceki-yeni durumu ve geri alma talimatı.",
-   "field_count": 17,
+   "field_count": 18,
    "primary_field": "Değişiklik Kodu",
    "fields": [
     {
@@ -4293,6 +4453,11 @@
      "type": "link_row",
      "target_id": 1301805,
      "target": "SYS-008 | Sistem Görev ve Geliştirme Takibi"
+    },
+    {
+     "id": 12685524,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4302,7 +4467,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-005 Sistem Karar Kayıtları: kullanıcı onaylı kalıcı kararlar.",
-   "field_count": 16,
+   "field_count": 17,
    "primary_field": "Karar Kodu",
    "fields": [
     {
@@ -4393,6 +4558,11 @@
      "type": "link_row",
      "target_id": 1301820,
      "target": "SYS-010 | AI Oturum ve Devir Kayıtları"
+    },
+    {
+     "id": 12685538,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4508,18 +4678,16 @@
      "target": "SYS-008 | Sistem Görev ve Geliştirme Takibi"
     },
     {
-     "id": 12073852,
-     "name": "Kaynak Eski Rapor Kaydı",
-     "type": "link_row",
-     "target_id": 620460,
-     "target": "Table"
-    },
-    {
      "id": 12074021,
      "name": "SYS-010 | AI Oturum ve Devir Kayıtları",
      "type": "link_row",
      "target_id": 1301820,
      "target": "SYS-010 | AI Oturum ve Devir Kayıtları"
+    },
+    {
+     "id": 12685545,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4529,7 +4697,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-007 Geri Yükleme ve Klonlama: yedekten kurulum işlemleri ve doğrulama sonuçları.",
-   "field_count": 19,
+   "field_count": 20,
    "primary_field": "İşlem Kodu",
    "fields": [
     {
@@ -4631,6 +4799,11 @@
      "type": "link_row",
      "target_id": 1301800,
      "target": "SYS-003 | Sistem Yedek Paketleri"
+    },
+    {
+     "id": 12685559,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4640,7 +4813,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-008 Görev ve Geliştirme Takibi: öncelik, durum, sorumlu, tamamlanma kriteri.",
-   "field_count": 21,
+   "field_count": 22,
    "primary_field": "Görev Kodu",
    "fields": [
     {
@@ -4770,6 +4943,11 @@
       "Uygulandı – doğrulama bekliyor",
       "Tamamlandı"
      ]
+    },
+    {
+     "id": 12685571,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4779,7 +4957,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-009 AI İşletim Protokolü: giriş, çalışma, çıkış, yasaklar. Protokolün TEK KAYNAĞI.",
-   "field_count": 13,
+   "field_count": 14,
    "primary_field": "Protokol Kodu",
    "fields": [
     {
@@ -4847,6 +5025,11 @@
      "id": 12073995,
      "name": "Son Gözden Geçirme",
      "type": "date"
+    },
+    {
+     "id": 12685582,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -4856,7 +5039,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-010 AI Oturum ve Devir Kayıtları: her oturum için tek kayıt; sonraki AI için talimat.",
-   "field_count": 26,
+   "field_count": 27,
    "primary_field": "Oturum Kodu",
    "fields": [
     {
@@ -4992,13 +5175,18 @@
     },
     {
      "id": 12136865,
-     "name": "Created on",
+     "name": "Oluşturulma Zamanı",
      "type": "created_on"
     },
     {
      "id": 12136868,
-     "name": "Last modified",
+     "name": "Son Değişiklik Zamanı",
      "type": "last_modified"
+    },
+    {
+     "id": 12685594,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5008,7 +5196,7 @@
    "group": "06",
    "group_name": "06 SYS Yönetim",
    "purpose": "SYS-011 AI Çalışma ve Olay Günlüğü: yalnızca hata, geri alma, beklenmedik durum, kullanıcı talebi.",
-   "field_count": 20,
+   "field_count": 21,
    "primary_field": "Olay Kodu",
    "fields": [
     {
@@ -5113,6 +5301,11 @@
      "id": 12137007,
      "name": "Son Değişiklik Zamanı",
      "type": "last_modified"
+    },
+    {
+     "id": 12685607,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5122,7 +5315,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryo ana kaydı (finansman, mülkiyet, ithalat, çıkış modeli, kur varsayımı); alt senaryo tablolarını bağlar.",
-   "field_count": 27,
+   "field_count": 28,
    "primary_field": "Senaryo Kodu",
    "fields": [
     {
@@ -5202,7 +5395,11 @@
       "CIP",
       "DAP",
       "DDP",
-      "Diğer"
+      "Diğer",
+      "CPT",
+      "DPU",
+      "FAS",
+      "CFR"
      ]
     },
     {
@@ -5337,6 +5534,11 @@
      "type": "link_row",
      "target_id": 1303470,
      "target": "Senaryo Gelir Gider Akışı"
+    },
+    {
+     "id": 12685409,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5346,7 +5548,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryonun finansman dilimleri (araç, anapara, faiz, vade, erteleme, balloon, komisyon).",
-   "field_count": 31,
+   "field_count": 32,
    "primary_field": "Finansman Dilimi Kodu",
    "fields": [
     {
@@ -5576,6 +5778,11 @@
      "type": "link_row",
      "target_id": 1303467,
      "target": "Senaryo Ödeme Planı"
+    },
+    {
+     "id": 12685413,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5585,7 +5792,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryo ödeme planı satırları; toplam borç servisi formülü.",
-   "field_count": 22,
+   "field_count": 23,
    "primary_field": "Ödeme Satırı Kodu",
    "fields": [
     {
@@ -5714,6 +5921,11 @@
      "type": "link_row",
      "target_id": 1303470,
      "target": "Senaryo Gelir Gider Akışı"
+    },
+    {
+     "id": 12685422,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5723,7 +5935,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryo varsayımları (parametre, değer, kaynak, doğrulama durumu).",
-   "field_count": 12,
+   "field_count": 13,
    "primary_field": "Varsayım Kodu",
    "fields": [
     {
@@ -5806,6 +6018,11 @@
      "type": "link_row",
      "target_id": 1303465,
      "target": "Senaryolar"
+    },
+    {
+     "id": 12685440,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5815,7 +6032,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryo değerlendirme metrikleri (IRR, NPV, DSCR, net kâr vb.).",
-   "field_count": 10,
+   "field_count": 11,
    "primary_field": "Değerlendirme Kodu",
    "fields": [
     {
@@ -5893,6 +6110,11 @@
      "type": "link_row",
      "target_id": 1303465,
      "target": "Senaryolar"
+    },
+    {
+     "id": 12685463,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -5902,7 +6124,7 @@
    "group": "05",
    "group_name": "05 Senaryo Motoru",
    "purpose": "Senaryo gelir-gider akışı; toplam gelir/gider, net nakit akışı, borç servisi ve DSCR formülleri.",
-   "field_count": 25,
+   "field_count": 26,
    "primary_field": "Nakit Akış Satırı Kodu",
    "fields": [
     {
@@ -6051,6 +6273,11 @@
      "type": "formula",
      "formula": "if(field('Borç Servisi') = 0, 0, field('Net Nakit Akışı') / field('Borç Servisi'))",
      "formula_type": "number"
+    },
+    {
+     "id": 12685472,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -6060,7 +6287,7 @@
    "group": "08",
    "group_name": "08 CHAT (konu ve sohbet hafızası)",
    "purpose": "CHAT-001 Konular: her konu bir satır (durum, güncel özet, açık noktalar, kararlar, arşiv yolu). Kural: 05_AI_PROTOCOLS/CHAT_PROTOCOL.md.",
-   "field_count": 20,
+   "field_count": 21,
    "primary_field": "Konu Kodu",
    "fields": [
     {
@@ -6178,6 +6405,11 @@
       "Chat",
       "İş"
      ]
+    },
+    {
+     "id": 12685477,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -6187,7 +6419,7 @@
    "group": "08",
    "group_name": "08 CHAT (konu ve sohbet hafızası)",
    "purpose": "CHAT-002 Notlar: konunun içindeki temizlenmiş kayıtlar (kullanıcı sözü, AI görüşü, karar adayı, karar); her not bir konuya bağlıdır.",
-   "field_count": 11,
+   "field_count": 12,
    "primary_field": "Not Kodu",
    "fields": [
     {
@@ -6268,6 +6500,11 @@
       "Konuya dönüştü",
       "Arşiv"
      ]
+    },
+    {
+     "id": 12685493,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   },
@@ -6277,7 +6514,7 @@
    "group": "08",
    "group_name": "08 CHAT (konu ve sohbet hafızası)",
    "purpose": "CHAT-003 Sorular: aynı soruya her AI'nın bağımsız cevabı (ayrı kolon), sentez ve iş emri taslağı, kullanıcı kararı.",
-   "field_count": 16,
+   "field_count": 17,
    "primary_field": "Soru Kodu",
    "fields": [
     {
@@ -6376,6 +6613,631 @@
      "id": 12137146,
      "name": "Son Değişiklik Zamanı",
      "type": "last_modified"
+    },
+    {
+     "id": 12685508,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1337015,
+   "name": "KNW-001 | Konular",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-001 Konular: bilgi konuları (alan, durum, Drive/Git yolu, kaldığımız yer, açık noktalar).",
+   "field_count": 18,
+   "primary_field": "Konu Kodu",
+   "fields": [
+    {
+     "id": 12517014,
+     "name": "Konu Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12517018,
+     "name": "Başlık",
+     "type": "text"
+    },
+    {
+     "id": 12517019,
+     "name": "Özet",
+     "type": "long_text"
+    },
+    {
+     "id": 12517020,
+     "name": "Alan",
+     "type": "single_select",
+     "options": [
+      "Mimari",
+      "Finans",
+      "Süreç",
+      "Gümrük ve Vergi",
+      "Panel",
+      "Veri ve Yedek",
+      "Yetki ve Güvenlik",
+      "Hukuk",
+      "Diğer"
+     ]
+    },
+    {
+     "id": 12517021,
+     "name": "Durum",
+     "type": "single_select",
+     "options": [
+      "Taslak",
+      "Onay bekliyor",
+      "Onaylı karar",
+      "Eski (superseded)"
+     ]
+    },
+    {
+     "id": 12517022,
+     "name": "Drive MD Linki",
+     "type": "text"
+    },
+    {
+     "id": 12517023,
+     "name": "Git Yolu",
+     "type": "text"
+    },
+    {
+     "id": 12517024,
+     "name": "Son Güncelleme",
+     "type": "date"
+    },
+    {
+     "id": 12517032,
+     "name": "KNW-002 | AI Görüşleri",
+     "type": "link_row",
+     "target_id": 1337016,
+     "target": "KNW-002 | AI Görüşleri"
+    },
+    {
+     "id": 12517036,
+     "name": "KNW-003 | İlişkiler",
+     "type": "link_row",
+     "target_id": 1337017,
+     "target": "KNW-003 | İlişkiler"
+    },
+    {
+     "id": 12517038,
+     "name": "KNW-003 | İlişkiler - Hedef Konu",
+     "type": "link_row",
+     "target_id": 1337017,
+     "target": "KNW-003 | İlişkiler"
+    },
+    {
+     "id": 12517043,
+     "name": "KNW-004 | Kaynaklar",
+     "type": "link_row",
+     "target_id": 1337018,
+     "target": "KNW-004 | Kaynaklar"
+    },
+    {
+     "id": 12524025,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    },
+    {
+     "id": 12524026,
+     "name": "Kaldığımız Yer",
+     "type": "long_text"
+    },
+    {
+     "id": 12524027,
+     "name": "Açık Noktalar",
+     "type": "long_text"
+    },
+    {
+     "id": 12524028,
+     "name": "Son Yazan AI",
+     "type": "text"
+    },
+    {
+     "id": 12524029,
+     "name": "Drive Dosya ID",
+     "type": "text"
+    },
+    {
+     "id": 12599231,
+     "name": "KNW-005 | Düğümler",
+     "type": "link_row",
+     "target_id": 1343542,
+     "target": "KNW-005 | Düğümler"
+    }
+   ]
+  },
+  {
+   "id": 1337016,
+   "name": "KNW-002 | AI Görüşleri",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-002 AI Görüşleri: bir konuya bağlı AI görüşü ve doğrulama durumu.",
+   "field_count": 9,
+   "primary_field": "Görüş Kodu",
+   "fields": [
+    {
+     "id": 12517015,
+     "name": "Görüş Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12517025,
+     "name": "AI / Model",
+     "type": "text"
+    },
+    {
+     "id": 12517026,
+     "name": "Tarih",
+     "type": "date"
+    },
+    {
+     "id": 12517027,
+     "name": "Görüş",
+     "type": "long_text"
+    },
+    {
+     "id": 12517028,
+     "name": "Doğrulama",
+     "type": "single_select",
+     "options": [
+      "Doğrulandı",
+      "Doğrulanmadı",
+      "Çelişiyor"
+     ]
+    },
+    {
+     "id": 12517030,
+     "name": "Kaynak Dosya",
+     "type": "text"
+    },
+    {
+     "id": 12517031,
+     "name": "Konu",
+     "type": "link_row",
+     "target_id": 1337015,
+     "target": "KNW-001 | Konular"
+    },
+    {
+     "id": 12524030,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    },
+    {
+     "id": 12524031,
+     "name": "Drive Dosya ID",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1337017,
+   "name": "KNW-003 | İlişkiler",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-003 İlişkiler: konular arası ilişki (bağlıdır, engelliyor, yerine geçer, çelişir, ayrıntılandırır).",
+   "field_count": 6,
+   "primary_field": "İlişki Kodu",
+   "fields": [
+    {
+     "id": 12517016,
+     "name": "İlişki Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12517033,
+     "name": "İlişki Türü",
+     "type": "single_select",
+     "options": [
+      "bağlıdır",
+      "engelliyor",
+      "yerine geçer",
+      "çelişir",
+      "ayrıntılandırır"
+     ]
+    },
+    {
+     "id": 12517034,
+     "name": "Not",
+     "type": "text"
+    },
+    {
+     "id": 12517035,
+     "name": "Kaynak Konu",
+     "type": "link_row",
+     "target_id": 1337015,
+     "target": "KNW-001 | Konular"
+    },
+    {
+     "id": 12517037,
+     "name": "Hedef Konu",
+     "type": "link_row",
+     "target_id": 1337015,
+     "target": "KNW-001 | Konular"
+    },
+    {
+     "id": 12685616,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1337018,
+   "name": "KNW-004 | Kaynaklar",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-004 Kaynaklar: konunun dayandığı kaynaklar (Drive MD, Git dosyası, Baserow kaydı, URL) ve güvenilirlik.",
+   "field_count": 7,
+   "primary_field": "Kaynak Kodu",
+   "fields": [
+    {
+     "id": 12517017,
+     "name": "Kaynak Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12517039,
+     "name": "Tür",
+     "type": "single_select",
+     "options": [
+      "Drive MD",
+      "Git dosyası",
+      "Baserow kaydı",
+      "Sohbet/analiz dosyası",
+      "URL"
+     ]
+    },
+    {
+     "id": 12517040,
+     "name": "Konum",
+     "type": "text"
+    },
+    {
+     "id": 12517041,
+     "name": "Güvenilirlik",
+     "type": "single_select",
+     "options": [
+      "Canlı doğrulandı",
+      "Doğrulanmadı"
+     ]
+    },
+    {
+     "id": 12517042,
+     "name": "Konu",
+     "type": "link_row",
+     "target_id": 1337015,
+     "target": "KNW-001 | Konular"
+    },
+    {
+     "id": 12524032,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    },
+    {
+     "id": 12524033,
+     "name": "Drive Dosya ID",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1343542,
+   "name": "KNW-005 | Düğümler",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-005 Düğümler: bilgi grafı düğümleri (tablo, modül, süreç, görev, karar, kural, dosya vb.) ve gerçeklik/güvenilirlik etiketi.",
+   "field_count": 14,
+   "primary_field": "Düğüm Kodu",
+   "fields": [
+    {
+     "id": 12599218,
+     "name": "Düğüm Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12599221,
+     "name": "Ad",
+     "type": "text"
+    },
+    {
+     "id": 12599222,
+     "name": "Tür",
+     "type": "single_select",
+     "options": [
+      "Tablo",
+      "Modül",
+      "Süreç",
+      "Görev",
+      "Karar",
+      "İlke/Kural",
+      "Dosya",
+      "Klasör",
+      "Konu",
+      "Ekran/Kod",
+      "Test",
+      "Sistem"
+     ]
+    },
+    {
+     "id": 12599223,
+     "name": "Gerçeklik",
+     "type": "single_select",
+     "options": [
+      "MEVCUT",
+      "HEDEF",
+      "GEÇİŞ",
+      "ESKİ"
+     ]
+    },
+    {
+     "id": 12599224,
+     "name": "Grup",
+     "type": "text"
+    },
+    {
+     "id": 12599225,
+     "name": "Açıklama ve Gerekçe",
+     "type": "long_text"
+    },
+    {
+     "id": 12599226,
+     "name": "Kaynak Sistem",
+     "type": "single_select",
+     "options": [
+      "Baserow",
+      "Drive",
+      "Git",
+      "Panel",
+      "Sohbet",
+      "Kavramsal"
+     ]
+    },
+    {
+     "id": 12599227,
+     "name": "Kaynak Kimliği",
+     "type": "text"
+    },
+    {
+     "id": 12599228,
+     "name": "Güvenilirlik",
+     "type": "single_select",
+     "options": [
+      "Canlı doğrulandı",
+      "Otomatik üretildi",
+      "Claude beyanı",
+      "Kullanıcı kararı",
+      "Tahmin"
+     ]
+    },
+    {
+     "id": 12599229,
+     "name": "Son Doğrulama",
+     "type": "date"
+    },
+    {
+     "id": 12599230,
+     "name": "Konu",
+     "type": "link_row",
+     "target_id": 1337015,
+     "target": "KNW-001 | Konular"
+    },
+    {
+     "id": 12599241,
+     "name": "KNW-006 | Kenarlar",
+     "type": "link_row",
+     "target_id": 1343543,
+     "target": "KNW-006 | Kenarlar"
+    },
+    {
+     "id": 12599243,
+     "name": "KNW-006 | Kenarlar - Hedef Düğüm",
+     "type": "link_row",
+     "target_id": 1343543,
+     "target": "KNW-006 | Kenarlar"
+    },
+    {
+     "id": 12685546,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1343543,
+   "name": "KNW-006 | Kenarlar",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-006 Kenarlar: düğümler arası ilişki (veri bağlantısı, gerektirir, etkiler vb.), neden, koşul, kanıt ve etki derecesi.",
+   "field_count": 12,
+   "primary_field": "Kenar Kodu",
+   "fields": [
+    {
+     "id": 12599219,
+     "name": "Kenar Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12599232,
+     "name": "İlişki Türü",
+     "type": "single_select",
+     "options": [
+      "Veri bağlantısı",
+      "Formül bağımlılığı",
+      "Gerektirir",
+      "Kullanır",
+      "Uygular",
+      "Dayanır",
+      "Engelliyor",
+      "Yerine geçer",
+      "Çelişir",
+      "Ayrıntılandırır",
+      "Etkiler",
+      "İçerir"
+     ]
+    },
+    {
+     "id": 12599233,
+     "name": "Neden",
+     "type": "long_text"
+    },
+    {
+     "id": 12599234,
+     "name": "Koşul",
+     "type": "text"
+    },
+    {
+     "id": 12599235,
+     "name": "Kanıt",
+     "type": "text"
+    },
+    {
+     "id": 12599236,
+     "name": "Etki Derecesi",
+     "type": "single_select",
+     "options": [
+      "Kırılır",
+      "Gözden geçir",
+      "Bilgi"
+     ]
+    },
+    {
+     "id": 12599237,
+     "name": "Güvenilirlik",
+     "type": "single_select",
+     "options": [
+      "Canlı doğrulandı",
+      "Otomatik üretildi",
+      "Claude beyanı",
+      "Kullanıcı kararı",
+      "Tahmin"
+     ]
+    },
+    {
+     "id": 12599238,
+     "name": "Üreten",
+     "type": "single_select",
+     "options": [
+      "Betik",
+      "Claude",
+      "GPT",
+      "Kullanıcı"
+     ]
+    },
+    {
+     "id": 12599239,
+     "name": "Son Doğrulama",
+     "type": "date"
+    },
+    {
+     "id": 12599240,
+     "name": "Kaynak Düğüm",
+     "type": "link_row",
+     "target_id": 1343542,
+     "target": "KNW-005 | Düğümler"
+    },
+    {
+     "id": 12599242,
+     "name": "Hedef Düğüm",
+     "type": "link_row",
+     "target_id": 1343542,
+     "target": "KNW-005 | Düğümler"
+    },
+    {
+     "id": 12685555,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": 1343544,
+   "name": "KNW-007 | Tarama Kayıtları",
+   "group": "09",
+   "group_name": "09 KNW (bilgi grafı ve kaynak hafızası)",
+   "purpose": "KNW-007 Tarama Kayıtları: grafın Baserow/Git/Drive taramalarının sayım ve fark kaydı.",
+   "field_count": 12,
+   "primary_field": "Tarama Kodu",
+   "fields": [
+    {
+     "id": 12599220,
+     "name": "Tarama Kodu",
+     "type": "text",
+     "primary": true
+    },
+    {
+     "id": 12599244,
+     "name": "Tarih",
+     "type": "date"
+    },
+    {
+     "id": 12599245,
+     "name": "Kaynak",
+     "type": "single_select",
+     "options": [
+      "Baserow",
+      "Git",
+      "Drive",
+      "Birleşik"
+     ]
+    },
+    {
+     "id": 12599246,
+     "name": "Kapsam",
+     "type": "text"
+    },
+    {
+     "id": 12599247,
+     "name": "Tarayan",
+     "type": "text"
+    },
+    {
+     "id": 12599248,
+     "name": "Tablo Sayısı",
+     "type": "number"
+    },
+    {
+     "id": 12599249,
+     "name": "İlişki Alanı Sayısı",
+     "type": "number"
+    },
+    {
+     "id": 12599250,
+     "name": "Düğüm Sayısı",
+     "type": "number"
+    },
+    {
+     "id": 12599251,
+     "name": "Kenar Sayısı",
+     "type": "number"
+    },
+    {
+     "id": 12599252,
+     "name": "Bulgular ve Farklar",
+     "type": "long_text"
+    },
+    {
+     "id": 12599253,
+     "name": "Güvenilirlik",
+     "type": "single_select",
+     "options": [
+      "Canlı doğrulandı",
+      "Otomatik üretildi",
+      "Claude beyanı"
+     ]
+    },
+    {
+     "id": 12685617,
+     "name": "Kalıcı Kimlik (UUID)",
+     "type": "text"
     }
    ]
   }

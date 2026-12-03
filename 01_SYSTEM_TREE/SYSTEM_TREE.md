@@ -24,7 +24,7 @@ CIN EXIM
 │   ├── SYS-004 Değişiklik günlüğü  ├── SYS-010 AI oturum ve devir kayıtları
 │   ├── SYS-005 Karar kayıtları     └── SYS-011 AI çalışma ve olay günlüğü
 │   └── SYS-006 Denetim ve testler
-│   (+ eski referans: "Table" — eski AI denetim raporu, SYS-006 ile bağlı, korunur)
+│   (eski referans "Table" 620460 canlıda artık yok; bkz. KNOWN_ISSUES KI-20)
 │
 ├── 03 – AI Analiz ve Geliştirme (bu depo + AI)
 │   ├── Tablo analizi · veri kontrolü · formül denetimi · geliştirme önerisi · test

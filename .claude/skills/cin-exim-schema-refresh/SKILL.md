@@ -44,3 +44,7 @@ Bu işlem Baserow'a **yazmaz**; yalnızca okur ve depodaki dosyaları üretir. Y
 - Betik, ham dosyalarda yalnızca `get_table_schema` biçimini bekler. Başka biçimde ise önce dönüştür.
 - Formül metinleri Baserow'un döndürdüğü haliyle yazılır; Baserow arayüzünde görünenle aynı olmayabilir.
 - Gerçek ticari veri bu belgelere girmez (şema yalnızca yapıdır; seçenek listeleri iş adları taşıyabilir, gizli bilgi içermediğini kontrol et).
+
+## Ek (2026-12-03) — sapma kontrolü
+
+`handover_check.py` canlı Baserow'a bakmaz. Şema belgelerini üretmeden önce ve sonra `python3 -I tools/live_schema_check.py <ham1.json> ...` çalıştır: `INVENTORY.json` ile canlı `get_table_schema` dökümünü karşılaştırır (çıkış 0 = SENKRON). Ham dosyalar **tüm** tabloları kapsamalıdır; kısmi dökümde "yalnız git" satırları çıkar. Tam yeniden üretimde `--base` kullanma (silinmiş tabloyu envanterden çıkarmaz).
