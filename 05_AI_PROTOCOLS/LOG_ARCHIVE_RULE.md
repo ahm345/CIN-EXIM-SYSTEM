@@ -19,7 +19,6 @@ Satır geçmişi/çöp kutusu kısadır (KI-17, beyan: ≈14 gün). **Baserow'da
 | SYS-004 (yapısal değişiklik) | **Hayır** | Geri alma talimatı taşır; kalıcı kayıt. |
 | SYS-005 (kararlar), SYS-008 (görevler), SYS-001/002/003/006/007/009 | **Hayır** | Kalıcı kayıt veya aktif iş. |
 | Operasyonel tablolar | **Hayır** | Bu kural log içindir; iş verisi arşivlenmez/silinmez. |
-| `baserow yedek` (ID 615555) | – | Veritabanı artık yok (SYS-009 v1.9). Satır eski kuralın tarihçesi olarak kaldı. |
 
 ## 3. Tetikleyiciler (öneri)
 
@@ -61,4 +60,3 @@ Hâlâ kullanıcıda:
 - Kullanıcı onayı olmadan Baserow'dan satır silme.
 - `Devam ediyor` oturumu arşivleyip silme; onaysız "Tamamlandı" yapma.
 - Arşive gerçek şirket/banka/ödeme verisi veya parola koyma (log kayıtlarında varsa arşivlemeden önce kullanıcıya bildir).
-- (`baserow yedek` ID 615555 artık yok; eski kural tarihçedir.)

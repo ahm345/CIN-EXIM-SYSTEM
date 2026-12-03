@@ -12,7 +12,7 @@
 | UUID alanı | 50 tablonun 50'sinde var (şema). Değer doluluğu/tekilliği **02.12 yedeğinde** 1252 satırda doğrulandı (boş/geçersiz/yinelenen 0); canlıda yeniden taranmadı |
 | SYS-009 protokol | v1.10 (R12 kapanış kuralı, 02.12.2026) — bkz. `PROTOCOL_MIRROR.md` |
 | Satır sayıları (03.12 sabahı, canlı) | SYS-008 80 · SYS-004 50 · SYS-005 29 · SYS-010 29 · SYS-006 11 · SYS-011 17 |
-| Yedek | Drive Drive SURECYONETIM › 03_YEDEK › 2026-12-02_baserow-263856_tam: 50 tablo, 1252 satır, SHA-256 manifestle eşleşti; yedek anı yaklaşık 02.12 09:20–11:14 UTC (kesin an bilinmiyor); manifest imzası doğrulanmadı; graf/karar kayıtlarının bir kısmını (ör. DEC-SYS-029, CHG-SYS-040) **içermez** → yapısal işten önce taze yedek |
+| Yedek | Drive SURECYONETIM › 03_YEDEK › 2026-12-02_baserow-263856_tam: 50 tablo, 1252 satır, SHA-256 manifestle eşleşti; yedek anı yaklaşık 02.12 09:20–11:14 UTC (kesin an bilinmiyor); manifest imzası doğrulanmadı; graf/karar kayıtlarının bir kısmını (ör. DEC-SYS-029, CHG-SYS-040) **içermez** → yapısal işten önce taze yedek |
 | Geri yükleme | Kullanıcı yedeği ayrı veritabanına elle yükleyip saydı, "normal" dedi (SYS-007 `RST-20261202-001`; Claude yeni veritabanını görmedi → kullanıcı beyanı). TASK-BAK-001 kullanıcı doğrulamasıyla kapandı (SYS-008 ID 20) |
 | Git | `main` = 91455e6 (2026-11-23). Bu dal (`ai/claude/git-master-sync-20261203`) şemayı ve protokol aynasını canlıya hizalar; **main'e birleştirme kullanıcı onayı bekliyor** |
 
