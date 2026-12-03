@@ -6,6 +6,246 @@
 
 <!-- KAYITLAR (en yeni üstte) -->
 
+## 2026-11-08T16:01:05+03:00 → 2026-12-03T08:29:21+03:00
+
+Şema özeti: `5f2d986ef22c` → `0f3f03db8167`
+
+| Sayı | Önce | Sonra |
+|---|---|---|
+| Tablo | 44 | 50 |
+| Alan | 896 | 1018 |
+| İlişki alanı | 223 | 235 |
+| Formül | 91 | 91 |
+
+Özet: 7 tablo eklendi, 1 tablo silindi, 53 alan eklendi, 7 seçenek listesi değişti, 1 alan silindi, 2 alan adı değişti
+
+### Bakım ve Yedek Parça
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Belgeler
+
+- `Aktif`: **alan eklendi** — `boolean`
+- `Belge Kodu`: **alan eklendi** — `text`
+- `Drive Dosya ID`: **alan eklendi** — `text`
+- `Drive Linki`: **alan eklendi** — `text`
+- `Format`: **alan eklendi** — `single_select`
+- `Geçerli Incoterm`: **seçenek listesi değişti** — eklenen: `CPT`, `DPU`, `FAS`, `CFR`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+- `Tür`: **seçenek listesi değişti** — eklenen: `Deniz Konşimentosu (B/L)`, `CMR Karayolu Taşıma Belgesi`, `Hava Konşimentosu (AWB)`, `Niyet Mektubu (LOI)`, `Teklif`
+- `Örnek`: **alan eklendi** — `boolean`
+
+### CHAT-001 | Konular
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### CHAT-002 | Notlar
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### CHAT-003 | Sorular
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Ekipman Lotları
+
+- `Aktif`: **alan eklendi** — `boolean`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Firmalar
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Gelir Gider Dengesi
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Geri Ödeme Planı
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Giderler ve Vergiler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Gümrük İşlemleri
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Hizmet Kayıtları
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### KNW-001 | Konular
+
+- **tablo eklendi** — 18 alanla eklendi
+
+### KNW-002 | AI Görüşleri
+
+- **tablo eklendi** — 9 alanla eklendi
+
+### KNW-003 | İlişkiler
+
+- **tablo eklendi** — 6 alanla eklendi
+
+### KNW-004 | Kaynaklar
+
+- **tablo eklendi** — 7 alanla eklendi
+
+### KNW-005 | Düğümler
+
+- **tablo eklendi** — 14 alanla eklendi
+
+### KNW-006 | Kenarlar
+
+- **tablo eklendi** — 12 alanla eklendi
+
+### KNW-007 | Tarama Kayıtları
+
+- **tablo eklendi** — 12 alanla eklendi
+
+### Kira ve Tahsilat Planı
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Krediler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Kur Takibi
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Makineler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Muafiyetler ve Teşvikler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Projeler
+
+- `Aktif`: **alan eklendi** — `boolean`
+- `Incoterm`: **seçenek listesi değişti** — eklenen: `CPT`, `DPU`, `FAS`, `CFR`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-001 | Sistem Ana İndeksi
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-002 | Sistem Sürüm Kayıtları
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-003 | Sistem Yedek Paketleri
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-004 | Sistem Değişiklik Günlüğü
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-005 | Sistem Karar Kayıtları
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-006 | Sistem Denetim ve Testleri
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+- `Kaynak Eski Rapor Kaydı`: **alan silindi** — `link_row` silindi
+
+### SYS-007 | Sistem Geri Yükleme ve Klonlama
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-008 | Sistem Görev ve Geliştirme Takibi
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-009 | AI İşletim Protokolü
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### SYS-010 | AI Oturum ve Devir Kayıtları
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+- `Oluşturulma Zamanı`: **alan adı değişti** — `Created on` → `Oluşturulma Zamanı`
+- `Son Değişiklik Zamanı`: **alan adı değişti** — `Last modified` → `Son Değişiklik Zamanı`
+
+### SYS-011 | AI Çalışma ve Olay Günlüğü
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryo Değerlendirme
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryo Finansman Dilimleri
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryo Gelir Gider Akışı
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryo Varsayımları
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryo Ödeme Planı
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Senaryolar
+
+- `Incoterm`: **seçenek listesi değişti** — eklenen: `CPT`, `DPU`, `FAS`, `CFR`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Sevkiyatlar
+
+- `Aktif`: **alan eklendi** — `boolean`
+- `Incoterm`: **seçenek listesi değişti** — eklenen: `CPT`, `DPU`, `FAS`, `CFR`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+- `Taşıma Türü`: **seçenek listesi değişti** — eklenen: `Havayolu`, `Denizyolu`, `Kara + Demiryolu`, `Deniz + Demiryolu`, `Hava + Kara`
+
+### Sigortalar
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Sözleşmeler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Süreç Adımları
+
+- `Aktif`: **alan eklendi** — `boolean`
+- `Geçerli Incoterm`: **seçenek listesi değişti** — eklenen: `CPT`, `DPU`, `FAS`, `CFR`
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Table
+
+- **tablo silindi** — 8 alanıyla silindi
+
+### Tahsisler
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Teminatlar
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### Yazışmalar
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+### İmalat ve Tedarik
+
+- `Kalıcı Kimlik (UUID)`: **alan eklendi** — `text`
+
+---
+
+
 ## 2026-11-07T21:57:34+03:00 → 2026-11-08T16:01:05+03:00
 
 Şema özeti: `802b670adb80` → `5f2d986ef22c`

@@ -11,8 +11,7 @@ Ardından SYS-001 ana indeksini ve SYS-010 son devir kaydını incele.
 Erişim yoksa bunu bildir; okumuş gibi davranma.
 İlk mesajda CHAT-001'i oku ve açık, yarım kalan, biten konuların başlıklarını listele; kullanıcı seçince CHAT_PROTOCOL.md'ye göre devam et.
 Bu talimat veri değiştirme yetkisi vermez: tablo, alan, ilişki, formül veya kayıt
-değişikliği için kullanıcının açık onayı gerekir. "baserow yedek" (ID 615555)
-veritabanına yazma.
+değişikliği için kullanıcının açık onayı gerekir.
 ```
 
 (Metin, SYS-008 `TASK-AI-BOOT-001` açıklamasındaki resmi metinle uyumludur; GitHub satırı ve yazma yasağı eklenmiştir.)
