@@ -12,7 +12,8 @@ Bu dosya **bu deponun** teknik değişikliklerini kronolojik tutar. Baserow yap�
 | Neden? | Git 9–10 gün geride kalmıştı (44 tablo, protokol v1.8); AI eski haritayla başlama riski. Kullanıcı isteği 2026-12-03 08:25 (Git senkronu Claude Code'da). Başka bir YZ'nin ZIP incelemesi aynı sapmayı bağımsız buldu (44→50, v1.8→v1.10, `--base` eski tabloyu silmiyor, `handover_check` canlıyı görmüyor). |
 | Baserow / Drive bağlantısı | Baserow'a bu dal yazmaz. Şema girdisi: `get_table_schema` dökümleri (02.12 03:47 UTC tam; 03.12 05:27 UTC 29 tablo yeniden okundu, farksız). SYS-004/SYS-008/SYS-010 kayıtları ayrı yazılır. |
 | Test | `build_*` araçları çıkış 0; `handover_check` 0 hata; `live_schema_check` güncel envanterde SENKRON, 44'lük eski envanterde 71 sapma (negatif test). Şema girdisinin 21 tablosu (SYS/CHAT/KNW) 02.12 dökümünden; canlı yeniden okumayla alan sayıları örtüştü, alan alan karşılaştırma yalnız 29 tabloda yapıldı. |
-| Yapılmadı | MASTER v0.5 (Drive dosyası yerinde düzenlenemez; karar bekliyor), panel (v25/v26, bayat, dokunulmadı), `main`'e birleştirme (onay bekliyor). |
+| MASTER | `01_SYSTEM_TREE/MASTER_SYSTEM_ARCHITECTURE.md` v0.5: asıl yer Git (kullanıcı kararı 03.12.2026; Drive v0.4 yerinde düzenlenemiyordu). Düzeltmeler: §4 "KNW-005/006'da UUID yok" yanlıştı (50/50 tabloda var), Git/yedek/protokol/SYS-010 durumu, silinmiş yedek DB atıfı, R12. |
+| Yapılmadı | Panel (v25/v26, bayat, dokunulmadı). `main`'e birleştirme kullanıcı onayıyla (03.12.2026) yapıldı. |
 
 ---
 
