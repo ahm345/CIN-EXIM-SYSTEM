@@ -115,6 +115,7 @@ Adımlar ve etki analizi şablonu: `05_AI_PROTOCOLS/FEATURE_REQUEST_WORKFLOW.md`
 | `python3 -I tools/build_xray.py` | Röntgen, etki analizi, bağımlılık grafiği, şema özeti üretir; `--impact "Tablo.Alan"` tek alanın etkisini yazar |
 | `python3 -I tools/schema_diff.py` | Son anlık görüntü ile güncel envanteri karşılaştırır, farkı yazar, yeni anlık görüntü alır |
 | `python3 -I tools/live_schema_check.py <ham.json>...` | `INVENTORY.json` ile CANLI `get_table_schema` dökümünü karşılaştırır (SENKRON / SAPMA); handover_check bunu yapmaz |
+| `python3 -I tools/sync_check.py --tables <list_tables.json> --protocol-version <sürüm> --git-main <sha>` | Seviye 0 ucuz parmak izi (tablo kümesi, protokol sürümü, Git main, yedek yaşı); oturum başında çalıştır. Önceki durum: `06_TASKS_AND_HANDOVER/SYNC_STATE.json`. Kural: `05_AI_PROTOCOLS/SOURCE_OF_TRUTH.md` (her bilgi türünün tek kaynağı; kopyalar elle yazılmaz) |
 | `python3 -I tools/build_field_dictionary.py` | Alan sözlüğünü üretir |
 | `python3 -I tools/handover_check.py` | Depo tarafı tutarlılık/devir kontrolü (`cin-exim-handover-check` skill'inin parçası) |
 | `python3 -I tools/inbox_diff.py 08_INBOX/<paket> [--show]` | Gelen kutusu paketini depodakiyle karşılaştırır (yeni/değişmiş/aynı/belirsiz/üretilen; silinen satır uyarısı); **hiçbir şey yazmaz** |

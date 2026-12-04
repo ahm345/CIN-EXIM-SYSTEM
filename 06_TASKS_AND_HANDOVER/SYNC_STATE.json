@@ -1,0 +1,212 @@
+{
+ "_aciklama": "tools/sync_check.py durum dosyası. Elle düzenlenmez. Kaynak: Baserow list_tables (kimlik+ad), Git main, SYS-009 sürümü, yedek tarihi.",
+ "tables": [
+  [
+   1299125,
+   "Firmalar"
+  ],
+  [
+   1299126,
+   "Projeler"
+  ],
+  [
+   1299127,
+   "Ekipman Lotları"
+  ],
+  [
+   1299128,
+   "İmalat ve Tedarik"
+  ],
+  [
+   1299129,
+   "Krediler"
+  ],
+  [
+   1299130,
+   "Teminatlar"
+  ],
+  [
+   1299131,
+   "Sevkiyatlar"
+  ],
+  [
+   1299132,
+   "Gümrük İşlemleri"
+  ],
+  [
+   1299133,
+   "Belgeler"
+  ],
+  [
+   1299134,
+   "Kira ve Tahsilat Planı"
+  ],
+  [
+   1299135,
+   "Giderler ve Vergiler"
+  ],
+  [
+   1299136,
+   "Bakım ve Yedek Parça"
+  ],
+  [
+   1299137,
+   "Süreç Adımları"
+  ],
+  [
+   1299810,
+   "Geri Ödeme Planı"
+  ],
+  [
+   1299811,
+   "Yazışmalar"
+  ],
+  [
+   1299812,
+   "Muafiyetler ve Teşvikler"
+  ],
+  [
+   1299813,
+   "Makineler"
+  ],
+  [
+   1299814,
+   "Hizmet Kayıtları"
+  ],
+  [
+   1299815,
+   "Gelir Gider Dengesi"
+  ],
+  [
+   1299816,
+   "Kur Takibi"
+  ],
+  [
+   1301364,
+   "Sözleşmeler"
+  ],
+  [
+   1301365,
+   "Tahsisler"
+  ],
+  [
+   1301366,
+   "Sigortalar"
+  ],
+  [
+   1301798,
+   "SYS-001 | Sistem Ana İndeksi"
+  ],
+  [
+   1301799,
+   "SYS-002 | Sistem Sürüm Kayıtları"
+  ],
+  [
+   1301800,
+   "SYS-003 | Sistem Yedek Paketleri"
+  ],
+  [
+   1301801,
+   "SYS-004 | Sistem Değişiklik Günlüğü"
+  ],
+  [
+   1301802,
+   "SYS-005 | Sistem Karar Kayıtları"
+  ],
+  [
+   1301803,
+   "SYS-006 | Sistem Denetim ve Testleri"
+  ],
+  [
+   1301804,
+   "SYS-007 | Sistem Geri Yükleme ve Klonlama"
+  ],
+  [
+   1301805,
+   "SYS-008 | Sistem Görev ve Geliştirme Takibi"
+  ],
+  [
+   1301819,
+   "SYS-009 | AI İşletim Protokolü"
+  ],
+  [
+   1301820,
+   "SYS-010 | AI Oturum ve Devir Kayıtları"
+  ],
+  [
+   1301821,
+   "SYS-011 | AI Çalışma ve Olay Günlüğü"
+  ],
+  [
+   1303465,
+   "Senaryolar"
+  ],
+  [
+   1303466,
+   "Senaryo Finansman Dilimleri"
+  ],
+  [
+   1303467,
+   "Senaryo Ödeme Planı"
+  ],
+  [
+   1303468,
+   "Senaryo Varsayımları"
+  ],
+  [
+   1303469,
+   "Senaryo Değerlendirme"
+  ],
+  [
+   1303470,
+   "Senaryo Gelir Gider Akışı"
+  ],
+  [
+   1306063,
+   "CHAT-001 | Konular"
+  ],
+  [
+   1306064,
+   "CHAT-002 | Notlar"
+  ],
+  [
+   1306065,
+   "CHAT-003 | Sorular"
+  ],
+  [
+   1337015,
+   "KNW-001 | Konular"
+  ],
+  [
+   1337016,
+   "KNW-002 | AI Görüşleri"
+  ],
+  [
+   1337017,
+   "KNW-003 | İlişkiler"
+  ],
+  [
+   1337018,
+   "KNW-004 | Kaynaklar"
+  ],
+  [
+   1343542,
+   "KNW-005 | Düğümler"
+  ],
+  [
+   1343543,
+   "KNW-006 | Kenarlar"
+  ],
+  [
+   1343544,
+   "KNW-007 | Tarama Kayıtları"
+  ]
+ ],
+ "tables_fp": "a06c1d06d57a",
+ "table_count": 50,
+ "protocol_version": "1.10",
+ "git_main": "9d7ab2bcedb9a1a09e35072fc66e2dcdcfe080b2",
+ "backup_date": "2026-12-02",
+ "last_struct_change": null,
+ "synced_at": "2026-12-04 (bu dosya 04.12 başlangıç durumudur; INVENTORY.json 03.12 08:29 ve canlı list_tables 04.12 ile aynı 50 tablo)"
+}

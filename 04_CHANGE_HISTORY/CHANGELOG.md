@@ -4,6 +4,16 @@ Bu dosya **bu deponun** teknik değişikliklerini kronolojik tutar. Baserow yap�
 
 ---
 
+## repo-v0.5.1 — 2026-12-04 — Tek kaynak kuralı ve Seviye 0 senkron kontrolü
+
+| Alan | Değer |
+|---|---|
+| Ne değişti? | Yeni `05_AI_PROTOCOLS/SOURCE_OF_TRUTH.md` (bilgi türü → tek kaynak; kopyalar işaretçi veya üretilmiş; kademeli kontrol Seviye 0/1/2). Yeni `tools/sync_check.py` ve `06_TASKS_AND_HANDOVER/SYNC_STATE.json`. `SYSTEM_TREE.md` bayat satırları düzeltildi (2026-11-06 tarihi, KNW tabloları yok, "yedek doğrulanmadı", araç listesi). `AI_START.md` araç tablosuna sync_check eklendi. |
+| Neden? | Kullanıcı kararı 04.12.2026: her bilgi türünün tek kaynağı olsun, kopyalar elle yazılmasın. Bulgu: Drive `INDEX.md` (22.11) silinmiş eski yedek ifadesini taşıyor; `SYSTEM_TREE.md` repo-v0.5.0'da kısmen güncellenmişti. |
+| Baserow / Drive bağlantısı | Baserow karar/görev/oturum kayıtları ayrı yazılır (SYS-005, SYS-008, SYS-010). Drive: `00_BURADAN_BASLA` ve eski INDEX'in arşive taşınması ayrı adım. |
+| Test | `sync_check.py`: envanterden üretilen girdiyle SENKRON (çıkış 0), bir tablo adı ve protokol sürümü değiştirilmiş girdiyle SAPMA (çıkış 1). Girdi canlı değil envanterden türetildi; canlı `list_tables` 04.12 ile tablo kimlik kümesi ayrıca elle karşılaştırıldı (50/50 aynı). |
+| Yapılmadı | Tablo içi alan değişikliği Seviye 0'da görünmez; zaman alanları 45 tabloda yok (TASK-ZAMAN-001 öneri); Apps Script kararı bekliyor. |
+
 ## repo-v0.5.0 — 2026-12-03 — Git'in canlı Baserow'a hizalanması (TASK-GIT-SCHEMA-001, TASK-GIT-MASTER-001 kısmi)
 
 | Alan | Değer |
