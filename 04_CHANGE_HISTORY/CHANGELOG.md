@@ -13,6 +13,7 @@ Bu dosya **bu deponun** teknik değişikliklerini kronolojik tutar. Baserow yap�
 | Baserow / Drive bağlantısı | Baserow karar/görev/oturum kayıtları ayrı yazılır (SYS-005, SYS-008, SYS-010). Drive: `00_BURADAN_BASLA` ve eski INDEX'in arşive taşınması ayrı adım. |
 | Test | `sync_check.py`: envanterden üretilen girdiyle SENKRON (çıkış 0), bir tablo adı ve protokol sürümü değiştirilmiş girdiyle SAPMA (çıkış 1). Girdi canlı değil envanterden türetildi; canlı `list_tables` 04.12 ile tablo kimlik kümesi ayrıca elle karşılaştırıldı (50/50 aynı). |
 | Yapılmadı | Tablo içi alan değişikliği Seviye 0'da görünmez; zaman alanları 45 tabloda yok (TASK-ZAMAN-001 öneri); Apps Script kararı bekliyor. |
+| Ek (05.12.2026) | SYS-009 v1.12 (kademeli yedek, DEC-SYS-031, CHG-SYS-042; başka bir YZ oturumu yazdı) ile hizalandı: `PROTOCOL_MIRROR.md` v1.12 eki, `YEDEK_KONTROL_LISTESI.md` yeniden yazıldı (Kademe A/B/C; eski `99_YEDEK` yanlışı düzeltildi; TASK-GIT-YEDEK-001), `SOURCE_OF_TRUTH.md` zaman alanı bölümü düzeltildi (MCP created_on/updated_on göstermez ve oluşturamaz; alan arayüzden eklenir, TASK-ZAMAN-001), `AI_START.md` Drive `BURADAN_BASLA.md` işaretçisi ve yedek cümlesi, `SYNC_STATE.json` protokol 1.12. |
 
 ## repo-v0.5.0 — 2026-12-03 — Git'in canlı Baserow'a hizalanması (TASK-GIT-SCHEMA-001, TASK-GIT-MASTER-001 kısmi)
 

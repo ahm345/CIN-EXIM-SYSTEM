@@ -5,7 +5,7 @@
 | Sürüm | Ne | Nerede | Şu an |
 |---|---|---|---|
 | **Sistem (Baserow) sürümü** | Veritabanı yapısı | SYS-001 `Aktif Sürüm`, SYS-002 | `SYS-FOUNDATION-0.1` (kurulum taslağı, doğrulama bekliyor — SYS-001 beyanı) |
-| **Protokol sürümü** | AI işletim protokolü | SYS-009 `Protokol Sürümü` | `1.10` (canlı okundu 2026-12-03) |
+| **Protokol sürümü** | AI işletim protokolü | SYS-009 `Protokol Sürümü` | `1.12` (SYS-004 CHG-SYS-042 ve SYS-010 kayıtlarından, 2026-12-05) |
 | **Depo (Git) sürümü** | Bu depodaki belgeler ve araçlar | Git etiketi + `04_CHANGE_HISTORY/CHANGELOG.md` | `repo-v0.5.0` (dalda; main onayı bekliyor) |
 
 Git etiketleri **`repo-vX.Y.Z`** biçimindedir; böylece Baserow sistem sürümüyle karışmaz.

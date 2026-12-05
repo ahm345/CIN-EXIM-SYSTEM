@@ -10,7 +10,7 @@
 | Tablo | 50 (operasyonel + 6 senaryo + 11 SYS + 3 CHAT + 7 KNW). Eski `Table` (ID 620460) canlıda **yok**; 05.11 denetim raporu orada idi |
 | Alan / ilişki alanı / formül | 1018 / 235 / 91 (`02_DATABASE_SCHEMA/INVENTORY.json`, hash `0f3f03db8167`, 2026-12-03T08:29:21+03:00) |
 | UUID alanı | 50 tablonun 50'sinde var (şema). Değer doluluğu/tekilliği **02.12 yedeğinde** 1252 satırda doğrulandı (boş/geçersiz/yinelenen 0); canlıda yeniden taranmadı |
-| SYS-009 protokol | v1.10 (R12 kapanış kuralı, 02.12.2026) — bkz. `PROTOCOL_MIRROR.md` |
+| SYS-009 protokol | v1.12 (04.12.2026: kademeli yedek, DEC-SYS-031, CHG-SYS-042; tek kaynak kuralı DEC-SYS-030 ve R12 kapanış kuralı bunun içinde geçerli) — bkz. `PROTOCOL_MIRROR.md`, `SOURCE_OF_TRUTH.md` |
 | Satır sayıları (03.12 sabahı, canlı) | SYS-008 80 · SYS-004 50 · SYS-005 29 · SYS-010 29 · SYS-006 11 · SYS-011 17 |
 | Yedek | Drive SURECYONETIM › 03_YEDEK › 2026-12-02_baserow-263856_tam: 50 tablo, 1252 satır, SHA-256 manifestle eşleşti; yedek anı yaklaşık 02.12 09:20–11:14 UTC (kesin an bilinmiyor); manifest imzası doğrulanmadı; graf/karar kayıtlarının bir kısmını (ör. DEC-SYS-029, CHG-SYS-040) **içermez** → yapısal işten önce taze yedek |
 | Geri yükleme | Kullanıcı yedeği ayrı veritabanına elle yükleyip saydı, "normal" dedi (SYS-007 `RST-20261202-001`; Claude yeni veritabanını görmedi → kullanıcı beyanı). TASK-BAK-001 kullanıcı doğrulamasıyla kapandı (SYS-008 ID 20) |

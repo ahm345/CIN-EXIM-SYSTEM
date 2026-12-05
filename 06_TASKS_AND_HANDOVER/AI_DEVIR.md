@@ -32,3 +32,13 @@ Kullanıcı onayı olmadan Baserow'da yapı/kayıt değiştirme yok. Baserow ve 
 - Canlı: 50 tablo (KNW-001..007 dahil, eski `Table` yok), 1018 alan, SYS-010 ID 29 son oturum. Durum: `CURRENT_STATE.md`. Yedek: Drive SURECYONETIM › 03_YEDEK › 2026-12-02_baserow-263856_tam (TASK-BAK-001 kapandı; yedek taze değil).
 - Git: bu dal şema belgelerini ve protokol aynasını canlıya hizaladı; `main` onay bekliyor. `tools/live_schema_check.py` ile sapma ölçülür.
 - Sıradaki adım: kullanıcı dalı onaylar; MASTER v0.5 kararı (Drive dosyası yerinde düzenlenemez); TASK-GRAF-007.
+
+## Güncelleme 2026-12-04 (tek kaynak kuralı; Claude Code, CLAUDE-20261203-003 devamı)
+- Kullanıcı kararı DEC-SYS-030: her bilgi türünün tek kaynağı; kopyalar işaretçi veya üretilmiş. Belge: `05_AI_PROTOCOLS/SOURCE_OF_TRUTH.md`; protokol **v1.11** (CHG-SYS-041). Seviye 0 kontrolü: `tools/sync_check.py`, durum `06_TASKS_AND_HANDOVER/SYNC_STATE.json`.
+- Açık görevler (SYS-008): TASK-TEK-KAYNAK-001 (ID 81; Drive `00_BURADAN_BASLA` ve eski INDEX'i arşive taşıma sürüyor), TASK-ZAMAN-001 (ID 82; 45 tabloda zaman alanı yok, yapısal, onay+taze yedek), TASK-APPS-001 (ID 83; Apps Script A–F kararı kullanıcıda), TASK-SEV-001 (ID 22; bulgu canlıda doğrulandı, formül değişmedi, onay+taze yedek bekliyor).
+- Bu dosyadaki ve diğer elle yazılmış kopyalardaki sayılar eskiyebilir; kaynağa bak (SYS-009, `SCHEMA_VERSION.json`, SYS-010).
+
+## Güncelleme 2026-12-05 (Claude Code, CLAUDE-20261205-002)
+- Başka YZ oturumları 04–05.12'de Baserow'a yazdı (Git'e erişimleri yoktu): SYS-009 **v1.12** (kademeli yedek; DEC-SYS-031, CHG-SYS-042), DEC-SYS-032 (kademeli test ilkeleri, Test Günlüğü = mevcut SYS-006 genişletilir), SYS-008 ID 84 (TASK-TEST-001), 85 (TASK-KNW-003), 86 (TASK-GIT-YEDEK-001), Drive `BURADAN_BASLA.md`. `CHG-SYS-041` kodu SYS-004'te iki kez var: ID 52 asıl, ID 51 yinelenen (silinmedi, çapraz işaretli).
+- Bu dalda yapılan: protokol aynası v1.12, `YEDEK_KONTROL_LISTESI.md` kademeli, `SOURCE_OF_TRUTH.md` zaman alanı düzeltmesi, `AI_START.md` Drive işaretçisi. Dal main'e birleşmedi; birleştirme kullanıcı onayı bekliyor.
+- Zaman alanları (TASK-ZAMAN-001, ID 82): Baserow MCP bu alan türlerini oluşturamıyor; kullanıcı Baserow arayüzünden ekleyecek (önce 16 tablo). Eklenince şema belgeleri yenilenmelidir (`cin-exim-schema-refresh`).

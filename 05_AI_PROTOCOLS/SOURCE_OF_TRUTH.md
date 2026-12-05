@@ -23,7 +23,7 @@
 
 ## Ghost/spagetti önleme: kayıt kimliği
 - Her kaydın kimliği **Kalıcı Kimlik (UUID)** alanıdır (canlıda 50/50 tabloda var). Senkron ve karşılaştırma UUID ile yapılır, satır numarası veya metin başlığıyla değil.
-- **Zaman alanı durumu (04.12 envanterine göre):** "Oluşturulma Zamanı" / "Son Değişiklik Zamanı" alanları yalnızca 5 tabloda var (SYS-010, SYS-011, CHAT-001..003). Diğer 45 tabloda yok; bu yüzden satır düzeyinde "neyin değiştiği" şimdilik anlaşılamaz. Alan eklemek yapısal değişikliktir: açık onay + taze yedek gerekir (DEC-SYS-014). Önerilen görev: TASK-ZAMAN-001.
+- **Zaman alanı durumu (04.12 envanterine göre):** "Oluşturulma Zamanı" / "Son Değişiklik Zamanı" alanları yalnızca 5 tabloda var (SYS-010, SYS-011, CHAT-001..003). Diğer 45 tabloda yok. 05.12 düzeltmesi (CLAUDE-20261204-001/002 bulguları, SYS-008 ID 82): Baserow 2 Aralık dışa aktarmasında her satırda yerleşik `created_on`/`updated_on` var (1252/1252), ama Baserow MCP satır çıktısında görünmez ve MCP `create_fields` bu alan türlerini oluşturamaz (denendi, reddedildi). Çözüm: kullanıcı Baserow arayüzünden `Oluşturulma Zamanı` / `Son Değişiklik Zamanı` alanlarını ekler (önce 16 tablo; Kademe A, yedek gerekmez, DEC-SYS-031); ardından tek CHG ve şema belgelerinin yenilenmesi. Sahte (elle yazılan) tarih alanı açılmaz. Görev: TASK-ZAMAN-001 (Bekliyor).
 
 ## Kademeli kontrol (gereksiz yük bindirmeden)
 `tools/sync_check.py` Seviye 0 kontrolünü yapar; her oturum başında çalıştırılabilir.
