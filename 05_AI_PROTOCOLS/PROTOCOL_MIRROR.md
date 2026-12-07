@@ -1,5 +1,7 @@
 # SYS-009 Protokol Yansıması — İŞARETÇİ (v2.0, 07.12.2026)
 
+> Güncel protokol sürümü **2.0** (canlı SYS-009 `Protokol Sürümü`; `tools/handover_check.py` bu satırı okur, elle değiştirme: sürüm değişince canlıdan güncelle).
+>
 > **GÜNCEL DURUM (07.12.2026, CLAUDE-20261206-004, SYS-010 ID 41):** Canlı Baserow SYS-009 `Protokol Sürümü` = **2.0** (06.12.2026, DEC-SYS-036, SYS-004 `CHG-SYS-047`, düzeltme `CHG-SYS-051`). Protokol artık sürüm etiketli eklerden değil, konu bazlı **tek metinden** oluşur. **Bu dosyanın aşağıdaki gövdesi v1.4–v1.12 dönemine aittir ve TARİHSELDİR; güncel kural olarak okunmaz.** Güncel kural için tek kaynak: Baserow SYS-009 (`AI-BOOT-EXIT-001`, tablo 1301819, kayıt ID 1). Bu dosya elle kopya TUTMAZ (DEC-SYS-030): v2.0 metni burada çoğaltılmadı, yalnızca işaret edilir.
 >
 > v2.0 alan eşlemesi: `Giriş Zorunlu Adımlar` = giriş; `Çalışma Sırasında Kayıt Kuralları` = hafif kayıt + kesilme önleme (R1–R9) + R10/R11 + kayıt hijyeni; `Çıkışta Zorunlu Adımlar` = kapanış + R12; `Yasaklar ve Yetki Sınırları` = yetki + Drive + Kademe A/B/C; `Eksik Bilgi Yönetimi` = eksik bilgi + toplu soru + tek kaynak; `Okuma Sırası` = sıra + KNW kuralı. Eski v1.13 tam metni: SYS-004 `CHG-SYS-047` "Önceki Durum".
