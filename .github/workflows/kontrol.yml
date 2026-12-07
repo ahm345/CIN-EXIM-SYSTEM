@@ -1,0 +1,35 @@
+# TASLAK (SYS-008 ID 97 TASK-OTOMATIK-KONTROL-001). GERÇEK Baserow'a karşı DENENMEDİ.
+# Önce Actions sekmesinden "Run workflow" ile elle dene. Secret'lar yoksa iş anlaşılır hata verir.
+# Salt okunur: Baserow'a yalnız GET; depoya yazmaz (rapor iş özetinde ve artifact'ta). Sapma = kırmızı iş.
+name: kontrol
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"      # her gün 05:00 UTC: Seviye 0 (+ pazartesi Seviye 2)
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    env:
+      BASEROW_URL: ${{ secrets.BASEROW_URL }}
+      BASEROW_EMAIL: ${{ secrets.BASEROW_EMAIL }}
+      BASEROW_PASSWORD: ${{ secrets.BASEROW_PASSWORD }}
+      BASEROW_JWT: ${{ secrets.BASEROW_JWT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seviye 0 (tablo kümesi)
+        run: |
+          python3 -I tools/baserow_fetch.py tables "$RUNNER_TEMP/list_tables.json"
+          python3 -I tools/sync_check.py --tables "$RUNNER_TEMP/list_tables.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Seviye 2 (alan/formül; pazartesi veya elle)
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 -I tools/baserow_fetch.py schema "$RUNNER_TEMP/schema.json"
+            python3 -I tools/live_schema_check.py "$RUNNER_TEMP/schema.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Seviye 2 yalnız pazartesi/elle" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
