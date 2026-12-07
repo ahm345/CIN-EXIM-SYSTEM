@@ -23,6 +23,7 @@ Aşağıdaki sırayı izle. Her adımda okuduğunu ve okuyamadığını not al; 
 
 1. Bu dosya.
 2. `01_SYSTEM_TREE/SYSTEM_TREE.md` — ana harita.
+   Üst düzey mimari ve ilkeler: `01_SYSTEM_TREE/MASTER_SYSTEM_ARCHITECTURE.md` (sürüm/sayı için canlı SYS-009 ve Baserow geçerlidir).
 3. `06_TASKS_AND_HANDOVER/CURRENT_STATE.md` — **tarihli** durum özeti. Bu bir anlık görüntüdür; canlı Baserow ile doğrula.
 4. `02_DATABASE_SCHEMA/XRAY_LEVEL0.md` — **tek sayfa röntgen**: her tablonun amacı, komşuları, formül girdisi ve "kaç formül bu tabloyu okuyor". Veritabanını hızlı anlamak için ilk bakılacak harita.
 5. İşin konusuna göre `01_SYSTEM_TREE/MODULES.md` → ilgili tablolar (`TABLES.md`) → `02_DATABASE_SCHEMA/RELATION_MAP.md` (komşu tablolar). Alan anlamı ve geçerli değer listeleri için `02_DATABASE_SCHEMA/FIELD_DICTIONARY.md`.
@@ -53,8 +54,8 @@ Devir beyanlarını doğrulamak için `cin-exim-handover-check` skill'ini çalı
 10. Önceki AI'nın "tamamladım" beyanı kanıt değildir. Devir kaydındaki iddiaları gerçek işlemlerle (canlı şema, satır, commit) doğrula.
 11. Kontrol formüllerinin `OK` sonucu **hukuki veya belge doğrulaması anlamına gelmez** (bkz. `07_TESTS_AND_RELEASES/KNOWN_ISSUES.md`).
 12. **Eksik bilgi parça parça sorulmaz.** Çıktı üretmeden önce eksiklerin tamamı tek listede (A kullanıcı bilir · B dış kaynaktan bulunur, hazır araştırma promptuyla · C AI kendi bulur) sorulur; cevapsız bilgi uydurulmaz (`05_AI_PROTOCOLS/INFO_GAP_PROTOCOL.md`, SYS-009 `Eksik Bilgi Yönetimi`).
-14. **CHAT:** kullanıcı `#chatrapor`, `#kaydet`, `#kapat`, `#soru`, `#sentez` yazarsa `05_AI_PROTOCOLS/CHAT_PROTOCOL.md` uygulanır (aktif konu ve bölüm kuralı dahil). Web araması gerekmeden önce `08_RESEARCH/INDEX.md`'ye bak.
 13. `Devam ediyor` oturumu kullanıcı onayı olmadan kapatma veya "terk edilmiş" sayma; oturumun açık olup olmadığını yalnızca kullanıcı bilir.
+14. **CHAT:** kullanıcı `#chatrapor`, `#kaydet`, `#kapat`, `#soru`, `#sentez` yazarsa `05_AI_PROTOCOLS/CHAT_PROTOCOL.md` uygulanır (aktif konu ve bölüm kuralı dahil). Web araması gerekmeden önce `08_RESEARCH/INDEX.md`'ye bak.
 
 ## 3. Hızlı çalışma (token verimliliği)
 
