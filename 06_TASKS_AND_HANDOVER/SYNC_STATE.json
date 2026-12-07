@@ -204,9 +204,9 @@
  ],
  "tables_fp": "a06c1d06d57a",
  "table_count": 50,
- "protocol_version": "1.12",
+ "protocol_version": "2.0",
  "git_main": "9d7ab2bcedb9a1a09e35072fc66e2dcdcfe080b2",
  "backup_date": "2026-12-02",
  "last_struct_change": null,
- "synced_at": "2026-12-04 (bu dosya 04.12 başlangıç durumudur; INVENTORY.json 03.12 08:29 ve canlı list_tables 04.12 ile aynı 50 tablo)"
+ "synced_at": "2026-12-07T06:46:45+03:00"
 }

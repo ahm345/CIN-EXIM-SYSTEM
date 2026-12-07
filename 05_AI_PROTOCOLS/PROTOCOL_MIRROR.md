@@ -1,3 +1,14 @@
+# SYS-009 Protokol Yansıması — İŞARETÇİ (v2.0, 07.12.2026)
+
+> **GÜNCEL DURUM (07.12.2026, CLAUDE-20261206-004, SYS-010 ID 41):** Canlı Baserow SYS-009 `Protokol Sürümü` = **2.0** (06.12.2026, DEC-SYS-036, SYS-004 `CHG-SYS-047`, düzeltme `CHG-SYS-051`). Protokol artık sürüm etiketli eklerden değil, konu bazlı **tek metinden** oluşur. **Bu dosyanın aşağıdaki gövdesi v1.4–v1.12 dönemine aittir ve TARİHSELDİR; güncel kural olarak okunmaz.** Güncel kural için tek kaynak: Baserow SYS-009 (`AI-BOOT-EXIT-001`, tablo 1301819, kayıt ID 1). Bu dosya elle kopya TUTMAZ (DEC-SYS-030): v2.0 metni burada çoğaltılmadı, yalnızca işaret edilir.
+>
+> v2.0 alan eşlemesi: `Giriş Zorunlu Adımlar` = giriş; `Çalışma Sırasında Kayıt Kuralları` = hafif kayıt + kesilme önleme (R1–R9) + R10/R11 + kayıt hijyeni; `Çıkışta Zorunlu Adımlar` = kapanış + R12; `Yasaklar ve Yetki Sınırları` = yetki + Drive + Kademe A/B/C; `Eksik Bilgi Yönetimi` = eksik bilgi + toplu soru + tek kaynak; `Okuma Sırası` = sıra + KNW kuralı. Eski v1.13 tam metni: SYS-004 `CHG-SYS-047` "Önceki Durum".
+> Doğrulama notu: bu işaretçi canlı SYS-009 `Protokol Sürümü` alanına dayanır (okundu 07.12.2026 ~03:30 UTC). v2.0 hiçbir platformda soğuk başlangıç testinden geçmedi.
+
+---
+
+## TARİHSEL İÇERİK (v1.12'ye kadar)
+
 # SYS-009 Protokol Yansıması
 
 > **Bu dosya bir yansımadır, kaynak değildir.** Protokolün tek kaynağı Baserow `SYS-009` (`AI-BOOT-EXIT-001`) kaydıdır. Çelişki olursa SYS-009 geçerlidir. Yansıma, canlı SYS-009 kaydından çıkarılmıştır (v1.4 çıkarımı 2026-11-06 salt okunur; **v1.5 eki 2026-11-06 aynı gün SYS-009'a yazıldı, SYS-004 `CHG-SYS-013`**). Güncel protokol sürümü **1.12** (2026-12-04, kademeli yedek kuralı; SYS-004 `CHG-SYS-042` kaydına ve SYS-005 `DEC-SYS-031` metnine göre; bu oturumda SYS-009 alanları tam okunmadı, SYS-009 05.12.2026 06:2x +03:00'da canlı okundu: Protokol Sürümü = 1.12, Son Gözden Geçirme 2026-12-04, v1.12 paragrafı `Yasaklar ve Yetki Sınırları` sonunda). v1.11 = tek kaynak kuralı (2026-12-04). Bu dosyanın v1.5'e kadar olan gövdesi aşağıdadır; v1.6–v1.12 ekleri en sonda. Giriş adımları aşağıdaki gövdede eski numaralıdır, v1.10 eki onu geçersiz kılar. Sürüm değiştiyse bu dosya eskidir: SYS-009'u oku ve bu dosyayı güncelle.
