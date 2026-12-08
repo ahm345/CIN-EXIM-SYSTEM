@@ -26,13 +26,17 @@
 | 13 | YZ'siz çalışan sistem, rutin testler | DEC-SYS-035 (13) | TASK-OTOMATIK-KONTROL-001 (SYS-008 ID 97); Yedek.gs; hepsi gerçek ortamda denenmedi | YOLDA |
 | 14 | Yeni YZ kabul testi kuralları | DEC-SYS-035 (14) | SYS-006 TEST-AI satırı sonucu UNKNOWN | ÖLÇÜLMEDİ |
 
-## Kullanıcı kararları (tek liste, TASK-PROC-001 D-1..D-5)
-Claude önerisi **karar değildir**; karar SYS-005'e yazılana kadar tablo açılmaz.
-1. **Kaç yeni tablo:** öneri asgari 3 (Proje Tarafları, Proje Türleri, Süreç Kalıpları) + referans seti (Ülkeler, Vergi/Gümrük Oranları, Birimler). "Çekirdek 6" önerisi (KNW-001) bunu aşıyor.
-2. **Krediler ile Senaryo Finansman Dilimleri** çift yapı kalsın mı, birleşsin mi.
-3. **Varlık genellemesi:** Makineler'i "Varlıklar" gibi genişlet mi (tür alanı + az alan), yoksa tür-özgü alt tablo mu (gemi/uçak: tescil, klas, bayrak).
-4. **Emtia kalite/parti parametreleri:** sabit sütun mu, anahtar-değer satırı mı.
-5. **Proje türü ve modül listesi** kullanıcıdan (TASK-MULTI-001).
+## Kullanıcı kararları (tek liste)
+Claude önerisi **karar değildir**; karar SYS-005'e yazılana kadar tablo açılmaz. Kaynak: SYS-008 TASK-PROC-001 (ID 87) D-1..D-5 ve 08.12 eki (D-6..D-11).
+
+**Düzeltme (08.12, canlı doğrulandı):** D-1 "açık karar" değildir. DEC-SYS-012 (21.11) Proje Tarafları ve Proje Türleri tablolarını, DEC-SYS-013 (22.11) Süreç Kalıpları ve Adımları'nı çekirdeğe koymuştur ("Kabul edildi"; yapı sayısı teyit bekliyor). Bekleyen şey karar değil, **tablo açma onayıdır** (her biri ayrı onay). DEC-SYS-013 ayrıca çekirdekte Varlıklar'ı sayar: D-3 için dayanak.
+
+1. **Tablo açma onayı:** Proje Türleri, Proje Tarafları, Süreç Kalıpları (sırayla, pilot veriyle dolu). Bunların dışındaki her tablo önerisi (Belge Kalıpları, Geçerlilik Profili, Referans Listeleri, Özellik) DEC-SYS-013 gereği **soru** olarak ele alınır, plan olarak değil.
+2. Krediler ile Senaryo Finansman Dilimleri ayrı mı kalsın (öneri: ayrı, ortak tür listesi).
+3. Makineler "Varlıklar" olarak mı genişlesin (DEC-SYS-013 çekirdeğinde Varlıklar var), tür-özgü alanlar nereye.
+4. Emtia kalite parametreleri: sabit sütun mu, anahtar-değer mi (anahtar-değer = yeni tablo → ilk emtia demosuyla birlikte, ayrı onay).
+5. Proje türü ve modül listesi (kullanıcıdan).
+6. D-6 dal temsili (alt proje satırı / grup alanı / ayrı tablo); D-7 geçerlilik mantığı tek yerde mi; D-8 ortak liste ve alan/bağ bütçesi; D-9 rapor para birimi ve kur türü kuralı; D-10 süreç oluşturucunun platformu (Apps Script kararına bağlı); D-11 demodan gerçeğe kopya kuralları. Kaynak: 08.12 Hedef Mimari Tasarım Raporu (Claude Doc), TASK-PROC-001 08.12 ekinde özetli.
 
 ## Küçük başlangıç paketi (karar sonrası, Kademe A)
 Projeler'e "Üst Proje" ve "Kaynak Demo Proje" alanları + seçenek eklemeleri; yeni tablolar boş açılır, her biri ayrı CHG ile ve kullanıcı onayıyla. TASK-DEMO-001 bu kararlardan sonra.
