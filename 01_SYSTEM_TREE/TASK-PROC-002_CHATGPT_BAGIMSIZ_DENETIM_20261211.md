@@ -11,13 +11,13 @@ CIN EXIM proje/süreç mimarisi doğru yönde ilerliyor; ancak mimari hazırlık
 
 ## 2. Canlı kaynaklardan doğrulananlar
 - Ana Baserow veritabanı: 263856.
-- Canlı Baserow tablo listesi: 56 tablo.
+- Canlı Baserow tablo listesi: 55 tablo.
 - SYS-009: v2.0; okundu.
 - SYS-005: DEC-SYS-039 mevcut; on ilkeli süreç manifestosu.
 - SYS-008: TASK-PROC-002, kayıt ID 98; açık görev.
 - SYS-010: ilgili oturumlar ID 60–71 incelendi.
 - Git çalışma dalı: ai/claude/TASK-PROC-002-v1-1-plan.
-- Git main ana mimari belgesi: MASTER_SYSTEM_ARCHITECTURE.md, v0.5 / 03.12.2026; içerdiği envanter 50 tablo. Canlı Baserow 56 tablo. Bu farkın açıklaması ve güncel şema envanteri gerekir.
+- Git main ana mimari belgesi: MASTER_SYSTEM_ARCHITECTURE.md, v0.5 / 03.12.2026; içerdiği envanter 50 tablo. Canlı Baserow 55 tablo. Bu farkın açıklaması ve güncel şema envanteri gerekir.
 - Çalışma dalında plan, İ1, İ2 ve v4.2 belgeleri bulunuyor. İ3–İ7'nin asıl çıktı dosyaları, İ8 ana belge ve PROCESS_REVIZYON_KURALLARI.md bu denetimde dalda bulunamadı.
 
 ## 3. İ1–İ8 durum değerlendirmesi
@@ -58,7 +58,7 @@ DEC-SYS-039 ile uyumlu ve korunması gereken yönler:
 10. Pilotlarda kullanılan ticari/hukuki varsayımların doğrulanması; özellikle Kazakistan ithalat kısıtlaması için yetkili hukuk/gümrük teyidi.
 11. İ4/İ5 masa başı pilotlarının gerçek sistem kabul testi olarak sunulmaması.
 12. İ7 görev eşleme oturum durumunun uzlaştırılması.
-13. 50 tablo Git envanteri ile 56 canlı tablo arasındaki farkın açıklanması.
+13. 50 tablo Git envanteri ile 55 canlı tablo arasındaki farkın açıklanması.
 
 ## 6. YZ'ler için çalışma standardı ihtiyacı
 SYS-009 mevcut oturum, yetki, kayıt hijyeni ve kaynak doğrulama kurallarını; DEC-SYS-039 mimari ilkeleri kapsar. Bunların yerine geçecek veya tekrar edecek yeni bir metin yazılmamalı. Eksik olan, tüm YZ'lerin aynı mimari geliştirme sürecini izlemesini sağlayan tamamlayıcı revizyon standardıdır.
@@ -82,7 +82,7 @@ SYS-009 mevcut oturum, yetki, kayıt hijyeni ve kaynak doğrulama kurallarını;
 4. PROCESS_REVIZYON_KURALLARI.md oluştur; SYS-009 ve DEC-SYS-039'u kopyalama.
 5. İ1–İ8 için dosya, kaynak, commit, Baserow kanıtı, test ve eksik iş sütunlarıyla kanıt matrisi oluştur.
 6. İ7'nin SYS-010 oturum durumunu ilgili oturum sahibiyle uzlaştır.
-7. Canlı 56 tablo ile Git 50 tablo envanter farkını çöz; main'e kullanıcı onayı olmadan yazma.
+7. Canlı 55 tablo ile Git 50 tablo envanter farkını çöz; main'e kullanıcı onayı olmadan yazma.
 8. Başka bir AI'ya yalnızca SYS-009, DEC-SYS-039, İ8 ana belge, revizyon kuralları ve kanıt matrisini vererek bağımsız soğuk başlangıç testi yaptır.
 9. Herhangi bir Baserow operasyonel şema/veri/formül uygulaması için önce ayrı analiz, öneri ve açık kullanıcı onayı al.
 
@@ -91,3 +91,9 @@ TASK-PROC-002 ancak İ1–İ8'in kaynaklı çıktıları, revizyon kuralları, k
 
 ## 9. Yetki ve değişiklik kaydı
 Bu denetimde Baserow operasyonel tabloları/alanları/ilişkileri/formülleri ve Git main değiştirilmedi. Bu dosya çalışma dalında denetim ve devir kaydıdır; mimari uygulama onayı değildir.
+
+
+## 10. Düzeltme kaydı — 11.12.2026
+Bu dosyanın ilk sürümünde canlı Baserow tablo sayısı yanlışlıkla 56 yazılmıştır. Canlı tablo listesi yeniden sayıldığında doğru sayı 55'tir; bu dosyadaki bütün 56 tablo ifadeleri 55 olarak düzeltilmiştir.
+
+Aynı denetimin SYS-010 ID 72 kaydında da iki yanlış ifade vardı: 56 tablo sayısı ve SYS-008 ID 98'e devir notunun eklendiği iddiası. SYS-008 ID 98 gerçekte değişmemiştir; yazma denemesi başarısız olmuştur. Bu kayıt SYS-010 ID 73'te daha önce açıklanmıştı; ID 72'nin kendi alanları da ayrıca düzeltildi. Tarihsel iz silinmemiş, düzeltme kaydı eklenmiştir.
