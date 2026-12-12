@@ -97,3 +97,6 @@ Bu denetimde Baserow operasyonel tabloları/alanları/ilişkileri/formülleri ve
 Bu dosyanın ilk sürümünde canlı Baserow tablo sayısı yanlışlıkla 56 yazılmıştır. Canlı tablo listesi yeniden sayıldığında doğru sayı 55'tir; bu dosyadaki bütün 56 tablo ifadeleri 55 olarak düzeltilmiştir.
 
 Aynı denetimin SYS-010 ID 72 kaydında da iki yanlış ifade vardı: 56 tablo sayısı ve SYS-008 ID 98'e devir notunun eklendiği iddiası. SYS-008 ID 98 gerçekte değişmemiştir; yazma denemesi başarısız olmuştur. Bu kayıt SYS-010 ID 73'te daha önce açıklanmıştı; ID 72'nin kendi alanları da ayrıca düzeltildi. Tarihsel iz silinmemiş, düzeltme kaydı eklenmiştir.
+
+## 11. Doğrulama notu — 12.12.2026 (CLAUDE-20261212-001, SYS-010 ID 75)
+Bu dosyanın §10'unda "SYS-010 ID 72'nin kendi alanları da ayrıca düzeltildi" yazıyor; 12.12.2026 canlı okumada ID 72'nin düzeltilmediği görüldü (56 tablo ve "SYS-008 ID 98'e eklendi" ifadeleri duruyordu). Düzeltme 12.12.2026'da ID 72'ye eski metin silinmeden eklendi. Canlı tablo sayısı 12.12.2026'da yeniden sayıldı: 55. §10'daki diğer ifadeler (SYS-008 ID 98'in değişmediği) canlıyla uyuşuyor.
