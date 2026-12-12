@@ -144,4 +144,4 @@ Ek (ChatGPT, 11.12): `TASK-PROC-002_CHATGPT_BAGIMSIZ_DENETIM_20261211.md` (dca39
 SYS-009 → DEC-SYS-039 → bu belge → `PROCESS_REVIZYON_KURALLARI.md` → SYS-010 son oturumlar (ID 69–75) → SYS-008 ID 98. Kaynaklar: `PROCESS_ARCHITECTURE_v4_2_HEDEF_MIMARI.md`, İ1–İ7 dosyaları (§5). Git'e erişemeyen YZ için aynı özet SYS-010 ID 75'te.
 
 ## 8. Sonraki adım
-Kullanıcı §4'teki listeyi önem sırasıyla cevaplar (Grup 1 önce). Sonra: (a) onaylanan yapısal değişiklikler için ayrı analiz + Kademe + yedek; (b) bağımsız kabul testi (MR-12); (c) TASK-PROC-002'nin MR-16'ya göre kapanması. Bu belge ve kurallar kullanıcı tarafından onaylanana kadar ÖNERİ'dir.
+Kullanıcı §4'teki listeyi önem sırasıyla cevaplar (Grup 1 önce). Sonra: (a) onaylanan yapısal değişiklikler için ayrı analiz + Kademe + yedek; (b) bağımsız kabul testi (MR-12; hazır test dosyası: `PROCESS_SOGUK_BASLANGIC_TESTI.md`); (c) TASK-PROC-002'nin MR-16'ya göre kapanması. Bu belge ve kurallar kullanıcı tarafından onaylanana kadar ÖNERİ'dir.
