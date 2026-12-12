@@ -134,7 +134,7 @@ Ek (ChatGPT, 11.12): `TASK-PROC-002_CHATGPT_BAGIMSIZ_DENETIM_20261211.md` (dca39
 
 ## 6. Açık riskler ve tutarsızlıklar
 1. Git şema envanteri 50 tablo, canlı 55: fark açıklanmalı, `cin-exim-schema-refresh` ile yenilenmeli (main için onay).
-2. SYS-010 ID 56, 58, 59, 69, 71 hâlâ "Devam ediyor". ID 69'un işi (İ7) bitti; ID 71'in işi bu oturumda devralındı. Kapatma kullanıcı onayı ister (R5).
+2. SYS-010 ID 56, 58, 59 ve 69 hâlâ "Devam ediyor". ID 69'un işi (İ7) bitti. ID 71 12.12.2026'da "Kesildi – devralındı" yapıldı (CLAUDE-20261212-001, dayanak: kullanıcının "kaldığın yerden devam et" talebi); SYS-009 R5 kullanıcı onayı istediği için bu işlem kullanıcı teyidi bekler, kabul edilmezse eski haline döndürülür. Diğer dördünün kapatılması kullanıcı onayı ister (R5).
 3. DSCR formülü borç yokken 0 döner (§3.2).
 4. Pilotlar masa başı; gerçek çalışma testi yoktur. Kabul sayılmaz.
 5. Kazakistan buğday ithalat kısıtı: web'den bulunan, doğrulanmamış dış koşul (İ4). Gerçek veriyle uygulama yok.

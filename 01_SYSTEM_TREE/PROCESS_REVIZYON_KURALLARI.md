@@ -10,7 +10,7 @@ Bu dosya SYS-009'un yerine geçmez. **SYS-009 (R1–R13, canlı v2.0) ve SYS-005
 | Aynı canlı sayı iki farklı yazıldı (55 / 56 tablo) | SYS-010 ID 72 (56), ID 74 (55); 12.12 canlı sayım 55 | MR-4 |
 | Bir oturum "SYS-008 ID 98'e eklendi" yazdı, eklenmemişti | SYS-010 ID 73 itirafı; 12.12'de ID 72 düzeltme ekiyle düzeltildi | MR-4, MR-11 |
 | Aynı karar sorusu birden çok belgede ayrı numaralarla dağınık (S1–S11, İ3-K1–K8, v4.2 §8) | İ8 ana belge §4 tek listeye topladı | MR-5 |
-| Oturum "Devam ediyor" kalmış (ID 56, 58, 59, 69, 71) | SYS-010 canlı okuma | MR-13 |
+| Oturum "Devam ediyor" kalmış (ID 56, 58, 59, 69; ID 71 12.12'de devralındı, bkz. ana belge §6) | SYS-010 canlı okuma | MR-13 |
 | İki masa başı pilot "gerçek test" gibi anlaşılabilir | İ4/İ5 başlıkları "TEST EDİLMEDİ" | MR-2, MR-3 |
 
 ## Kurallar
@@ -45,7 +45,7 @@ Bu dosya SYS-009'un yerine geçmez. **SYS-009 (R1–R13, canlı v2.0) ve SYS-005
 
 **MR-15 Hukuk/mevzuat iddiası.** Mevzuat, gümrük veya vergi kuralı, uzman/resmî kaynak teyidi olmadan süreç kuralı olmaz. Web'den bulunan kural "dış koşul, doğrulanmadı" etiketiyle yazılır (kaynak URL + tarih). Örnek: Kazakistan buğday ithalat kısıtı (İ4).
 
-**MR-16 Kapatma ölçütü (TASK-PROC-002).** Görev yalnız şunlar tamamsa kapanır: İ1–İ8 dosyaları dalda ve commit'li; ana belge karar listesi kullanıcıya sunulmuş; bu kurallar kullanıcı tarafından onaylanmış veya reddedilmiş; kanıt matrisi güncel; MR-12 bağımsız kabul geçmiş; açık oturum satırları (ID 56, 58, 59, 69, 71) kullanıcı onayıyla uzlaştırılmış. Bunlardan biri eksikse görev "Açık" kalır ve eksik madde Test Sonucu'na yazılır.
+**MR-16 Kapatma ölçütü (TASK-PROC-002).** Görev yalnız şunlar tamamsa kapanır: İ1–İ8 dosyaları dalda ve commit'li; ana belge karar listesi kullanıcıya sunulmuş; bu kurallar kullanıcı tarafından onaylanmış veya reddedilmiş; kanıt matrisi güncel; MR-12 bağımsız kabul geçmiş; açık oturum satırları (ID 56, 58, 59, 69) ve ID 71'in devralınması kullanıcı onayıyla uzlaştırılmış. Bunlardan biri eksikse görev "Açık" kalır ve eksik madde Test Sonucu'na yazılır.
 
 ## SYS-009'a taşıma önerisi (onay bekliyor, ben değiştirmedim)
 Bu kuralların hepsi mimari işine özeldir; tümünü SYS-009'a eklemek protokolü şişirir. Önerilen: SYS-009'a yalnız tek satırlık bir işaretçi ("Süreç/proje mimarisi işlerinde `01_SYSTEM_TREE/PROCESS_REVIZYON_KURALLARI.md` zorunlu okunur") ve MR-1, MR-4, MR-11 (üç genel kural) eklensin. Bu bir protokol değişikliğidir; SYS-009 yazma izni kullanıcıdadır.
