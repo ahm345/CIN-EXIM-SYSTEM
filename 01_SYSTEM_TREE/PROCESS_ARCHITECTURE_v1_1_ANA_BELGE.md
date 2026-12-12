@@ -126,6 +126,10 @@ Dal seviyesi (tür dalı = tür seçimi, Proje Dalları = proje içi operasyonel
 | İ6 | …_v1_1_I6_ALTI_ADAY_TABLO.md | 2dce00a | Öneri | Hiç tablo açılmadı |
 | İ7 | …_v1_1_I7_GOREV_ESLEME.md | 2dce00a | Öneri | SYS-010 ID 69 hâlâ "Devam ediyor" |
 | İ8 | …_v1_1_ANA_BELGE.md (bu dosya) + PROCESS_REVIZYON_KURALLARI.md | bu belgeyi içeren commit (dal ucu) | Öneri; bağımsız kabul (MR-12) YAPILMADI | Karar listesi kullanıcıya sunulacak |
+**Tarihsel ifadeler (önemli):** İ3, İ5, İ6 ve İ7 dosyalarının sonunda "KALAN İŞ [Git yazma]" ve "Git'e yazılmadı" cümleleri var. Bunlar dosyaların sohbetteki özgün metnidir ve **tarihseldir**: o iş (dosyaların Git dalına konması) 12.12.2026'da commit 2dce00a ile yapıldı; bu cümleler artık yapılacak iş değildir. Dosyalara dokunulmadı (MR-6).
+
+**Birebir aktarım kanıtı (K1, 12.12.2026):** İ3–İ7 dosyaları, kullanıcının yüklediği döküm dosyalarındaki ilgili satır aralığıyla `diff` ile karşılaştırıldı; beşi de fark çıkmadan birebir aynıdır (İ3: kaynak satır 1520–son, İ4: 1434–son, İ5: 2309–son, İ6: 62–son, İ7: tüm dosya).
+
 Ek (ChatGPT, 11.12): `TASK-PROC-002_CHATGPT_BAGIMSIZ_DENETIM_20261211.md` (dca3939, 749a796), `PROCESS_ARCHITECTURE_V1_1_UCTAN_UCA_SIMULASYON_20261211.md` (48eb28c). Sayıları canlıyla uyuşuyor (§1); iki yanlış beyanı düzeltildi (SYS-010 ID 72).
 
 ## 6. Açık riskler ve tutarsızlıklar
