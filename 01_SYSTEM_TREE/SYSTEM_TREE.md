@@ -7,13 +7,14 @@ Tablo sayıları, alan sayıları ve ilişkiler `02_DATABASE_SCHEMA/INVENTORY.js
 ```
 CIN EXIM
 │
-├── 01 – İş Veritabanı (Baserow `baserow`, ID 263856)         23 operasyonel tablo + 6 senaryo tablosu
+├── 01 – İş Veritabanı (Baserow `baserow`, ID 263856)         55 tablo: 23 operasyonel + 5 süreç motoru + 6 senaryo + 21 SYS/CHAT/KNW (28.12.2026)
 │   ├── İş çekirdeği ........ Firmalar · Projeler · Ekipman Lotları · İmalat ve Tedarik · Makineler
 │   │                         · Tahsisler · Sözleşmeler · Hizmet Kayıtları · Bakım ve Yedek Parça · Sigortalar
 │   ├── Finansman ........... Krediler · Teminatlar · Geri Ödeme Planı · Kira ve Tahsilat Planı
 │   │                         · Gelir Gider Dengesi · Giderler ve Vergiler · Kur Takibi
 │   ├── Lojistik / gümrük ... Sevkiyatlar · Gümrük İşlemleri · Muafiyetler ve Teşvikler
 │   ├── Belge ve süreç ...... Belgeler · Süreç Adımları · Yazışmalar
+│   ├── Süreç motoru ........ Proje Türleri · Süreç Kalıpları · Süreç Düğümleri · Proje Tarafları · Proje Dalları
 │   └── Senaryo motoru ...... Senaryolar · Senaryo Finansman Dilimleri · Senaryo Ödeme Planı
 │                             · Senaryo Varsayımları · Senaryo Değerlendirme · Senaryo Gelir Gider Akışı
 │
@@ -40,6 +41,22 @@ CIN EXIM
     ├── Yedek ve geri yükleme . Drive SURECYONETIM › 03_YEDEK; güncel yedek ve durum için CURRENT_STATE.md (yedek her yapısal işten önce yenilenir)
     └── Otomasyon / raporlama . Apps Script HENÜZ KURULMADI (karar bekliyor); tools/sync_check.py elle çalışan kontrol aracıdır
 ```
+
+## Süreç motoru bağlantıları (canlı şemadan, 28.12.2026)
+
+- Proje Türleri → Projeler, Süreç Kalıpları
+- Süreç Kalıpları → Proje Türü, Önceki Adım, Süreç Düğümü (düğümler alt düğüm alır)
+- Proje Tarafları → Proje, Firma
+- Proje Dalları → Proje
+- Süreç Adımları → Proje, Kalıp Satırı, Proje Dalı, Sorumlu Taraf, Sorumlu Firma, Makine, Tahsis, Sözleşme, Kanıt Belgesi
+
+`02_DATABASE_SCHEMA/` henüz 50 tabloluk (03.12) durumda; süreç motoru için canlı Baserow'a bak.
+
+## Henüz olmayanlar (öneri; onaysız kurma, ikizini yaratma)
+
+- Grup firması işareti ve ödeyen/alan bazlı tek finansal hareket tablosu (grup kârı için)
+- Vergi oranları tablosu, gümrükte vergi erteleme alanları
+- Otomasyon (Apps Script)
 
 ## Bu depo ağacı
 
