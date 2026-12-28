@@ -1,6 +1,6 @@
 # Tablo İlişki Haritası
 
-> Otomatik üretildi (`tools/build_schema_docs.py`), kaynak: canlı şema 2026-12-03T08:29:21+03:00. Kenar etiketi = iki tablo arasındaki ilişki alanı sayısı (çift yönlü alanlar tek sayılır).
+> Otomatik üretildi (`tools/build_schema_docs.py`), kaynak: canlı şema 2026-12-28T11:00:56+03:00. Kenar etiketi = iki tablo arasındaki ilişki alanı sayısı (çift yönlü alanlar tek sayılır).
 
 ## 1. Grup düzeyinde harita
 
@@ -14,13 +14,16 @@ flowchart LR
     G06["06 SYS Yönetim (11 tablo)"]
     G08["08 CHAT (konu ve sohbet hafızası) (3 tablo)"]
     G09["09 KNW (bilgi grafı ve kaynak hafızası) (7 tablo)"]
+    G10["10 Süreç Motoru (5 tablo)"]
     G01 ---|11| G02
     G01 ---|6| G03
     G01 ---|13| G04
     G01 ---|6| G05
+    G01 ---|4| G10
     G02 ---|1| G03
     G02 ---|2| G04
     G03 ---|2| G04
+    G04 ---|3| G10
 ```
 
 ## 2. Operasyonel tablolar (grup 01-04)
@@ -178,8 +181,8 @@ Parantez içindeki sayı, o tablodan hedefe giden ilişki alanı sayısıdır. H
 
 | Tablo | Bağlantılı tablolar |
 |---|---|
-| Firmalar | Ekipman Lotları (1), Giderler ve Vergiler (1), Gümrük İşlemleri (1), Hizmet Kayıtları (1), Kira ve Tahsilat Planı (1), Krediler (2), Makineler (8), Projeler (6), Senaryo Finansman Dilimleri (1), Senaryolar (4), Sevkiyatlar (1), Sigortalar (1), Sözleşmeler (2), Süreç Adımları (1), Tahsisler (1), Teminatlar (3), Yazışmalar (2), İmalat ve Tedarik (1) |
-| Projeler | Bakım ve Yedek Parça (1), Belgeler (1), Ekipman Lotları (1), Firmalar (6), Gelir Gider Dengesi (1), Giderler ve Vergiler (1), Hizmet Kayıtları (1), Kira ve Tahsilat Planı (1), Krediler (1), Muafiyetler ve Teşvikler (1), Senaryolar (1), Sevkiyatlar (1), Sözleşmeler (1), Süreç Adımları (1), Yazışmalar (1) |
+| Firmalar | Ekipman Lotları (1), Giderler ve Vergiler (1), Gümrük İşlemleri (1), Hizmet Kayıtları (1), Kira ve Tahsilat Planı (1), Krediler (2), Makineler (8), Proje Tarafları (1), Projeler (6), Senaryo Finansman Dilimleri (1), Senaryolar (4), Sevkiyatlar (1), Sigortalar (1), Sözleşmeler (2), Süreç Adımları (1), Tahsisler (1), Teminatlar (3), Yazışmalar (2), İmalat ve Tedarik (1) |
+| Projeler | Bakım ve Yedek Parça (1), Belgeler (1), Ekipman Lotları (1), Firmalar (6), Gelir Gider Dengesi (1), Giderler ve Vergiler (1), Hizmet Kayıtları (1), Kira ve Tahsilat Planı (1), Krediler (1), Muafiyetler ve Teşvikler (1), Proje Dalları (1), Proje Tarafları (1), Proje Türleri (1), Projeler (kendine) (2), Senaryolar (1), Sevkiyatlar (1), Sözleşmeler (1), Süreç Adımları (1), Yazışmalar (1) |
 | Ekipman Lotları | Bakım ve Yedek Parça (1), Firmalar (1), Makineler (1), Projeler (1), Sevkiyatlar (1), Sözleşmeler (1), İmalat ve Tedarik (1) |
 | İmalat ve Tedarik | Belgeler (1), Ekipman Lotları (1), Firmalar (1) |
 | Bakım ve Yedek Parça | Ekipman Lotları (1), Makineler (1), Projeler (1) |
@@ -199,7 +202,7 @@ Parantez içindeki sayı, o tablodan hedefe giden ilişki alanı sayısıdır. H
 | Gümrük İşlemleri | Firmalar (1), Muafiyetler ve Teşvikler (1), Sevkiyatlar (1) |
 | Muafiyetler ve Teşvikler | Gümrük İşlemleri (1), Projeler (1) |
 | Belgeler | Krediler (1), Makineler (2), Projeler (1), Sevkiyatlar (2), Sözleşmeler (1), Süreç Adımları (1), Teminatlar (1), İmalat ve Tedarik (1) |
-| Süreç Adımları | Belgeler (1), Firmalar (1), Makineler (1), Projeler (1), Sözleşmeler (1), Tahsisler (1) |
+| Süreç Adımları | Belgeler (1), Firmalar (1), Makineler (1), Proje Dalları (1), Proje Tarafları (1), Projeler (1), Sözleşmeler (1), Süreç Kalıpları (1), Tahsisler (1) |
 | Yazışmalar | Firmalar (2), Projeler (1) |
 | Senaryolar | Firmalar (4), Projeler (1), Senaryo Değerlendirme (1), Senaryo Finansman Dilimleri (1), Senaryo Gelir Gider Akışı (1), Senaryo Varsayımları (1), Senaryo Ödeme Planı (1) |
 | Senaryo Finansman Dilimleri | Firmalar (1), Senaryo Ödeme Planı (1), Senaryolar (1) |
@@ -228,6 +231,11 @@ Parantez içindeki sayı, o tablodan hedefe giden ilişki alanı sayısıdır. H
 | KNW-005 \| Düğümler | KNW-001 \| Konular (1), KNW-006 \| Kenarlar (2) |
 | KNW-006 \| Kenarlar | KNW-005 \| Düğümler (2) |
 | KNW-007 \| Tarama Kayıtları | - |
+| Proje Türleri | Projeler (1), Süreç Kalıpları (1) |
+| Süreç Kalıpları | Proje Türleri (1), Süreç Adımları (1), Süreç Düğümleri (1), Süreç Kalıpları (kendine) (1) |
+| Proje Tarafları | Firmalar (1), Projeler (1), Süreç Adımları (1) |
+| Süreç Düğümleri | Süreç Düğümleri (kendine) (1), Süreç Kalıpları (1) |
+| Proje Dalları | Projeler (1), Süreç Adımları (1) |
 
 ## 6. Firmalar rol alanları (mülkiyet ve sorumluluk zinciri)
 
@@ -253,7 +261,12 @@ Aşağıdaki alanların hepsi **Firmalar** tablosuna bağlanır; hukuki malik, f
 | Sigortalar | Sigorta Şirketi |
 | Senaryolar | İthalatçı Firma, Gümrük Beyan Sahibi, Hukuki Malik, Fiili Kullanıcı |
 | Senaryo Finansman Dilimleri | Finansör |
+| Proje Tarafları | Firma |
 
 ## 7. Kendine bağlanan alanlar
 
+- Projeler: `Üst Proje`
+- Projeler: `Kaynak Demo Proje`
 - Sözleşmeler: `Ana Sözleşme`
+- Süreç Kalıpları: `Önceki Adım`
+- Süreç Düğümleri: `Alt Düğümler`

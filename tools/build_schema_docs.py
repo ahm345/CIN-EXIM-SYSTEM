@@ -35,9 +35,15 @@ GROUPS = {
     "07": "07 Eski / Referans",
     "08": "08 CHAT (konu ve sohbet hafızası)",
     "09": "09 KNW (bilgi grafı ve kaynak hafızası)",
+    "10": "10 Süreç Motoru",
 }
 
 META = {
+    1368909: ("10", "Proje türü tanımları; her türün süreç kalıbı buradan bağlanır."),
+    1368910: ("10", "Proje türüne göre kalıp adımları: önceki adım ve süreç düğümü."),
+    1368911: ("10", "Bir projede hangi firmanın taraf olduğu; adımların sorumlu tarafı."),
+    1368934: ("10", "Ortak süreç modülleri (düğüm ve alt düğüm ağacı)."),
+    1368935: ("10", "Projeye açılan süreç dalları."),
     1299125: ("01", "Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kiracı, sigortacı, taşıyıcı vb.). Mülkiyet zincirindeki roller buradan bağlanır."),
     1299126: ("01", "Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini toplayan formüller içerir."),
     1299127: ("01", "Projedeki ekipman lotları (tedarikçi, tutar). Makineleri ve sevkiyatları gruplar."),

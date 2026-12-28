@@ -37,12 +37,22 @@
   },
   {
    "from": "Belgeler.Dosya Kontrolü",
+   "to": "Belgeler.Drive Linki",
+   "kind": "field"
+  },
+  {
+   "from": "Belgeler.Dosya Kontrolü",
    "to": "Belgeler.Durum",
    "kind": "field"
   },
   {
    "from": "Belgeler.Gerekli Eksik",
    "to": "Belgeler.Dosya",
+   "kind": "field"
+  },
+  {
+   "from": "Belgeler.Gerekli Eksik",
+   "to": "Belgeler.Drive Linki",
    "kind": "field"
   },
   {
@@ -63,6 +73,11 @@
   {
    "from": "Belgeler.Gerekli Tamam",
    "to": "Belgeler.Dosya",
+   "kind": "field"
+  },
+  {
+   "from": "Belgeler.Gerekli Tamam",
+   "to": "Belgeler.Drive Linki",
    "kind": "field"
   },
   {
@@ -919,6 +934,11 @@
    "from": "Sevkiyatlar.Otobüs Adedi",
    "to": "Sevkiyatlar.Lotlar",
    "kind": "link"
+  },
+  {
+   "from": "Sevkiyatlar.Sevkiyat Kontrolü",
+   "to": "Sevkiyatlar.Belgeler",
+   "kind": "field"
   },
   {
    "from": "Sevkiyatlar.Sevkiyat Kontrolü",

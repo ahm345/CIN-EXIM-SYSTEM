@@ -21,6 +21,10 @@ Her modülde **"Önce bak"** sütunu, bir geliştirme isteğinde okunması gerek
 | 13 | **CHAT hafızası** | CHAT-001 … CHAT-003 (1306063–1306065) | – | `05_AI_PROTOCOLS/CHAT_PROTOCOL.md` |
 | 14 | **KNW bilgi grafı** | KNW-001 … KNW-007 (1337015–1337018, 1343542–1343544) | – | Konu/ilişki/kaynak (001–004) ve düğüm/kenar/tarama (005–007); TASK-GRAF-007 açık |
 
+## Süreç motoru (28.12.2026 canlı şema)
+
+Proje Türleri · Süreç Kalıpları · Süreç Düğümleri · Proje Tarafları · Proje Dalları → `Süreç Adımları`. Bağlantılar: `SYSTEM_TREE.md`.
+
 ## Geliştirme isteği → modül eşlemesi (örnekler)
 
 | İstek | Modüller |

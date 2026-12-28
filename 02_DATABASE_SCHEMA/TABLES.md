@@ -1,17 +1,17 @@
 # Tablo Kartları
 
-> Otomatik üretildi (`tools/build_schema_docs.py`). Kaynak: canlı Baserow şeması, 2026-12-03T08:29:21+03:00. **Elle düzenlemeyin**; şemayı yeniden okuyup betiği çalıştırın.
+> Otomatik üretildi (`tools/build_schema_docs.py`). Kaynak: canlı Baserow şeması, 2026-12-28T11:00:56+03:00. **Elle düzenlemeyin**; şemayı yeniden okuyup betiği çalıştırın.
 
-**Özet:** 50 tablo, 1018 alan, 235 ilişki alanı, 91 formül. Satır sayıları bu belgede yoktur (canlı okunmalı).
+**Özet:** 55 tablo, 1118 alan, 257 ilişki alanı, 91 formül. Satır sayıları bu belgede yoktur (canlı okunmalı).
 
 ## Hızlı dizin
 
 | Grup | Tablo | ID | Alan | İlişki | Formül |
 |---|---|---|---|---|---|
-| 01 İş Çekirdeği | Firmalar | 1299125 | 45 | 38 | 0 |
-| 01 İş Çekirdeği | Projeler | 1299126 | 57 | 20 | 17 |
-| 01 İş Çekirdeği | Ekipman Lotları | 1299127 | 19 | 7 | 2 |
-| 01 İş Çekirdeği | İmalat ve Tedarik | 1299128 | 16 | 3 | 2 |
+| 01 İş Çekirdeği | Firmalar | 1299125 | 46 | 39 | 0 |
+| 01 İş Çekirdeği | Projeler | 1299126 | 62 | 25 | 17 |
+| 01 İş Çekirdeği | Ekipman Lotları | 1299127 | 20 | 7 | 2 |
+| 01 İş Çekirdeği | İmalat ve Tedarik | 1299128 | 17 | 3 | 2 |
 | 01 İş Çekirdeği | Bakım ve Yedek Parça | 1299136 | 13 | 3 | 2 |
 | 01 İş Çekirdeği | Makineler | 1299813 | 47 | 16 | 4 |
 | 01 İş Çekirdeği | Hizmet Kayıtları | 1299814 | 15 | 4 | 1 |
@@ -24,12 +24,12 @@
 | 02 Finansman ve Nakit Akışı | Giderler ve Vergiler | 1299135 | 13 | 3 | 1 |
 | 02 Finansman ve Nakit Akışı | Geri Ödeme Planı | 1299810 | 18 | 3 | 1 |
 | 02 Finansman ve Nakit Akışı | Gelir Gider Dengesi | 1299815 | 20 | 2 | 8 |
-| 02 Finansman ve Nakit Akışı | Kur Takibi | 1299816 | 6 | 0 | 0 |
-| 03 Lojistik ve Gümrük | Sevkiyatlar | 1299131 | 29 | 8 | 7 |
-| 03 Lojistik ve Gümrük | Gümrük İşlemleri | 1299132 | 21 | 3 | 7 |
+| 02 Finansman ve Nakit Akışı | Kur Takibi | 1299816 | 10 | 0 | 0 |
+| 03 Lojistik ve Gümrük | Sevkiyatlar | 1299131 | 30 | 8 | 7 |
+| 03 Lojistik ve Gümrük | Gümrük İşlemleri | 1299132 | 22 | 3 | 7 |
 | 03 Lojistik ve Gümrük | Muafiyetler ve Teşvikler | 1299812 | 11 | 2 | 0 |
 | 04 Belge ve Süreç | Belgeler | 1299133 | 38 | 10 | 5 |
-| 04 Belge ve Süreç | Süreç Adımları | 1299137 | 29 | 6 | 5 |
+| 04 Belge ve Süreç | Süreç Adımları | 1299137 | 32 | 9 | 5 |
 | 04 Belge ve Süreç | Yazışmalar | 1299811 | 13 | 3 | 0 |
 | 05 Senaryo Motoru | Senaryolar | 1303465 | 28 | 10 | 0 |
 | 05 Senaryo Motoru | Senaryo Finansman Dilimleri | 1303466 | 32 | 3 | 0 |
@@ -38,26 +38,31 @@
 | 05 Senaryo Motoru | Senaryo Değerlendirme | 1303469 | 11 | 1 | 0 |
 | 05 Senaryo Motoru | Senaryo Gelir Gider Akışı | 1303470 | 26 | 2 | 5 |
 | 06 SYS Yönetim | SYS-001 \| Sistem Ana İndeksi | 1301798 | 16 | 2 | 0 |
-| 06 SYS Yönetim | SYS-002 \| Sistem Sürüm Kayıtları | 1301799 | 25 | 8 | 0 |
-| 06 SYS Yönetim | SYS-003 \| Sistem Yedek Paketleri | 1301800 | 19 | 2 | 0 |
-| 06 SYS Yönetim | SYS-004 \| Sistem Değişiklik Günlüğü | 1301801 | 18 | 3 | 0 |
-| 06 SYS Yönetim | SYS-005 \| Sistem Karar Kayıtları | 1301802 | 17 | 4 | 0 |
-| 06 SYS Yönetim | SYS-006 \| Sistem Denetim ve Testleri | 1301803 | 21 | 4 | 0 |
+| 06 SYS Yönetim | SYS-002 \| Sistem Sürüm Kayıtları | 1301799 | 26 | 8 | 0 |
+| 06 SYS Yönetim | SYS-003 \| Sistem Yedek Paketleri | 1301800 | 20 | 2 | 0 |
+| 06 SYS Yönetim | SYS-004 \| Sistem Değişiklik Günlüğü | 1301801 | 19 | 3 | 0 |
+| 06 SYS Yönetim | SYS-005 \| Sistem Karar Kayıtları | 1301802 | 19 | 4 | 0 |
+| 06 SYS Yönetim | SYS-006 \| Sistem Denetim ve Testleri | 1301803 | 25 | 4 | 0 |
 | 06 SYS Yönetim | SYS-007 \| Sistem Geri Yükleme ve Klonlama | 1301804 | 20 | 2 | 0 |
-| 06 SYS Yönetim | SYS-008 \| Sistem Görev ve Geliştirme Takibi | 1301805 | 22 | 5 | 0 |
-| 06 SYS Yönetim | SYS-009 \| AI İşletim Protokolü | 1301819 | 14 | 0 | 0 |
+| 06 SYS Yönetim | SYS-008 \| Sistem Görev ve Geliştirme Takibi | 1301805 | 24 | 5 | 0 |
+| 06 SYS Yönetim | SYS-009 \| AI İşletim Protokolü | 1301819 | 15 | 0 | 0 |
 | 06 SYS Yönetim | SYS-010 \| AI Oturum ve Devir Kayıtları | 1301820 | 27 | 5 | 0 |
 | 06 SYS Yönetim | SYS-011 \| AI Çalışma ve Olay Günlüğü | 1301821 | 21 | 1 | 0 |
 | 08 CHAT (konu ve sohbet hafızası) | CHAT-001 \| Konular | 1306063 | 21 | 2 | 0 |
 | 08 CHAT (konu ve sohbet hafızası) | CHAT-002 \| Notlar | 1306064 | 12 | 1 | 0 |
 | 08 CHAT (konu ve sohbet hafızası) | CHAT-003 \| Sorular | 1306065 | 17 | 1 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-001 \| Konular | 1337015 | 18 | 5 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-002 \| AI Görüşleri | 1337016 | 9 | 1 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-003 \| İlişkiler | 1337017 | 6 | 2 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-004 \| Kaynaklar | 1337018 | 7 | 1 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-005 \| Düğümler | 1343542 | 14 | 3 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-006 \| Kenarlar | 1343543 | 12 | 2 | 0 |
-| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-007 \| Tarama Kayıtları | 1343544 | 12 | 0 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-001 \| Konular | 1337015 | 20 | 5 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-002 \| AI Görüşleri | 1337016 | 11 | 1 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-003 \| İlişkiler | 1337017 | 8 | 2 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-004 \| Kaynaklar | 1337018 | 9 | 1 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-005 \| Düğümler | 1343542 | 16 | 3 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-006 \| Kenarlar | 1343543 | 14 | 2 | 0 |
+| 09 KNW (bilgi grafı ve kaynak hafızası) | KNW-007 \| Tarama Kayıtları | 1343544 | 13 | 0 | 0 |
+| 10 Süreç Motoru | Proje Türleri | 1368909 | 9 | 2 | 0 |
+| 10 Süreç Motoru | Süreç Kalıpları | 1368910 | 18 | 4 | 0 |
+| 10 Süreç Motoru | Proje Tarafları | 1368911 | 10 | 3 | 0 |
+| 10 Süreç Motoru | Süreç Düğümleri | 1368934 | 12 | 2 | 0 |
+| 10 Süreç Motoru | Proje Dalları | 1368935 | 9 | 2 | 0 |
 
 
 ---
@@ -68,7 +73,7 @@
 
 Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kiracı, sigortacı, taşıyıcı vb.). Mülkiyet zincirindeki roller buradan bağlanır.
 
-- Birincil alan: `Firma Adı` | Alan sayısı: 45
+- Birincil alan: `Firma Adı` | Alan sayısı: 46
 - İlişkiler (alan -> hedef tablo):
   - `Ekipman Lotları` -> **Ekipman Lotları** (1299127)
   - `İmalat ve Tedarik` -> **İmalat ve Tedarik** (1299128)
@@ -108,6 +113,7 @@ Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kirac
   - `Senaryolar - Hukuki Malik` -> **Senaryolar** (1303465)
   - `Senaryolar - Fiili Kullanıcı` -> **Senaryolar** (1303465)
   - `Senaryo Finansman Dilimleri` -> **Senaryo Finansman Dilimleri** (1303466)
+  - `Proje Tarafları` -> **Proje Tarafları** (1368911)
 
 <details><summary>Tüm alanlar</summary>
 
@@ -158,6 +164,7 @@ Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kirac
 | Senaryolar - Fiili Kullanıcı | link_row |
 | Senaryo Finansman Dilimleri | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Proje Tarafları | link_row |
 
 </details>
 
@@ -165,7 +172,7 @@ Tüm taraflar için ortak firma kaydı (tedarikçi, imalatçı, kreditör, kirac
 
 Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini toplayan formüller içerir.
 
-- Birincil alan: `Proje Adı` | Alan sayısı: 57
+- Birincil alan: `Proje Adı` | Alan sayısı: 62
 - İlişkiler (alan -> hedef tablo):
   - `Ekipman Lotları` -> **Ekipman Lotları** (1299127)
   - `Krediler` -> **Krediler** (1299129)
@@ -187,6 +194,11 @@ Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini to
   - `Tescil Sahibi` -> **Firmalar** (1299125)
   - `Hizmet Kayıtları` -> **Hizmet Kayıtları** (1299814)
   - `Senaryolar` -> **Senaryolar** (1303465)
+  - `Üst Proje` -> **Projeler** (1299126) (kendine)
+  - `Kaynak Demo Proje` -> **Projeler** (1299126) (kendine)
+  - `Proje Türleri` -> **Proje Türleri** (1368909)
+  - `Proje Tarafları` -> **Proje Tarafları** (1368911)
+  - `Proje Dalları` -> **Proje Dalları** (1368935)
 - Formüller: `Peşinat USD`, `Kredi Tutarı USD`, `Lot Toplamı USD`, `Toplam Kredi USD`, `Sevkiyat Sayısı`, `Gerekli Belge Sayısı`, `Eksik Belge Sayısı`, `Toplam Gider USD (vergisiz)`, `Kira Planı SPC Payı USD`, `Gerekli Adım`, `Tamamlanan Adım`, `Süreç İlerleme`, `Etkin Stopaj Oranı`, `Toplam Vergi USD (Gümrük)`, `Bakım ve Yedek Parça USD`, `Kira Toplamı − Varlık Bedeli USD`, `Toplam Maliyet USD (vergi dahil)` (metinleri `FORMULAS.md` içinde)
 
 <details><summary>Tüm alanlar</summary>
@@ -250,6 +262,11 @@ Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini to
 | Senaryolar | link_row |
 | Aktif | boolean |
 | Kalıcı Kimlik (UUID) | text |
+| Üst Proje | link_row |
+| Kaynak Demo Proje | link_row |
+| Proje Türleri | link_row |
+| Proje Tarafları | link_row |
+| Proje Dalları | link_row |
 
 </details>
 
@@ -257,7 +274,7 @@ Ana proje kaydı. Maliyet, kredi, kira, vergi ve süreç ilerleme özetlerini to
 
 Projedeki ekipman lotları (tedarikçi, tutar). Makineleri ve sevkiyatları gruplar.
 
-- Birincil alan: `Lot Adı` | Alan sayısı: 19
+- Birincil alan: `Lot Adı` | Alan sayısı: 20
 - İlişkiler (alan -> hedef tablo):
   - `Proje` -> **Projeler** (1299126)
   - `Tedarikçi` -> **Firmalar** (1299125)
@@ -291,6 +308,7 @@ Projedeki ekipman lotları (tedarikçi, tutar). Makineleri ve sevkiyatları grup
 | Lot Operasyon Kontrolü | formula |
 | Aktif | boolean |
 | Kalıcı Kimlik (UUID) | text |
+| Birim | single_select [adet / ton / kg / m3 / litre / m2] |
 
 </details>
 
@@ -298,7 +316,7 @@ Projedeki ekipman lotları (tedarikçi, tutar). Makineleri ve sevkiyatları grup
 
 Lot bazlı sipariş ve üretim takibi; FAT raporu belgesi bağlanır.
 
-- Birincil alan: `Sipariş No` | Alan sayısı: 16
+- Birincil alan: `Sipariş No` | Alan sayısı: 17
 - İlişkiler (alan -> hedef tablo):
   - `Lot` -> **Ekipman Lotları** (1299127)
   - `İmalatçı` -> **Firmalar** (1299125)
@@ -325,6 +343,7 @@ Lot bazlı sipariş ve üretim takibi; FAT raporu belgesi bağlanır.
 | FAT Raporu | link_row |
 | Tedarik Kontrolü | formula |
 | Kalıcı Kimlik (UUID) | text |
+| Tedarik Türü | single_select [Ekipman İmalatı / Emtia Tedariği / Hizmet Tedariği / Arazi / Depo / Elevatör] |
 
 </details>
 
@@ -608,7 +627,7 @@ Finansman kredileri (kreditör, borçlu); teminat, belge ve geri ödeme planı �
 | Alan | Tip |
 |---|---|
 | Kredi Adı | text |
-| Tür | single_select [Bridge Kredi (Peşinat) / Seller's Credit / Eximbank Destekli Kredi] |
+| Tür | single_select [Bridge Kredi (Peşinat) / Seller's Credit / Eximbank Destekli Kredi / LC (Akreditif) / SBLC / Banka Nakit Kredisi / Leasing Finansmanı / Özkaynak] |
 | Tutar USD | number |
 | Faiz Oranı | number |
 | Vade (Ay) | number |
@@ -831,7 +850,7 @@ Proje gelir-gider dengesi; DSCR, CFADS ve geri ödeme satırlarıyla bağlıdır
 
 Kur kayıtları. Başka tabloyla bağlantısı yoktur (referans tablo).
 
-- Birincil alan: `Kayıt` | Alan sayısı: 6
+- Birincil alan: `Kayıt` | Alan sayısı: 10
 - İlişki yok.
 
 <details><summary>Tüm alanlar</summary>
@@ -840,10 +859,14 @@ Kur kayıtları. Başka tabloyla bağlantısı yoktur (referans tablo).
 |---|---|
 | Kayıt | text |
 | Tarih | date |
-| Kur Çifti | single_select [USD/CNY / USD/KZT / USD/EUR] |
+| Kur Çifti | single_select [USD/CNY / USD/KZT / USD/EUR / USD/RUB / USD/TRY / EUR/TRY] |
 | Kur | number |
 | Kullanım Yeri | text |
 | Kalıcı Kimlik (UUID) | text |
+| Kaynak | text |
+| Kur Türü | single_select [Merkez Bankası / Muhasebe / Banka İşlem / Sözleşme / Senaryo] |
+| Geçerlilik Tarihi | date |
+| Alınma Tarihi | date |
 
 </details>
 
@@ -856,7 +879,7 @@ Kur kayıtları. Başka tabloyla bağlantısı yoktur (referans tablo).
 
 Sevkiyat kayıtları; taşıyıcı, gümrük, belge ve taşıma sigortası bağlantıları.
 
-- Birincil alan: `Sevkiyat No` | Alan sayısı: 29
+- Birincil alan: `Sevkiyat No` | Alan sayısı: 30
 - İlişkiler (alan -> hedef tablo):
   - `Proje` -> **Projeler** (1299126)
   - `Lotlar` -> **Ekipman Lotları** (1299127)
@@ -901,6 +924,7 @@ Sevkiyat kayıtları; taşıyıcı, gümrük, belge ve taşıma sigortası bağl
 | Sevkiyat Kontrolü | formula |
 | Aktif | boolean |
 | Kalıcı Kimlik (UUID) | text |
+| Bacak Sırası | number |
 
 </details>
 
@@ -908,7 +932,7 @@ Sevkiyat kayıtları; taşıyıcı, gümrük, belge ve taşıma sigortası bağl
 
 Beyanname bazlı gümrük vergisi ve KDV hesapları; muafiyet bağlantısı.
 
-- Birincil alan: `Beyanname No` | Alan sayısı: 21
+- Birincil alan: `Beyanname No` | Alan sayısı: 22
 - İlişkiler (alan -> hedef tablo):
   - `Sevkiyat` -> **Sevkiyatlar** (1299131)
   - `Gümrük Müşaviri` -> **Firmalar** (1299125)
@@ -920,7 +944,7 @@ Beyanname bazlı gümrük vergisi ve KDV hesapları; muafiyet bağlantısı.
 | Alan | Tip |
 |---|---|
 | Beyanname No | text |
-| Tür | single_select [Çin İhracat Beyannamesi / Kazakistan İthalat Beyannamesi] |
+| Tür | single_select [Çin İhracat Beyannamesi / Kazakistan İthalat Beyannamesi / İhracat Beyannamesi (Genel) / İthalat Beyannamesi (Genel) / Transit Beyannamesi] |
 | Gümrük Matrahı USD | number |
 | Gümrük Vergisi USD | number |
 | KDV Oranı | number |
@@ -940,6 +964,7 @@ Beyanname bazlı gümrük vergisi ve KDV hesapları; muafiyet bağlantısı.
 | Net Vergi USD | formula |
 | KDV Maliyeti USD | formula |
 | Kalıcı Kimlik (UUID) | text |
+| Ülke | text |
 
 </details>
 
@@ -1042,7 +1067,7 @@ Belge kayıtları ve dosya ekleri. Pek çok tablonun kanıt belgesidir; Dosya Ko
 
 Süreç / olay adımları (varlık olayları dahil); kanıt belgesi ve sorumlu firma.
 
-- Birincil alan: `Adım` | Alan sayısı: 29
+- Birincil alan: `Adım` | Alan sayısı: 32
 - İlişkiler (alan -> hedef tablo):
   - `Proje` -> **Projeler** (1299126)
   - `Makine` -> **Makineler** (1299813)
@@ -1050,6 +1075,9 @@ Süreç / olay adımları (varlık olayları dahil); kanıt belgesi ve sorumlu f
   - `Sözleşme` -> **Sözleşmeler** (1301364)
   - `Kanıt Belgesi` -> **Belgeler** (1299133)
   - `Sorumlu Firma` -> **Firmalar** (1299125)
+  - `Kalıp Satırı` -> **Süreç Kalıpları** (1368910)
+  - `Proje Dalı` -> **Proje Dalları** (1368935)
+  - `Sorumlu Taraf` -> **Proje Tarafları** (1368911)
 - Formüller: `Geçerli mi`, `Geçerli Sayı`, `Geçerli Tamam Sayı`, `Adım Kontrolü`, `Varlık Olay Kontrolü` (metinleri `FORMULAS.md` içinde)
 
 <details><summary>Tüm alanlar</summary>
@@ -1061,7 +1089,7 @@ Süreç / olay adımları (varlık olayları dahil); kanıt belgesi ve sorumlu f
 | Aşama | single_select [1 Yapılandırma / 2 Eximbank / Sinosure Onayı / 3 Rehin ve Bridge / 4 İmalat / 5 Sevkiyat / 6 Gümrük ve Mülkiyet Devri / 7 İpotek Tescili / 8 Sahada İşletme] |
 | Sorumlu | text |
 | Vade | date |
-| Durum | single_select [Bekliyor / Devam Ediyor / Tamam / Engelli] |
+| Durum | single_select [Bekliyor / Devam Ediyor / Tamam / Engelli / Uygulanmaz] |
 | Not | long_text |
 | Proje | link_row |
 | Geçerli Incoterm | multiple_select [EXW / FCA / FOB / CIF / CIP / DAP / DDP / Sınır Teslimi / ...] |
@@ -1085,6 +1113,9 @@ Süreç / olay adımları (varlık olayları dahil); kanıt belgesi ve sorumlu f
 | Varlık Olay Kontrolü | formula |
 | Aktif | boolean |
 | Kalıcı Kimlik (UUID) | text |
+| Kalıp Satırı | link_row |
+| Proje Dalı | link_row |
+| Sorumlu Taraf | link_row |
 
 </details>
 
@@ -1403,7 +1434,7 @@ SYS-001 Sistem Ana İndeksi: aktif sürüm, AI başlangıç talimatı, yedekleme
 
 SYS-002 Sistem Sürüm Kayıtları: sürüm kodu, tablo/alan/ilişki/formül sayıları, eklenen/değişen/kaldırılan.
 
-- Birincil alan: `Sürüm Kodu` | Alan sayısı: 25
+- Birincil alan: `Sürüm Kodu` | Alan sayısı: 26
 - İlişkiler (alan -> hedef tablo):
   - `SYS-001 | Sistem Ana İndeksi` -> **SYS-001 \| Sistem Ana İndeksi** (1301798)
   - `Yedek Paketleri` -> **SYS-003 \| Sistem Yedek Paketleri** (1301800)
@@ -1443,6 +1474,7 @@ SYS-002 Sistem Sürüm Kayıtları: sürüm kodu, tablo/alan/ilişki/formül say
 | Görevler | link_row |
 | SYS-010 \| AI Oturum ve Devir Kayıtları | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
 
 </details>
 
@@ -1450,7 +1482,7 @@ SYS-002 Sistem Sürüm Kayıtları: sürüm kodu, tablo/alan/ilişki/formül say
 
 SYS-003 Sistem Yedek Paketleri: yedek türü, konum, bütünlük ve geri yükleme testi.
 
-- Birincil alan: `Yedek Paket Kodu` | Alan sayısı: 19
+- Birincil alan: `Yedek Paket Kodu` | Alan sayısı: 20
 - İlişkiler (alan -> hedef tablo):
   - `SYS-002 | Sistem Sürüm Kayıtları` -> **SYS-002 \| Sistem Sürüm Kayıtları** (1301799)
   - `SYS-007 | Sistem Geri Yükleme ve Klonlama` -> **SYS-007 \| Sistem Geri Yükleme ve Klonlama** (1301804)
@@ -1478,6 +1510,7 @@ SYS-003 Sistem Yedek Paketleri: yedek türü, konum, bütünlük ve geri yüklem
 | Yedek Durumu | text |
 | SYS-007 \| Sistem Geri Yükleme ve Klonlama | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
 
 </details>
 
@@ -1485,7 +1518,7 @@ SYS-003 Sistem Yedek Paketleri: yedek türü, konum, bütünlük ve geri yüklem
 
 SYS-004 Sistem Değişiklik Günlüğü: yapısal / riskli değişikliklerin önceki-yeni durumu ve geri alma talimatı.
 
-- Birincil alan: `Değişiklik Kodu` | Alan sayısı: 18
+- Birincil alan: `Değişiklik Kodu` | Alan sayısı: 19
 - İlişkiler (alan -> hedef tablo):
   - `SYS-002 | Sistem Sürüm Kayıtları` -> **SYS-002 \| Sistem Sürüm Kayıtları** (1301799)
   - `İlgili Karar` -> **SYS-005 \| Sistem Karar Kayıtları** (1301802)
@@ -1513,6 +1546,7 @@ SYS-004 Sistem Değişiklik Günlüğü: yapısal / riskli değişikliklerin ön
 | İlgili Karar | link_row |
 | SYS-008 \| Sistem Görev ve Geliştirme Takibi | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
 
 </details>
 
@@ -1520,7 +1554,7 @@ SYS-004 Sistem Değişiklik Günlüğü: yapısal / riskli değişikliklerin ön
 
 SYS-005 Sistem Karar Kayıtları: kullanıcı onaylı kalıcı kararlar.
 
-- Birincil alan: `Karar Kodu` | Alan sayısı: 17
+- Birincil alan: `Karar Kodu` | Alan sayısı: 19
 - İlişkiler (alan -> hedef tablo):
   - `SYS-002 | Sistem Sürüm Kayıtları` -> **SYS-002 \| Sistem Sürüm Kayıtları** (1301799)
   - `SYS-004 | Sistem Değişiklik Günlüğü` -> **SYS-004 \| Sistem Değişiklik Günlüğü** (1301801)
@@ -1548,6 +1582,8 @@ SYS-005 Sistem Karar Kayıtları: kullanıcı onaylı kalıcı kararlar.
 | SYS-008 \| Sistem Görev ve Geliştirme Takibi | link_row |
 | SYS-010 \| AI Oturum ve Devir Kayıtları | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1555,7 +1591,7 @@ SYS-005 Sistem Karar Kayıtları: kullanıcı onaylı kalıcı kararlar.
 
 SYS-006 Sistem Denetim ve Testleri: denetim kapsamı, bulgu sayıları (P0-P3), rapor.
 
-- Birincil alan: `Denetim / Test Kodu` | Alan sayısı: 21
+- Birincil alan: `Denetim / Test Kodu` | Alan sayısı: 25
 - İlişkiler (alan -> hedef tablo):
   - `SYS-001 | Sistem Ana İndeksi` -> **SYS-001 \| Sistem Ana İndeksi** (1301798)
   - `SYS-002 | Sistem Sürüm Kayıtları` -> **SYS-002 \| Sistem Sürüm Kayıtları** (1301799)
@@ -1587,6 +1623,10 @@ SYS-006 Sistem Denetim ve Testleri: denetim kapsamı, bulgu sayıları (P0-P3), 
 | Açılan Görevler | link_row |
 | SYS-010 \| AI Oturum ve Devir Kayıtları | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+| Test Seviyesi | single_select [0 / 1 / 2 / 3 / 4 / 5] |
+| Sonuç Durumu | single_select [PASS / FAIL / BLOCKED / UNKNOWN] |
+| Kaynak Sürümü / Parmak İzi | text |
 
 </details>
 
@@ -1630,7 +1670,7 @@ SYS-007 Geri Yükleme ve Klonlama: yedekten kurulum işlemleri ve doğrulama son
 
 SYS-008 Görev ve Geliştirme Takibi: öncelik, durum, sorumlu, tamamlanma kriteri.
 
-- Birincil alan: `Görev Kodu` | Alan sayısı: 22
+- Birincil alan: `Görev Kodu` | Alan sayısı: 24
 - İlişkiler (alan -> hedef tablo):
   - `SYS-002 | Sistem Sürüm Kayıtları` -> **SYS-002 \| Sistem Sürüm Kayıtları** (1301799)
   - `SYS-006 | Sistem Denetim ve Testleri` -> **SYS-006 \| Sistem Denetim ve Testleri** (1301803)
@@ -1664,6 +1704,8 @@ SYS-008 Görev ve Geliştirme Takibi: öncelik, durum, sorumlu, tamamlanma krite
 | Öncelik (Seçmeli) | single_select [P0 / P1 / P2 / P3] |
 | Durum (Seçmeli) | single_select [Açık / Bekliyor / Uygulandı – doğrulama bekliyor / Tamamlandı] |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1671,7 +1713,7 @@ SYS-008 Görev ve Geliştirme Takibi: öncelik, durum, sorumlu, tamamlanma krite
 
 SYS-009 AI İşletim Protokolü: giriş, çalışma, çıkış, yasaklar. Protokolün TEK KAYNAĞI.
 
-- Birincil alan: `Protokol Kodu` | Alan sayısı: 14
+- Birincil alan: `Protokol Kodu` | Alan sayısı: 15
 - İlişki yok.
 
 <details><summary>Tüm alanlar</summary>
@@ -1692,6 +1734,7 @@ SYS-009 AI İşletim Protokolü: giriş, çalışma, çıkış, yasaklar. Protok
 | Protokol Sahibi / Onay | text |
 | Son Gözden Geçirme | date |
 | Kalıcı Kimlik (UUID) | text |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1887,7 +1930,7 @@ CHAT-003 Sorular: aynı soruya her AI'nın bağımsız cevabı (ayrı kolon), se
 
 KNW-001 Konular: bilgi konuları (alan, durum, Drive/Git yolu, kaldığımız yer, açık noktalar).
 
-- Birincil alan: `Konu Kodu` | Alan sayısı: 18
+- Birincil alan: `Konu Kodu` | Alan sayısı: 20
 - İlişkiler (alan -> hedef tablo):
   - `KNW-002 | AI Görüşleri` -> **KNW-002 \| AI Görüşleri** (1337016)
   - `KNW-003 | İlişkiler` -> **KNW-003 \| İlişkiler** (1337017)
@@ -1917,6 +1960,8 @@ KNW-001 Konular: bilgi konuları (alan, durum, Drive/Git yolu, kaldığımız ye
 | Son Yazan AI | text |
 | Drive Dosya ID | text |
 | KNW-005 \| Düğümler | link_row |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1924,7 +1969,7 @@ KNW-001 Konular: bilgi konuları (alan, durum, Drive/Git yolu, kaldığımız ye
 
 KNW-002 AI Görüşleri: bir konuya bağlı AI görüşü ve doğrulama durumu.
 
-- Birincil alan: `Görüş Kodu` | Alan sayısı: 9
+- Birincil alan: `Görüş Kodu` | Alan sayısı: 11
 - İlişkiler (alan -> hedef tablo):
   - `Konu` -> **KNW-001 \| Konular** (1337015)
 
@@ -1941,6 +1986,8 @@ KNW-002 AI Görüşleri: bir konuya bağlı AI görüşü ve doğrulama durumu.
 | Konu | link_row |
 | Kalıcı Kimlik (UUID) | text |
 | Drive Dosya ID | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1948,7 +1995,7 @@ KNW-002 AI Görüşleri: bir konuya bağlı AI görüşü ve doğrulama durumu.
 
 KNW-003 İlişkiler: konular arası ilişki (bağlıdır, engelliyor, yerine geçer, çelişir, ayrıntılandırır).
 
-- Birincil alan: `İlişki Kodu` | Alan sayısı: 6
+- Birincil alan: `İlişki Kodu` | Alan sayısı: 8
 - İlişkiler (alan -> hedef tablo):
   - `Kaynak Konu` -> **KNW-001 \| Konular** (1337015)
   - `Hedef Konu` -> **KNW-001 \| Konular** (1337015)
@@ -1963,6 +2010,8 @@ KNW-003 İlişkiler: konular arası ilişki (bağlıdır, engelliyor, yerine ge�
 | Kaynak Konu | link_row |
 | Hedef Konu | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Son Değişiklik Zamanı | last_modified |
+| Oluşturulma Zamanı | created_on |
 
 </details>
 
@@ -1970,7 +2019,7 @@ KNW-003 İlişkiler: konular arası ilişki (bağlıdır, engelliyor, yerine ge�
 
 KNW-004 Kaynaklar: konunun dayandığı kaynaklar (Drive MD, Git dosyası, Baserow kaydı, URL) ve güvenilirlik.
 
-- Birincil alan: `Kaynak Kodu` | Alan sayısı: 7
+- Birincil alan: `Kaynak Kodu` | Alan sayısı: 9
 - İlişkiler (alan -> hedef tablo):
   - `Konu` -> **KNW-001 \| Konular** (1337015)
 
@@ -1985,6 +2034,8 @@ KNW-004 Kaynaklar: konunun dayandığı kaynaklar (Drive MD, Git dosyası, Baser
 | Konu | link_row |
 | Kalıcı Kimlik (UUID) | text |
 | Drive Dosya ID | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -1992,7 +2043,7 @@ KNW-004 Kaynaklar: konunun dayandığı kaynaklar (Drive MD, Git dosyası, Baser
 
 KNW-005 Düğümler: bilgi grafı düğümleri (tablo, modül, süreç, görev, karar, kural, dosya vb.) ve gerçeklik/güvenilirlik etiketi.
 
-- Birincil alan: `Düğüm Kodu` | Alan sayısı: 14
+- Birincil alan: `Düğüm Kodu` | Alan sayısı: 16
 - İlişkiler (alan -> hedef tablo):
   - `Konu` -> **KNW-001 \| Konular** (1337015)
   - `KNW-006 | Kenarlar` -> **KNW-006 \| Kenarlar** (1343543)
@@ -2016,6 +2067,8 @@ KNW-005 Düğümler: bilgi grafı düğümleri (tablo, modül, süreç, görev, 
 | KNW-006 \| Kenarlar | link_row |
 | KNW-006 \| Kenarlar - Hedef Düğüm | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -2023,7 +2076,7 @@ KNW-005 Düğümler: bilgi grafı düğümleri (tablo, modül, süreç, görev, 
 
 KNW-006 Kenarlar: düğümler arası ilişki (veri bağlantısı, gerektirir, etkiler vb.), neden, koşul, kanıt ve etki derecesi.
 
-- Birincil alan: `Kenar Kodu` | Alan sayısı: 12
+- Birincil alan: `Kenar Kodu` | Alan sayısı: 14
 - İlişkiler (alan -> hedef tablo):
   - `Kaynak Düğüm` -> **KNW-005 \| Düğümler** (1343542)
   - `Hedef Düğüm` -> **KNW-005 \| Düğümler** (1343542)
@@ -2044,6 +2097,8 @@ KNW-006 Kenarlar: düğümler arası ilişki (veri bağlantısı, gerektirir, et
 | Kaynak Düğüm | link_row |
 | Hedef Düğüm | link_row |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+| Son Değişiklik Zamanı | last_modified |
 
 </details>
 
@@ -2051,7 +2106,7 @@ KNW-006 Kenarlar: düğümler arası ilişki (veri bağlantısı, gerektirir, et
 
 KNW-007 Tarama Kayıtları: grafın Baserow/Git/Drive taramalarının sayım ve fark kaydı.
 
-- Birincil alan: `Tarama Kodu` | Alan sayısı: 12
+- Birincil alan: `Tarama Kodu` | Alan sayısı: 13
 - İlişki yok.
 
 <details><summary>Tüm alanlar</summary>
@@ -2070,5 +2125,152 @@ KNW-007 Tarama Kayıtları: grafın Baserow/Git/Drive taramalarının sayım ve 
 | Bulgular ve Farklar | long_text |
 | Güvenilirlik | single_select [Canlı doğrulandı / Otomatik üretildi / Claude beyanı] |
 | Kalıcı Kimlik (UUID) | text |
+| Oluşturulma Zamanı | created_on |
+
+</details>
+
+
+---
+
+## 10 Süreç Motoru
+
+### Proje Türleri  (ID 1368909)
+
+Proje türü tanımları; her türün süreç kalıbı buradan bağlanır.
+
+- Birincil alan: `Tür Adı` | Alan sayısı: 9
+- İlişkiler (alan -> hedef tablo):
+  - `Projeler` -> **Projeler** (1299126)
+  - `Süreç Kalıpları` -> **Süreç Kalıpları** (1368910)
+
+<details><summary>Tüm alanlar</summary>
+
+| Alan | Tip |
+|---|---|
+| Tür Adı | text |
+| Tür Kodu | text |
+| Sektör | text |
+| Açıklama | long_text |
+| Durum | single_select [Taslak / Aktif / Pasif] |
+| Kalıcı Kimlik (UUID) | text |
+| Projeler | link_row |
+| Süreç Kalıpları | link_row |
+| Etkin Süreç Modülleri | multiple_select [Proje Yönetimi / Tedarik / Sözleşme / Hukuk / Finansman / Gümrük / Lojistik / Sigorta / ...] |
+
+</details>
+
+### Süreç Kalıpları  (ID 1368910)
+
+Proje türüne göre kalıp adımları: önceki adım ve süreç düğümü.
+
+- Birincil alan: `Kalıp Adımı` | Alan sayısı: 18
+- İlişkiler (alan -> hedef tablo):
+  - `Proje Türü` -> **Proje Türleri** (1368909)
+  - `Önceki Adım` -> **Süreç Kalıpları** (1368910) (kendine)
+  - `Düğüm` -> **Süreç Düğümleri** (1368934)
+  - `Süreç Adımları` -> **Süreç Adımları** (1299137)
+
+<details><summary>Tüm alanlar</summary>
+
+| Alan | Tip |
+|---|---|
+| Kalıp Adımı | text |
+| Kalıp Kodu | text |
+| Sıra No | number |
+| Dal Koşulu | long_text |
+| Tahmini Süre (gün) | number |
+| Açıklama | long_text |
+| Sürüm | text |
+| Durum | single_select [Taslak / Aktif / Pasif] |
+| Kalıcı Kimlik (UUID) | text |
+| Proje Türü | link_row |
+| Önceki Adım | link_row |
+| Dal Kodu | text |
+| Dal Varsayılan Durumu | single_select [Açık / Kapalı / Koşullu] |
+| Zorunlu | boolean |
+| Düğüm | link_row |
+| Süreç Adımları | link_row |
+| Sorumlu Rol (bu kalıpta) | text |
+| Sorumlu Türü | single_select [Görev fonksiyonu / Proje tarafı rolü] |
+
+</details>
+
+### Proje Tarafları  (ID 1368911)
+
+Bir projede hangi firmanın taraf olduğu; adımların sorumlu tarafı.
+
+- Birincil alan: `Kayıt` | Alan sayısı: 10
+- İlişkiler (alan -> hedef tablo):
+  - `Proje` -> **Projeler** (1299126)
+  - `Firma` -> **Firmalar** (1299125)
+  - `Süreç Adımları` -> **Süreç Adımları** (1299137)
+
+<details><summary>Tüm alanlar</summary>
+
+| Alan | Tip |
+|---|---|
+| Kayıt | text |
+| Rol | single_select [Tedarikçi / Alıcı / İthalatçı / İhracatçı / Finansör / Yatırımcı / Varlık Sahibi / İşletmeci / ...] |
+| Pay Oranı (%) | number |
+| Başlangıç | date |
+| Bitiş | date |
+| Not | long_text |
+| Kalıcı Kimlik (UUID) | text |
+| Proje | link_row |
+| Firma | link_row |
+| Süreç Adımları | link_row |
+
+</details>
+
+### Süreç Düğümleri  (ID 1368934)
+
+Ortak süreç modülleri (düğüm ve alt düğüm ağacı).
+
+- Birincil alan: `Düğüm Adı` | Alan sayısı: 12
+- İlişkiler (alan -> hedef tablo):
+  - `Alt Düğümler` -> **Süreç Düğümleri** (1368934) (kendine)
+  - `Süreç Kalıpları` -> **Süreç Kalıpları** (1368910)
+
+<details><summary>Tüm alanlar</summary>
+
+| Alan | Tip |
+|---|---|
+| Düğüm Adı | text |
+| Düğüm Kodu | text |
+| Düğüm Türü | single_select [Adım / Onay / Kontrol / Koşullu / Kapanış / Paket] |
+| Açıklama | long_text |
+| Varsayılan Sorumlu Rol | text |
+| Beklenen Belge | text |
+| Sürüm | text |
+| Durum | single_select [Taslak / Aktif / Pasif] |
+| Kalıcı Kimlik (UUID) | text |
+| Alt Düğümler | link_row |
+| Süreç Kalıpları | link_row |
+| Süreç Modülü | single_select [Proje Yönetimi / Tedarik / Sözleşme / Hukuk / Finansman / Gümrük / Lojistik / Sigorta / ...] |
+
+</details>
+
+### Proje Dalları  (ID 1368935)
+
+Projeye açılan süreç dalları.
+
+- Birincil alan: `Kayıt` | Alan sayısı: 9
+- İlişkiler (alan -> hedef tablo):
+  - `Proje` -> **Projeler** (1299126)
+  - `Süreç Adımları` -> **Süreç Adımları** (1299137)
+
+<details><summary>Tüm alanlar</summary>
+
+| Alan | Tip |
+|---|---|
+| Kayıt | text |
+| Dal Kodu | text |
+| Durum | single_select [Açık / Kapalı / Beklemede] |
+| Açılış Tarihi | date |
+| Kapanış Tarihi | date |
+| Gerekçe | long_text |
+| Kalıcı Kimlik (UUID) | text |
+| Proje | link_row |
+| Süreç Adımları | link_row |
 
 </details>

@@ -4,6 +4,17 @@ Bu dosya **bu deponun** teknik değişikliklerini kronolojik tutar. Baserow yap�
 
 ---
 
+## 2026-12-28 — Şema belgeleri canlıya eşitlendi (55 tablo)
+
+| Alan | Değer |
+|---|---|
+| Ne değişti? | `02_DATABASE_SCHEMA/` yeniden üretildi (50→55 tablo, 1018→1118 alan); `SYSTEM_TREE.md` okuma kuralı ve süreç motoru; `build_schema_docs.py` 5 tablo tanımı |
+| Neden? | Yeni gelen AI büyük resmi ayrıntısıyla görsün. Kullanıcı onayı 28.12.2026 |
+| Test | `live_schema_check.py`: sapma 0; `handover_check.py`: 0 hata |
+| Yapılmadı | Baserow'a yazılmadı; SYS-004/008/010 kaydı açılmadı |
+
+---
+
 ## repo-v0.5.1 — 2026-12-04 — Tek kaynak kuralı ve Seviye 0 senkron kontrolü
 
 | Alan | Değer |

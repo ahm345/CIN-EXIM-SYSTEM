@@ -6,6 +6,185 @@
 
 <!-- KAYITLAR (en yeni üstte) -->
 
+## 2026-12-03T08:29:21+03:00 → 2026-12-28T11:00:56+03:00
+
+Şema özeti: `0f3f03db8167` → `d502bee6ec8a`
+
+| Sayı | Önce | Sonra |
+|---|---|---|
+| Tablo | 50 | 55 |
+| Alan | 1018 | 1118 |
+| İlişki alanı | 235 | 257 |
+| Formül | 91 | 91 |
+
+Özet: 5 tablo eklendi, 4 formül değişti, 42 alan eklendi, 5 seçenek listesi değişti
+
+### Belgeler
+
+- `Dosya Kontrolü`: **formül değişti**
+  ```
+  önce : if(count(field('Dosya')) = 0, if(totext(field('Durum')) = 'Tamam', 'HATA: Tamam ama dosya yok', 'DOSYA BEKLENİYOR'), if(totext(field('Durum')) = 'Tamam', 'OK', 'DOSYA VAR – DURUM TAMAMLANMADI'))
+  sonra: if(count(field('Dosya')) = 0 && isblank(trim(field('Drive Linki'))), if(totext(field('Durum')) = 'Tamam', 'HATA: Tamam ama dosya yok', 'DOSYA BEKLENİYOR'), if(totext(field('Durum')) = 'Tamam', 'OK', 'DOSYA VAR – DURUM TAMAMLANMADI'))
+  ```
+- `Gerekli Eksik`: **formül değişti**
+  ```
+  önce : if(field('Geçerli mi') && (totext(field('Durum')) != 'Tamam' || count(field('Dosya')) = 0), 1, 0)
+  sonra: if(field('Geçerli mi') && (totext(field('Durum')) != 'Tamam' || (count(field('Dosya')) = 0 && isblank(trim(field('Drive Linki'))))), 1, 0)
+  ```
+  - Olası etki (1 formül): Projeler.Eksik Belge Sayısı
+- `Gerekli Tamam`: **formül değişti**
+  ```
+  önce : if(field('Geçerli mi') && totext(field('Durum')) = 'Tamam' && count(field('Dosya')) > 0, 1, 0)
+  sonra: if(field('Geçerli mi') && totext(field('Durum')) = 'Tamam' && (count(field('Dosya')) > 0 || not(isblank(trim(field('Drive Linki'))))), 1, 0)
+  ```
+
+### Ekipman Lotları
+
+- `Birim`: **alan eklendi** — `single_select`
+
+### Firmalar
+
+- `Proje Tarafları`: **alan eklendi** — `link_row` → `Proje Tarafları`
+
+### Gümrük İşlemleri
+
+- `Tür`: **seçenek listesi değişti** — eklenen: `İhracat Beyannamesi (Genel)`, `İthalat Beyannamesi (Genel)`, `Transit Beyannamesi`
+- `Ülke`: **alan eklendi** — `text`
+
+### KNW-001 | Konular
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-002 | AI Görüşleri
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-003 | İlişkiler
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-004 | Kaynaklar
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-005 | Düğümler
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-006 | Kenarlar
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### KNW-007 | Tarama Kayıtları
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+
+### Krediler
+
+- `Tür`: **seçenek listesi değişti** — eklenen: `LC (Akreditif)`, `SBLC`, `Banka Nakit Kredisi`, `Leasing Finansmanı`, `Özkaynak`
+
+### Kur Takibi
+
+- `Alınma Tarihi`: **alan eklendi** — `date`
+- `Geçerlilik Tarihi`: **alan eklendi** — `date`
+- `Kaynak`: **alan eklendi** — `text`
+- `Kur Türü`: **alan eklendi** — `single_select`
+- `Kur Çifti`: **seçenek listesi değişti** — eklenen: `USD/RUB`, `USD/TRY`, `EUR/TRY`
+
+### Proje Dalları
+
+- **tablo eklendi** — 9 alanla eklendi
+
+### Proje Tarafları
+
+- **tablo eklendi** — 10 alanla eklendi
+
+### Proje Türleri
+
+- **tablo eklendi** — 9 alanla eklendi
+
+### Projeler
+
+- `Kaynak Demo Proje`: **alan eklendi** — `link_row` → `Projeler`
+- `Proje Dalları`: **alan eklendi** — `link_row` → `Proje Dalları`
+- `Proje Tarafları`: **alan eklendi** — `link_row` → `Proje Tarafları`
+- `Proje Türleri`: **alan eklendi** — `link_row` → `Proje Türleri`
+- `Üst Proje`: **alan eklendi** — `link_row` → `Projeler`
+
+### SYS-002 | Sistem Sürüm Kayıtları
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+
+### SYS-003 | Sistem Yedek Paketleri
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+
+### SYS-004 | Sistem Değişiklik Günlüğü
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+
+### SYS-005 | Sistem Karar Kayıtları
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### SYS-006 | Sistem Denetim ve Testleri
+
+- `Kaynak Sürümü / Parmak İzi`: **alan eklendi** — `text`
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Sonuç Durumu`: **alan eklendi** — `single_select`
+- `Test Seviyesi`: **alan eklendi** — `single_select`
+
+### SYS-008 | Sistem Görev ve Geliştirme Takibi
+
+- `Oluşturulma Zamanı`: **alan eklendi** — `created_on`
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### SYS-009 | AI İşletim Protokolü
+
+- `Son Değişiklik Zamanı`: **alan eklendi** — `last_modified`
+
+### Sevkiyatlar
+
+- `Bacak Sırası`: **alan eklendi** — `number`
+- `Sevkiyat Kontrolü`: **formül değişti**
+  ```
+  önce : if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Lotlar')) = 0, 'LOT BAĞLANTISI EKSİK', if(count(field('Taşıyıcı')) = 0, 'TAŞIYICI EKSİK', if(totext(field('Durum')) = 'Teslim Edildi' && isblank(field('Teslim Alım Tarihi')), 'TESLİM TARİHİ EKSİK', if(field('Mülkiyet SPC\'ye Geçti') = true && (isblank(field('Mülkiyet Devir Tarihi')) || count(field('Devir Dayanağı Belge')) =...
+  sonra: if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Lotlar')) = 0, 'LOT BAĞLANTISI EKSİK', if(count(field('Taşıyıcı')) = 0, 'TAŞIYICI EKSİK', if(totext(field('Durum')) = 'Teslim Edildi' && isblank(field('Teslim Alım Tarihi')), 'TESLİM TARİHİ EKSİK', if(field('Mülkiyet SPC\'ye Geçti') = true && (isblank(field('Mülkiyet Devir Tarihi')) || count(field('Devir Dayanağı Belge')) =...
+  ```
+
+### Sözleşmeler
+
+- `Tür`: **seçenek listesi değişti** — eklenen: `Alım (Tedarik)`, `Elevatör / Depo Kira`, `Vagon Kira`, `Arazi Kira`
+
+### Süreç Adımları
+
+- `Durum`: **seçenek listesi değişti** — eklenen: `Uygulanmaz`
+- `Kalıp Satırı`: **alan eklendi** — `link_row` → `Süreç Kalıpları`
+- `Proje Dalı`: **alan eklendi** — `link_row` → `Proje Dalları`
+- `Sorumlu Taraf`: **alan eklendi** — `link_row` → `Proje Tarafları`
+
+### Süreç Düğümleri
+
+- **tablo eklendi** — 12 alanla eklendi
+
+### Süreç Kalıpları
+
+- **tablo eklendi** — 18 alanla eklendi
+
+### İmalat ve Tedarik
+
+- `Tedarik Türü`: **alan eklendi** — `single_select`
+
+---
+
+
 ## 2026-11-08T16:01:05+03:00 → 2026-12-03T08:29:21+03:00
 
 Şema özeti: `5f2d986ef22c` → `0f3f03db8167`

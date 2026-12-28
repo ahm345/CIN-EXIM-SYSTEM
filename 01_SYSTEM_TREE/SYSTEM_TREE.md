@@ -1,5 +1,9 @@
 # CIN EXIM — Ana Sistem Ağacı
 
+> **Harita tarihi: 28.12.2026.** Bunu okuduktan sonra Baserow `SYS-004` ve `SYS-010`'da bu tarihten **sonraki** kayıtları da oku; çelişkide canlı Baserow geçerlidir.
+> Yapıyı değiştiren AI: `SYS-004`'e yaz; haritayı güncelleyemiyorsan `SYS-008`'e "harita güncellenecek" görevi aç (yazma izni kurallarıyla).
+> Ayrıntı: `02_DATABASE_SCHEMA/` → `XRAY_LEVEL0.md` (tablolar), `TABLES.md` (alanlar), `RELATION_MAP.md`, `FORMULAS.md`, `IMPACT.md` (etki).
+
 Bu belge bilgisayardaki klasör ağacı değil, **bütün sistemin çalışma haritasıdır**. AI'ya "nerede ne var, neyi nasıl kullanacağım" sorusunun cevabını verir. MCP veya bağlantı erişim sağlar; bu ağaç ise neyi nasıl kullanacağını öğretir.
 
 Tablo sayıları, alan sayıları ve ilişkiler `02_DATABASE_SCHEMA/INVENTORY.json` içinden gelir (canlı Baserow şeması; güncel tarih ve sayılar `02_DATABASE_SCHEMA/SCHEMA_VERSION.json` içindedir, bu ağaçta yazılı sayılar elle yazılmıştır ve eski olabilir). Burada elle yazılan her şey **tanımlayıcıdır**; çelişki olursa canlı şema geçerlidir.
@@ -50,7 +54,7 @@ CIN EXIM
 - Proje Dalları → Proje
 - Süreç Adımları → Proje, Kalıp Satırı, Proje Dalı, Sorumlu Taraf, Sorumlu Firma, Makine, Tahsis, Sözleşme, Kanıt Belgesi
 
-`02_DATABASE_SCHEMA/` henüz 50 tabloluk (03.12) durumda; süreç motoru için canlı Baserow'a bak.
+Alan ayrıntısı: `02_DATABASE_SCHEMA/TABLES.md`.
 
 ## Henüz olmayanlar (öneri; onaysız kurma, ikizini yaratma)
 

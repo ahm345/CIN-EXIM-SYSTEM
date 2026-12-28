@@ -1,6 +1,6 @@
 # Formüller
 
-> Otomatik üretildi, kaynak: canlı şema 2026-12-03T08:29:21+03:00. Toplam 91 formül. Bir formül değişince bu dosya yeniden üretilmeli ve `04_CHANGE_HISTORY/` altına kayıt düşülmelidir.
+> Otomatik üretildi, kaynak: canlı şema 2026-12-28T11:00:56+03:00. Toplam 91 formül. Bir formül değişince bu dosya yeniden üretilmeli ve `04_CHANGE_HISTORY/` altına kayıt düşülmelidir.
 
 ## Projeler  (ID 1299126)
 
@@ -439,7 +439,7 @@ sum(lookup('Giderler ve Vergiler', 'USD Karşılığı'))
 ### `Sevkiyat Kontrolü`  (alan ID 12088723, sonuç tipi: text)
 
 ```
-if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Lotlar')) = 0, 'LOT BAĞLANTISI EKSİK', if(count(field('Taşıyıcı')) = 0, 'TAŞIYICI EKSİK', if(totext(field('Durum')) = 'Teslim Edildi' && isblank(field('Teslim Alım Tarihi')), 'TESLİM TARİHİ EKSİK', if(field('Mülkiyet SPC\'ye Geçti') = true && (isblank(field('Mülkiyet Devir Tarihi')) || count(field('Devir Dayanağı Belge')) = 0), 'MÜLKİYET DEVİR KANITI EKSİK', if(field('Eksik Belge') > 0, concat('EKSİK BELGE VAR: ', totext(field('Eksik Belge'))), 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli'))))))
+if(count(field('Proje')) = 0, 'PROJE BAĞLANTISI EKSİK', if(count(field('Lotlar')) = 0, 'LOT BAĞLANTISI EKSİK', if(count(field('Taşıyıcı')) = 0, 'TAŞIYICI EKSİK', if(totext(field('Durum')) = 'Teslim Edildi' && isblank(field('Teslim Alım Tarihi')), 'TESLİM TARİHİ EKSİK', if(field('Mülkiyet SPC\'ye Geçti') = true && (isblank(field('Mülkiyet Devir Tarihi')) || count(field('Devir Dayanağı Belge')) = 0), 'MÜLKİYET DEVİR KANITI EKSİK', if(count(field('Belgeler')) = 0, 'BELGE BAĞLANTISI EKSİK', if(field('Eksik Belge') > 0, concat('EKSİK BELGE VAR: ', totext(field('Eksik Belge'))), 'OK – bağlantılar ve tarihler tamam; belge dosyası ve hukuki doğrulama ayrıca gerekli')))))))
 ```
 
 ## Gümrük İşlemleri  (ID 1299132)
@@ -503,19 +503,19 @@ if(field('Geçerli mi'), 1, 0)
 ### `Gerekli Eksik`  (alan ID 12047520, sonuç tipi: number)
 
 ```
-if(field('Geçerli mi') && (totext(field('Durum')) != 'Tamam' || count(field('Dosya')) = 0), 1, 0)
+if(field('Geçerli mi') && (totext(field('Durum')) != 'Tamam' || (count(field('Dosya')) = 0 && isblank(trim(field('Drive Linki'))))), 1, 0)
 ```
 
 ### `Gerekli Tamam`  (alan ID 12047521, sonuç tipi: number)
 
 ```
-if(field('Geçerli mi') && totext(field('Durum')) = 'Tamam' && count(field('Dosya')) > 0, 1, 0)
+if(field('Geçerli mi') && totext(field('Durum')) = 'Tamam' && (count(field('Dosya')) > 0 || not(isblank(trim(field('Drive Linki'))))), 1, 0)
 ```
 
 ### `Dosya Kontrolü`  (alan ID 12067442, sonuç tipi: text)
 
 ```
-if(count(field('Dosya')) = 0, if(totext(field('Durum')) = 'Tamam', 'HATA: Tamam ama dosya yok', 'DOSYA BEKLENİYOR'), if(totext(field('Durum')) = 'Tamam', 'OK', 'DOSYA VAR – DURUM TAMAMLANMADI'))
+if(count(field('Dosya')) = 0 && isblank(trim(field('Drive Linki'))), if(totext(field('Durum')) = 'Tamam', 'HATA: Tamam ama dosya yok', 'DOSYA BEKLENİYOR'), if(totext(field('Durum')) = 'Tamam', 'OK', 'DOSYA VAR – DURUM TAMAMLANMADI'))
 ```
 
 ## Süreç Adımları  (ID 1299137)

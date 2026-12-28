@@ -2,6 +2,10 @@
 
 > **Bu bir anlık görüntüdür, kaynak değildir.** Görevlerin kaynağı Baserow `SYS-008` (+ `TASK-SIRA-001` sıralı liste), oturumların kaynağı `SYS-010`'dur. Aşağıdaki bilgi **2026-12-03 08:29 (+03:00)** itibarıyla canlı Baserow'dan salt okunur okunmuştur (şema 02.12 03:47 UTC dökümü + 03.12 05:27 UTC yeniden okuma; satır sayıları 03.12 sabahı). Yeni AI: önce canlı SYS-010 ve SYS-008'i oku; bu dosya kısayoldur. Önceki sürümü (2026-11-06…11-23 notları) Git geçmişinde bulursun; o sayılar eskidir.
 
+## Şema güncellemesi (2026-12-28)
+
+Canlı şema: 55 tablo, alan / ilişki / formül **1118 / 257 / 91**, hash `d502bee6ec8a`, `live_schema_check` sapma 0. Aşağıdaki bölümler 03.12 tarihlidir.
+
 ## Canlı doğrulanan sayılar (2026-12-03)
 
 | Konu | Değer |
