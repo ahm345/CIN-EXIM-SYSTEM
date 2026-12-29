@@ -1,0 +1,197 @@
+Bu kez YZ'nın verdiği cevabı ve hazırladığı CIN EXIM Teknik Mimari v1.0 belgesini inceledim.
+
+Net kararım: Önceki çalışmalara göre çok daha ileri gitmiş. Artık yalnızca mimari fikirlerden söz etmiyor; mevcut tabloları, önerilen alanları, ilişkileri, süreç motorunu ve kabul testlerini birlikte tasarlıyor. Ancak bu belgeyi henüz tamamlanmış ve Baserow'a birebir eşlenmiş teknik mimari olarak kabul etmem.
+
+Belgede doğru kararlar var ama birkaç önemli teknik çelişki de bulunuyor. 
+Yapıştırılan metin(7).txt
+
+1. Doğru yaptığı ve korunması gereken kararlar
+Bunlar CIN EXIM'in hedefiyle uyumlu:
+- Proje türünün projeyi tek bir iş modeline kilitlememesi.
+- Ticaret bacağı ile süreç dalının birbirinden ayrılması.
+- Bir proje içinde farklı ülkelerde ve farklı ticari şartlarla birden fazla işlem yürütülebilmesi.
+- Proje taraflarının firma kayıtlarından ayrı tutulması.
+- Süreç düğümü, kalıp satırı ve gerçek proje adımının ayrılması.
+- Kalıp değişikliğinin geçmişte oluşturulmuş proje adımlarını değiştirmemesi.
+- Finansal hareketin süreç adımından bağımsız olması.
+- Gerçekleşen hareketlerin planlanan ödeme ve tahsilatlardan ayrılması.
+- Demo ve gerçek verinin birbirine karışmaması.
+- AI'nın hesaplama ve operasyon motoru olmaması.
+- Baserow ve Git üzerinde onaysız değişiklik yapılmaması.
+Özellikle süreç motorunda dal koşulu ile adım bağımlılığını ayrı tanımlaması doğru bir karar.
+2. Benim tespit ettiğim önemli teknik hatalar
+Bunlar düzeltilmeden teknik tasarımı onaylamam.
+A. Proje–Proje Türü ilişkisinde kardinalite hatası
+Belgenin ilişki haritasında şu yazıyor:
+
+PROJELER → 1:N Proje Türleri
+
+Bu doğru değil.
+
+Bir proje normalde bir başlangıç proje türüne bağlanır; aynı proje türü ise birçok projede kullanılabilir.
+
+Doğru ilişki:
+
+Proje Türleri 1:N Projeler
+
+Yani ilişki yönü ters yazılmış.
+B. Ticaret Bacakları taraf ilişkisi yeterince tasarlanmamış
+Belgede şu alanlar öneriliyor:
+- Satıcı Tarafı
+- Alıcı Tarafı
+- Üretici Tarafı
+- Tedarikçi Tarafı
+- İhracatçı Tarafı
+- İthalatçı Tarafı
+- Taşıyıcı Tarafı
+- Sigortacı Tarafı
+Ayrıca aynı rolde birden fazla firma bulunabileceği belirtiliyor.
+
+Bu, başlangıç için çalışabilir; ancak kapsamlı ve genişleyebilir bir ticari sistem için yeterli değil.
+
+Örneğin bir ticaret bacağında:
+- Üç tedarikçi,
+- İki ihracatçı,
+- Birden fazla taşıyıcı,
+- Ayrı bir fatura düzenleyicisi,
+- Farklı bir hukuki malik
+bulunabilir.
+
+Her yeni rol için ayrı alan açmak sürdürülebilir değil.
+
+Benim önerim: Ticaret Bacağı–Proje Tarafı–Rol ilişkisi, genişletilebilir bir ilişkisel model olarak tasarlanmalı. Böylece aynı firma aynı bacakta birden fazla rol üstlenebilir ve rollerin geçerlilik tarihleri de tutulabilir.
+C. Finansal Hareketler tablosunda teknik olarak hatalı alan tanımı var
+Belgede şu alan tanımlanmış:
+
+Firma / Proje Tarafı — Link to Firmalar veya Proje Tarafları
+
+Baserow'da tek bir link-row alanı iki farklı tabloya bağlanamaz.
+
+Bunun için ya iki ayrı bağlantı alanı kullanılmalı ya da tek bir kanonik ilişki modeli belirlenmeli.
+
+Ayrıca finansal hareketin birden fazla fatura, sözleşme veya ticari bacakla ilişkili olabileceği durumlar için ilişki ve dağıtım kuralları netleştirilmeli.
+D. Ticari Dağılımlar tablosu henüz yeterince kesin değil
+Belge doğru bir ihtiyacı yakalamış: Fatura, lot, sevkiyat ve gümrük arasında miktar ve tutar dağılımı gerekiyor.
+
+Ancak bir dağılım satırında şu alanların hepsi var:
+- Fatura Belgesi
+- Fatura Kalem No
+- Lot
+- Sevkiyat
+- Gümrük İşlemi
+- Sözleşme
+Bunların hangi dağılım türünde zorunlu olacağı açıklanmamış.
+
+Örneğin fatura kaleminin lotlara dağıtılması ile lotun sevkiyatlara dağıtılması aynı ilişki değildir.
+
+Her dağılım türünün kaynak kaydı, hedef kaydı, miktarı, tutarı ve mutabakat kuralı ayrı tanımlanmalı.
+
+Aksi takdirde sistemde eksik veya birbiriyle çelişen dağılımlar oluşabilir.
+E. Varlıklar tablosunda mükerrer veri riski devam ediyor
+Belge Makineler tablosunu koruyup Varlıklar tablosu açmayı öneriyor.
+
+Bu yaklaşım doğru olabilir. Fakat şu alanlar hem mevcut Makineler tablosunda hem de yeni Varlıklar tablosunda bulunabiliyor:
+- Hukuki malik
+- Fiili kullanıcı
+- Konum
+- Tescil numarası
+- Mülkiyet durumu
+Bunların hangi tabloda asıl kaynak olacağı belirtilmeli.
+
+Benim önerim: Ortak varlık kimliği ve genel mülkiyet bilgisi Varlıklar'da; makineye özgü teknik bilgiler Makineler'de tutulmalı. Aynı bilginin iki tabloda bağımsız olarak değiştirilmesine izin verilmemeli.
+3. Altı yeni tablo konusunda kararım
+YZ'nın altı tablo önerisi mantıksız değil. Fakat altısının da şimdi açılması gerektiği kanıtlanmış değil.
+Yeni tablo	Kararım
+Ticaret Bacakları	Güçlü ihtiyaç
+Ticari Dağılımlar	Güçlü ihtiyaç
+Finansal Hareketler	Güçlü ihtiyaç
+Proje Olay Günlüğü	Mevcut SYS ile karşılaştırılmalı
+Varlıklar	Pilotla kanıtlanmalı
+Mevzuat Oranları	Veri kapsamı netleştirilmeli
+
+Özellikle Proje Olay Günlüğü için mevcut SYS-011'in AI çalışma günlüğü olması, yeni tablonun otomatik olarak gerekli olduğunu kanıtlamaz. SYS tablolarının mevcut alanları ve kullanım amacı karşılaştırılmalı.
+
+Mevzuat Oranları ise önemli bir ihtiyaç. Fakat yalnızca ülke ve oran alanları yeterli değil. Ülke, tarife kodu, menşe, gümrük rejimi, resmi kaynak, yürürlük dönemi ve onay bilgileri birlikte ele alınmalı.
+4. Belgenin en önemli eksikliği: Gerçek alan eşlemesi
+Belge çok sayıda alan öneriyor. Ancak her alan için aşağıdaki bilgiler henüz eksiksiz verilmiş değil:
+Gerekli bilgi	Neden gerekli?
+Baserow tablo ID'si	Hangi tablo olduğu kesinleşmeli
+Baserow alan ID'si	Gerçek alanla eşleşmeli
+Mevcut alan tipi	Gerçek veri tipi görülmeli
+Önerilen alan tipi	Yeni tasarımın tipi belirlenmeli
+Zorunluluk	Boş bırakılabilir mi?
+Tekillik	Mükerrer kayıt nasıl engellenecek?
+İlişki hedefi	Hangi tabloya bağlanacak?
+Kardinalite	1:1, 1:N veya N:N
+Kaynak doğruluk kuralı	Aynı bilgi başka yerde tutuluyor mu?
+Geçiş yöntemi	Eski kayıtlar nasıl korunacak?
+
+Örneğin belgede 55 tablo, 1.118 alan ve 257 ilişki alanı olduğu söyleniyor. Ancak aynı metinde ilk tablo listesinde 56 tablo görüldüğü, daha sonra şema sayımında 55'e ulaşıldığı da yazıyor.
+
+Bu fark açıklanmadan 55 sayısını kesin envanter olarak kabul edemeyiz.
+
+Ayrıca Git'in 50 tablo geride olduğu iddiası da bağımsız bir Git envanteriyle kanıtlanmalı.
+5. Pilotlar konusunda önemli bir değişiklik öneriyorum
+Belgede iki pilot önerilmiş:
+1. Rusya → Kazakistan buğday ticareti.
+2. Çin makine ithalatı ve leasing.
+Bunu doğru buluyorum. Fakat pilotlar yalnızca süreç adımlarını sıralamakla bitmemeli.
+
+Örneğin buğday pilotunda şu zincir gerçek örnek kayıtlarla sınanmalı:
+Buğday ticareti pilotu
+1. Rusya tedarikçisi ve satın alma sözleşmesi
+2. Fatura ve fatura kalemleri
+3. Lot oluşturulması ve bölünmesi
+4. Rusya ihracat ve gümrük işlemi
+5. Birden fazla sevkiyata dağıtım
+6. Kazakistan ithalat ve gümrük
+7. Kısmi ödeme ve tahsilat
+8. Depolama veya iç satış
+
+Test sonucu: Her kaydın hangi tabloya yazılacağı, hangi alanla ilişkilendirileceği, miktar ve tutarların nasıl mutabık kalacağı gösterilmeli.
+
+Aynı şekilde Çin makine/leasing pilotunda üretici, tedarikçi, finansör, SPC, TOO, mülkiyet, teslimat ve kira tahsilatları gerçek kayıt ilişkileriyle sınanmalı.
+6. Nihai kararım
+CIN EXIM Teknik Mimari v1.0
+Mimari yaklaşım
+Kabul edilebilir
+
+Süreç motoru tasarımı
+Güçlü
+
+Ticari veri modeli
+Revizyon gerekli
+
+Finansal veri modeli
+Revizyon gerekli
+
+Alan ve ilişki eşlemesi
+Eksik
+
+Yeni tabloların gerekçesi
+Pilot gerekli
+
+Canlı uygulama ve kabul testleri
+Henüz yapılmamış
+
+
+Benim önerdiğim statü: V1.0 — Teknik Tasarım Taslağı / V1.1 Revizyon Bekliyor.
+
+Bu belgeyi çöpe atmayalım. Doğru mimari kararlarını koruyalım. Fakat altı yeni tabloyu veya önerilen alanları şimdiden açmayalım.
+7. YZ'ya verilmesi gereken sonraki talimat
+Bir sonraki çalışma yeni bir genel mimari belgesi hazırlamak olmamalı. V1.0'ın üzerinde, mevcut Baserow verileriyle birebir eşleştirme ve çelişki giderme yapılmalı.
+
+Benim istediğim teslimat şu:
+1. 55/56 tablo farkını açıklayan, yeniden üretilebilir canlı envanter.
+2. Mevcut 55/56 tablonun gerçek tablo ve alan ID'leri.
+3. V1.0'da önerilen her alanın mevcut alanlarla karşılaştırılması.
+4. Hatalı ilişki yönleri ve kardinalitelerin düzeltilmesi.
+5. Ticaret Bacağı–Proje Tarafı–Rol ilişkisinin kesinleştirilmesi.
+6. Finansal Hareketler ve Ticari Dağılımlar için kaynak-hedef ilişki kurallarının tamamlanması.
+7. Altı yeni tablonun her biri için pilotla kanıtlanmış gereklilik.
+8. SYS-008'deki mevcut 98 görevin yeni mimariyle eşleştirilmesi.
+9. İki pilotun örnek kayıtlarla uçtan uca test edilmesi.
+10. Her önerinin mevcut, eksik, yeni alan, yeni tablo ve test gerekli olarak sınıflandırılması.
+Önemli: Bu aşamada da Baserow, Git ve Drive salt okunur kalmalı. Tasarımın tamamlanması uygulama izni anlamına gelmez.
+
+Son sözüm: Bu YZ'nın çalışması artık ciddiye alınabilecek bir teknik temel oluşturuyor. Fakat en büyük riskimiz, güzel görünen bir mimari belge hazırlayıp onun Baserow'da gerçekten çalışacağını varsaymak. Önce veri modeli ve iki pilot kanıtlanmalı; ondan sonra uygulamaya geçilmeli.

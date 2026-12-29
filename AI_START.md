@@ -27,6 +27,7 @@ Aşağıdaki sırayı izle. Her adımda okuduğunu ve okuyamadığını not al; 
 4. `02_DATABASE_SCHEMA/XRAY_LEVEL0.md` — **tek sayfa röntgen**: her tablonun amacı, komşuları, formül girdisi ve "kaç formül bu tabloyu okuyor". Veritabanını hızlı anlamak için ilk bakılacak harita.
 5. İşin konusuna göre `01_SYSTEM_TREE/MODULES.md` → ilgili tablolar (`TABLES.md`) → `02_DATABASE_SCHEMA/RELATION_MAP.md` (komşu tablolar). Alan anlamı ve geçerli değer listeleri için `02_DATABASE_SCHEMA/FIELD_DICTIONARY.md`.
 6. **Bir alanı/formülü değiştirmeden önce** `02_DATABASE_SCHEMA/IMPACT.md` ("bunu değiştirirsem ne etkilenir") ve makine okunur `DEPENDENCY_GRAPH.json`. Tek alan için: `python3 -I tools/build_xray.py --impact "Tablo.Alan"`. Bağımlılıklar formül metninden regex ile çıkarılır; **kaçırma olabilir**, kritik değişiklikte `FORMULAS.md` ile elle doğrula.
+- Süreç mimarisi işinde: `01_SYSTEM_TREE/SYSTEM_TREE.md` "Süreç mimarisi" bölümü; tarihli devir notu `06_TASKS_AND_HANDOVER/PROCESS_ARCH_HANDOVER_20261210.md`.
 7. `06_TASKS_AND_HANDOVER/BLOCKED_BY_MISSING_INFO.md` — bilgi eksikliği yüzünden duran işler (anlık görüntü). Bir belge/rapor/model üretmeden önce `05_AI_PROTOCOLS/INFO_GAP_PROTOCOL.md`: eksik bilgiyi **tek listede** sor.
 
 **C. Güncellik ve devir kontrolü**

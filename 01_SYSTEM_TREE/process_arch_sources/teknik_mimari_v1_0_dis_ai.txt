@@ -1,0 +1,1321 @@
+Dosyayı baştan sona inceledim. **Net kararım: V6.0'ın mimari yönü büyük ölçüde doğru; ancak istediğin teknik teslimat değil.** Bu belge, hedef mimariyi ve uygulayıcı YZ'ye verilecek çalışma talimatlarını bir araya getiriyor. Mevcut Baserow yapısına uygulanmış, alan ve ilişki seviyesinde tamamlanmış bir teknik mimari sunmuyor.
+
+### **V6.0 hakkındaki değerlendirmem**
+
+**Doğru ve korunması gerekenler:**
+
+- Modül, düğüm, dal, proje adımı, gerçekleşen kayıt ve belge ayrımı.
+- Tek projenin birden fazla ticari faaliyet ve ticaret bacağı içerebilmesi.
+- Proje başladıktan sonra yeni modül ve iş akışı eklenebilmesi.
+- Süreç adımının tamamlanmasının kendiliğinden finansal olay yaratmaması.
+- Gerçek kayıtlarla senaryoların ayrılması.
+- Kalıp ve düğüm sürümlerinin geçmiş projeleri değiştirmemesi.
+- Mevcut yapıyı koruma, gereksiz tablo açmama ve onaysız değişiklik yapmama ilkeleri.
+
+**Eksik olan ve tamamlanmadan mimari kabul edilemeyecekler:**
+
+1. Her mevcut Baserow tablosunun V6 içindeki kesin görevi belirlenmemiş.
+2. Her alan için veri tipi, zorunluluk, tekillik, varsayılan değer ve doğrulama kuralı verilmemiş.
+3. Mevcut ilişkilerin hangilerinin korunacağı, hangilerinin hangi yönde genişletileceği ve kardinaliteleri gösterilmemiş.
+4. Ticaret bacağı, fatura, lot, sevkiyat ve ödeme arasındaki çoktan çoğa ilişkilerin gerçek tablo karşılıkları belirlenmemiş.
+5. Dal ve koşul motorunun mevcut `Süreç Kalıpları` ve `Süreç Düğümleri` tablolarıyla nasıl çalışacağı alan seviyesinde tanımlanmamış.
+6. Mevcut `Süreç Adımları` kayıtlarının yeni yapıya nasıl bağlanacağı ve geçmişlerinin nasıl korunacağı çözülmemiş.
+7. Finansal olayların mevcut finans tablolarına nasıl bağlanacağı, mükerrer kayıt ve ters kayıt kuralları tanımlanmamış.
+8. Sürümleme, durum geçmişi, kanıt ve proje yapılandırma geçmişinin hangi mevcut alanlarla, hangi yeni alanlarla tutulacağı kesinleştirilmemiş.
+9. İki pilot senaryo için gerçek tablo ve alan eşlemesi yapılmamış.
+10. Uygulama görevleri mevcut SYS-008 kayıtlarına bağlanmamış.
+
+Dolayısıyla V6.0'ı çöpe atmıyoruz; **hedef mimari ve gereksinim belgesi olarak koruyoruz.** Fakat onu tamamlanmış teknik mimari veya uygulamaya hazır şema olarak kabul etmiyoruz.
+
+### **Canlı Baserow kontrolünde gördüğüm kritik durum**
+
+Baserow veritabanı `263856` üzerinde şu an **56 tablo** listeleniyor. Bu sayı, SYS-010 ID 59'daki 10 Aralık tarihli 55 tablo sayısından farklı; bu nedenle eski sayıyı güncel kabul etmiyorum.
+
+Süreç mimarisinin temel tablolarını ve alanlarını canlı okudum. Öne çıkan durum:
+
+| Mevcut tablo    | Canlı kayıt | Kritik bulgu                                                                          |
+| --------------- | ----------- | ------------------------------------------------------------------------------------- |
+| Projeler        | 11          | 11 projenin hiçbirinde Proje Türü, Proje Tarafı veya Proje Dalı bağlantısı dolu değil |
+| Proje Türleri   | 2           | İkisi de Taslak; buğday ve Çin makine modeli                                          |
+| Süreç Kalıpları | 52          | 52/52 düğüme bağlı; 0/52 önceki adıma bağlı                                           |
+| Süreç Düğümleri | 46          | 0/46 süreç modülü atanmış                                                             |
+| Proje Tarafları | 0           | Tablo var, henüz kayıt yok                                                            |
+| Proje Dalları   | 0           | Tablo var, henüz kayıt yok                                                            |
+| Süreç Adımları  | 78          | 0/78 kalıp satırına, 0/78 proje dalına, 0/78 proje tarafına bağlı                     |
+
+Bu, önemli bir ayrımı ortaya çıkarıyor: **Baserow'da mimarinin bazı yapı taşları zaten var; fakat bu yapı taşlarının proje üzerinde birlikte çalıştığını gösteren bağlantılar henüz kurulmuş değil.** Ayrıca 11 mevcut projenin tamamı demo (`Gerçek Veri = Hayır`). Bu nedenle mevcut kayıtları gerçek operasyon gibi değerlendirmeyeceğim.
+
+**Önemli düzeltme:** İlk tablo listesi kontrolümde 56 göründü; tüm tablo şemalarını yeniden saydığımda doğrulanan sayı **55 tablo, 1.118 alan, 257 ilişki alanı ve 91 formül** oldu. Esas alacağım sayı budur. Git `main` içindeki `INVENTORY` ve `MASTER_SYSTEM_ARCHITECTURE.md` v0.5 ise 50 tablo / 1.018 alan / 235 ilişki alanı gösteriyor; yani Git `main` canlı Baserow'un gerisinde. Beş süreç tablosu Git envanterinde eksik.
+
+### **Diğer YZ'nin V4.1 incelemesi hakkında kararım**
+
+V4.1'in V4'e getirdiği düzeltmelerin çoğu doğru. Özellikle `CN-13` koşul çelişkisi, `CN-08/CN-15` gümrük ayrımı, firma adlarının görev fonksiyonu gibi yazılması, kalıp sürümü ve eski adımların eşlenmesi konuları gerçek tasarım sorunları.
+
+Ancak V4.1 de nihai mimari değil. Çünkü 78 adımın hiçbirinin `Kalıp Satırı` bağlantısı canlıda dolu değil; 40 adımın CN-01…CN-40 kalıplarıyla anlam bakımından eşleşmesi ise **henüz ilişki olarak kurulmuş veya kabul testiyle doğrulanmış değil**. Kalan 38 adımın da ayrı değerlendirilmesi gerekiyor. Ayrıca V4.1'in 55 tablo sayımı bugün yeniden doğrulandı; ancak bütün süreç tabloları hâlâ Taslak durumda.
+
+Ben şimdi bu taslakları tekrar ettirmek yerine, canlı Baserow şemasını esas alan teknik tasarımı veriyorum. Tasarım önerilerini mevcut alanlardan, önerilen alan eklemelerinden ve gerçekten gerekli yeni tablolardan ayrı göstereceğim.
+
+Aşağıdaki mimariyi mevcut tabloları koruyarak kurdum. Altı yeni tablo öneriyorum; her birinin ayrı bir veri türünü karşılaması gerekiyor. Bunun dışındaki ihtiyaçları mümkün olduğunca mevcut tablolara alan veya ilişki ekleyerek çözüyorum.
+
+Önemli tasarım tercihleri:
+
+- `Proje Türü` başlangıç şablonunu seçer; projeyi ömür boyu tek iş modeline kilitlemez.
+- `Ticaret Bacağı` ticari işlemi; `Proje Dalı` süreçteki koşullu yolu temsil eder. Bunlar aynı şey değildir.
+- `Belgeler` tablosu fatura belgesini de taşır; ayrıca `Faturalar` tablosu açmıyorum.
+- `Süreç Düğümleri.Süreç Modülü` ve `Proje Türleri.Etkin Süreç Modülleri` mevcut olduğu için ayrı `Modüller` veya `Proje Modülleri` tablosu önermiyorum.
+- Gerçekleşen finansal hareket, süreç adımından bağımsız tutulur.
+- AI hesaplama ve operasyon motoru değildir; süreç ve finans kuralları deterministik Apps Script/uygulama katmanında çalışır.
+
+# CIN EXIM — Mevcut Baserow Üzerine Teknik Mimari
+
+## Alan, ilişki, süreç motoru ve veri modeli tasarımı — v1.0
+
+**Durum:** Teknik tasarım önerisi — kullanıcı onayı ve pilot kabul testleri bekliyor.\
+**Kapsam:** Mevcut Baserow veritabanı 263856 üzerine uygulanmış tasarım.\
+**Uygulama durumu:** Bu belge hazırlanırken Baserow veya Git üzerinde değişiklik yapılmadı.\
+**Temel ilke:** Çalışan kayıtları ve ilişkileri koru; aynı bilgiyi iki yerde tutma; yeni tabloyu yalnızca yeni ve bağımsız bir veri türü gerektiğinde aç.
+
+---
+
+# 1. Mimari karar
+
+CIN EXIM'in hedef yapısı tek bir proje türüne göre tasarlanmış bir makine ithalatı/kiralama sistemi olmamalıdır.
+
+Sistem aşağıdaki iş ailelerini ortak çekirdek üzerinde yönetmelidir:
+
+- Emtia alım-satımı ve ithalat/ihracatı
+- Makine ve ağır ekipman alım-satımı, ithalatı, kiralaması ve leasing
+- Gayrimenkul alımı, geliştirilmesi, kiralanması ve işletilmesi
+- Gemi, uçak, tren, vagon, kamyon, otobüs ve diğer varlıklar
+- Ülke içi tedarik, üretim, depolama, lojistik ve yerel operasyonlar
+- Birden fazla şirket, tedarikçi, finansör, sözleşme ve ticari işlem içeren birleşik projeler
+
+## 1.1. Temel mimari ayrım
+
+Sistem şu kavramları birbirine karıştırmayacaktır:
+
+| Kavram             | Anlamı                                                      | Baserow karşılığı               |
+| ------------------ | ----------------------------------------------------------- | ------------------------------- |
+| Proje              | Ticari hedefin ve yönetim kapsamının bütünü                 | `Projeler`                      |
+| Proje türü         | Projenin başlangıç şablonu ve iş ailesi                     | `Proje Türleri`                 |
+| Süreç modülü       | Finansman, lojistik, gümrük gibi yetenek grubu              | Mevcut select alanları          |
+| Süreç düğümü       | Tekrar kullanılabilir iş yeteneği                           | `Süreç Düğümleri`               |
+| Süreç kalıp satırı | Bir düğümün belirli proje türü ve sürümündeki kullanımı     | `Süreç Kalıpları`               |
+| Proje dalı         | Projede açılan veya kapatılan koşullu süreç yolu            | `Proje Dalları`                 |
+| Süreç adımı        | Projede gerçekten yapılacak veya yapılan iş                 | `Süreç Adımları`                |
+| Proje tarafı       | Bir firmanın belirli projedeki rolü                         | `Proje Tarafları`               |
+| Ticaret bacağı     | Belirli taraflar ve ticari şartlarla yürüyen ekonomik işlem | **Yeni: `Ticaret Bacakları`**   |
+| Ticari dağılım     | Fatura, lot, sevkiyat ve gümrük miktar/tutar eşlemesi       | **Yeni: `Ticari Dağılımlar`**   |
+| Finansal hareket   | Gerçekleşen finansal kayıt                                  | **Yeni: `Finansal Hareketler`** |
+| Proje olay günlüğü | Süreç ve yapılandırma değişikliklerinin geçmişi             | **Yeni: `Proje Olay Günlüğü`**  |
+| Varlık             | Makine, gayrimenkul, araç, gemi vb.                         | **Yeni: `Varlıklar`**           |
+| Mevzuat oranı      | Ülke, ürün ve tarihe göre geçerli resmi oran                | **Yeni: `Mevzuat Oranları`**    |
+| Belge              | Sözleşme, fatura, beyanname, kanıt ve diğer dosyalar        | `Belgeler`                      |
+
+**Önemli:** Proje dalı ile ticaret bacağı farklıdır.
+
+Örnek:
+
+- Bir buğday projesinde Rusya'daki tedarik, Rusya ihracatı, uluslararası taşıma, Kazakistan ithalatı ve Kazakistan iç satışı ayrı ticaret bacakları olabilir.
+- Bu ticaret bacaklarının içinde EXW, CIF, DAP veya LC gibi koşullara göre farklı süreç dalları açılabilir.
+- Proje tek kalır; ticari bacaklar ve süreç dalları birbirine karıştırılmaz.
+
+## 1.2. Proje türü projenin sınırı değildir
+
+Bir proje oluşturulurken kullanıcı başlangıçta proje türünü seçer. Bu seçim:
+
+- Başlangıç süreç kalıbını,
+- İlk etkin süreç modüllerini,
+- Başlangıç iş modelini,
+- Gerekli temel alanları
+
+belirler.
+
+Ancak proje başladıktan sonra yeni tedarikçi, yeni ülke operasyonu, yeni finansman türü, yeni ticaret bacağı veya yeni süreç modülü eklenebilir.
+
+Yeni bir tedarikçi için yeni proje açılmaz. Bağımsız bütçe ve yönetim gerektirmeyen ticari işlemler ana proje içinde kalır. Bağımsız yönetim gerektiren faaliyetler ise ana projenin altında ayrı proje olarak açılabilir.
+
+---
+
+# 2. Canlı Baserow başlangıç yapısı
+
+Canlı şema sayımı:
+
+| Gösterge     | Canlı Baserow |
+| ------------ | ------------- |
+| Tablo        | 55            |
+| Alan         | 1.118         |
+| İlişki alanı | 257           |
+| Formül alanı | 91            |
+
+Git `main` içindeki `INVENTORY.json` ve `MASTER_SYSTEM_ARCHITECTURE.md` v0.5 daha eski bir şema görüntüsünü taşıyor:
+
+| Gösterge     | Git main |
+| ------------ | -------- |
+| Tablo        | 50       |
+| Alan         | 1.018    |
+| İlişki alanı | 235      |
+| Formül alanı | 91       |
+
+Git main envanterinde bulunmayan beş canlı tablo:
+
+1. `Proje Türleri`
+2. `Süreç Kalıpları`
+3. `Proje Tarafları`
+4. `Süreç Düğümleri`
+5. `Proje Dalları`
+
+Bu beş tablo mevcut Baserow yapısının parçasıdır; yeni tablo olarak tekrar açılmayacaktır.
+
+## 2.1. Süreç tablolarının canlı durumu
+
+| Tablo           | Kayıt | Canlı ilişki durumu                                                 |
+| --------------- | ----- | ------------------------------------------------------------------- |
+| Projeler        | 11    | Proje Türü, Proje Tarafı ve Proje Dalı bağlantıları boş             |
+| Proje Türleri   | 2     | İkisi de Taslak                                                     |
+| Süreç Kalıpları | 52    | 52/52 düğüme bağlı; 0/52 önceki adıma bağlı                         |
+| Süreç Düğümleri | 46    | 46/46 kalıp satırında kullanılıyor; 0/46 modül atanmış              |
+| Proje Tarafları | 0     | Henüz kayıt yok                                                     |
+| Proje Dalları   | 0     | Henüz kayıt yok                                                     |
+| Süreç Adımları  | 78    | 0/78 Kalıp Satırı, 0/78 Proje Dalı ve 0/78 Sorumlu Taraf bağlantısı |
+
+İki proje türü:
+
+- Rusya'dan Kazakistan'a tahıl ticareti: 12 kalıp satırı.
+- Çin'den makine ithalatı ve kiralama: 40 kalıp satırı.
+
+46 süreç düğümünün tamamı en az bir kalıp satırında kullanılmıştır. İki proje türü arasında ortak kullanılan üç düğüm:
+
+- Gümrük
+- Lojistik
+- Sigorta
+
+Bütün proje türleri, süreç kalıpları ve süreç düğümleri şu anda Taslak durumundadır. Dolayısıyla bu yapı henüz üretim onaylı süreç kütüphanesi değildir.
+
+## 2.2. Eski 78 süreç adımının durumu
+
+78 adımın hiçbiri teknik olarak kalıp satırına bağlanmamıştır.
+
+Bununla birlikte, canlı kayıtların ad ve sıra karşılaştırmasında:
+
+- İlk 40 adımın CN-01…CN-40 kalıp satırlarıyla anlam bakımından eşleşen adayları vardır.
+- 41–48 arasındaki 8 kayıt varlık yaşam döngüsü/geri alma senaryolarıdır.
+- 49–78 arasındaki 30 kayıt farklı Incoterm demo projelerine ait örnek adımlardır.
+
+Bu nedenle 40 eşleşme bir **aday eşlemedir**; canlı ilişki değildir ve onaylı kabul testi değildir. Eski 78 kayıt silinmeyecek veya otomatik eşlenmiş sayılmayacaktır.
+
+---
+
+# 3. Mevcut tabloların yeni mimarideki görevleri
+
+## 3.1. Proje ve süreç çekirdeği
+
+| Mevcut tablo    | Yeni mimarideki görevi                             | Karar                                |
+| --------------- | -------------------------------------------------- | ------------------------------------ |
+| Projeler        | Ana proje kaydı ve proje yapılandırması            | Korunacak, alanlarla genişletilecek  |
+| Proje Türleri   | Başlangıç proje türü ve kalıp seçimi               | Korunacak                            |
+| Süreç Düğümleri | Ortak süreç yetenekleri kütüphanesi                | Korunacak                            |
+| Süreç Kalıpları | Proje türü/sürüm/dal bazında süreç kalıp satırları | Korunacak                            |
+| Proje Dalları   | Projede açılan ve kapanan dal örnekleri            | Korunacak                            |
+| Süreç Adımları  | Gerçek proje iş adımları                           | Korunacak                            |
+| Proje Tarafları | Projede görev alan firma ve rol kayıtları          | Korunacak                            |
+| SYS-001…SYS-011 | Sistem yönetişimi                                  | Operasyon tablolarından ayrı kalacak |
+| KNW-001…KNW-007 | Bilgi ve bağımlılık grafı                          | Süreç düğümleriyle karıştırılmayacak |
+
+Ayrı `Modüller`, `Modül Bağımlılıkları` veya `Proje Modülleri` tabloları şu aşamada açılmayacaktır. Mevcut:
+
+- `Süreç Düğümleri.Süreç Modülü`
+- `Proje Türleri.Etkin Süreç Modülleri`
+
+alanları başlangıç için kullanılacaktır.
+
+Proje başladıktan sonra etkin modül seçimini tutmak için `Projeler` tablosuna ayrıca `Etkin Süreç Modülleri` alanı eklenecektir.
+
+## 3.2. Taraflar, sözleşmeler ve ticari kayıtlar
+
+| Mevcut tablo      | Yeni görev                                                              |
+| ----------------- | ----------------------------------------------------------------------- |
+| Firmalar          | Tüzel kişiler ve ticari karşı taraflar                                  |
+| Proje Tarafları   | Bir firmanın belirli projedeki rolü                                     |
+| Sözleşmeler       | Ana sözleşme, alım, satış, leasing, hizmet, taşıma ve diğer sözleşmeler |
+| Belgeler          | Sözleşme, fatura, beyanname, taşıma belgesi ve kanıt dosyaları          |
+| Ekipman Lotları   | Ticari mal/ekipman lotlarının miktar ve değer kayıtları                 |
+| İmalat ve Tedarik | Ekipman, emtia, hizmet ve diğer tedarik faaliyetleri                    |
+| Sevkiyatlar       | Gerçek taşıma/sevkiyat kayıtları                                        |
+| Gümrük İşlemleri  | Gerçek gümrük beyannamesi ve vergi kayıtları                            |
+
+`Firmalar` tablosu şirketin kendisini tanımlar. Firmanın projedeki rolü `Proje Tarafları` tablosunda tutulur.
+
+Aynı firma:
+
+- Bir projede tedarikçi,
+- Başka bir projede alıcı,
+- Başka bir projede depo işletmecisi
+
+olabilir. Firma tablosundaki genel rol alanı bu proje rollerinin tek kaynağı olmayacaktır.
+
+## 3.3. Finans ve senaryo
+
+| Mevcut tablo                | Yeni görev                             |
+| --------------------------- | -------------------------------------- |
+| Krediler                    | Gerçek finansman anlaşmaları           |
+| Geri Ödeme Planı            | Gerçek krediye ait planlanan taksitler |
+| Kira ve Tahsilat Planı      | Planlanan kira ve tahsilat             |
+| Giderler ve Vergiler        | Gider ve vergi yükümlülükleri          |
+| Gelir Gider Dengesi         | Proje/dönem bazlı finansal özet        |
+| Kur Takibi                  | Kur kayıtları                          |
+| Senaryolar                  | Alternatif ticari ve finansal modeller |
+| Senaryo Finansman Dilimleri | Senaryo finansman kaynakları           |
+| Senaryo Ödeme Planı         | Senaryo taksitleri                     |
+| Senaryo Varsayımları        | Senaryo parametreleri                  |
+| Senaryo Değerlendirme       | Hesaplanmış senaryo sonuçları          |
+| Senaryo Gelir Gider Akışı   | Senaryo nakit akışı                    |
+
+Mevcut altı senaryo tablosu korunacaktır. Yeni bir senaryo ailesi açılmayacaktır.
+
+---
+
+# 4. Mevcut tablolara yapılması önerilen alan eklemeleri
+
+Aşağıdaki alanlar tasarım önerisidir. Henüz oluşturulmamıştır.
+
+## 4.1. Projeler
+
+Mevcut `Projeler` tablosuna:
+
+| Alan                    | Tip              | Görevi                                        |
+| ----------------------- | ---------------- | --------------------------------------------- |
+| İş Modeli               | Multiple select  | Projede yürütülen iş modelleri                |
+| Etkin Süreç Modülleri   | Multiple select  | Projede fiilen etkinleştirilmiş modüller      |
+| Kullanılan Kalıp Sürümü | Text             | Proje oluşturulurken sabitlenen kalıp sürümü  |
+| Yapılandırma Sürümü     | Number veya text | Proje yapılandırmasının sürümü                |
+| Raporlama Para Birimi   | Text             | Proje kârlılık raporlarının temel para birimi |
+| Proje Durumu            | Single select    | Taslak / Aktif / Engelli / Tamamlandı / Arşiv |
+| Arşiv Tarihi            | Date             | Arşive alınma tarihi                          |
+
+Zaten bulunan şu alanlar korunacaktır:
+
+- `Üst Proje`
+- `Kaynak Demo Proje`
+- `Proje Türleri`
+- `Proje Tarafları`
+- `Proje Dalları`
+- `Gerçek Veri`
+- `Aktif`
+
+`Incoterm`, `Ödeme Yöntemi` ve `Çıkış Modeli` alanları proje varsayılanı olarak korunacaktır. Bir projenin bütün ticari işlemlerinin aynı Incoterm veya ödeme yöntemini kullanacağı varsayılmayacaktır.
+
+## 4.2. Proje Türleri
+
+| Alan         | Tip           | Görevi                                |
+| ------------ | ------------- | ------------------------------------- |
+| İş Modeli    | Single select | Başlangıç iş modelini tanımlar        |
+| Yayın Sürümü | Text          | Kullanılabilir kalıp paketinin sürümü |
+
+Mevcut `Sektör` alanı korunur.
+
+`Etkin Süreç Modülleri`, proje türünde kullanılmasına izin verilen veya başlangıçta açılan modülleri tanımlar. Projede gerçekten etkin olan modüller ise `Projeler.Etkin Süreç Modülleri` alanında tutulur.
+
+Bu ayrım sayesinde proje başladıktan sonra yeni modül eklenebilir.
+
+## 4.3. Süreç Düğümleri
+
+| Alan                    | Tip           | Görevi                               |
+| ----------------------- | ------------- | ------------------------------------ |
+| Tamamlanma Kriteri      | Long text     | Düğümün hangi şartta tamamlanacağı   |
+| Kanıt Politikası JSON   | Long text     | Hangi kanıtın gerektiği              |
+| Varsayılan Sorumlu Türü | Single select | Görev fonksiyonu / proje tarafı rolü |
+| Varsayılan Süre (gün)   | Number        | Standart süre                        |
+| Onay Gerektirir         | Boolean       | İnsan onayı gerekip gerekmediği      |
+
+Mevcut `Süreç Modülü` alanı korunur. Bu alan ayrı modül tablosu açılmadan kullanılacaktır.
+
+## 4.4. Süreç Kalıpları
+
+Mevcut alanlar:
+
+- Kalıp Kodu
+- Sıra No
+- Dal Kodu
+- Dal Koşulu
+- Önceki Adım
+- Zorunlu
+- Düğüm
+- Sürüm
+- Sorumlu Rol (bu kalıpta)
+- Sorumlu Türü
+
+Korunacaktır.
+
+Önerilen yeni alanlar:
+
+| Alan                      | Tip              | Görevi                                              |
+| ------------------------- | ---------------- | --------------------------------------------------- |
+| Dal Türü                  | Single select    | Ana / koşullu / alternatif / paralel / isteğe bağlı |
+| Dal Grubu                 | Text             | Aynı alternatif grubundaki satırları birleştirir    |
+| Dal Koşulu JSON           | Long text        | Makine tarafından okunabilir dal koşulu             |
+| Bağımlılık Mantığı        | Single select    | ALL / ANY                                           |
+| Bağımlılık JSON           | Long text        | İç içe AND/OR ön koşulları                          |
+| Sorumlu Fonksiyonu        | Text veya select | Hukuk, finans, lojistik vb.                         |
+| Gerekli Proje Tarafı Rolü | Single select    | Tedarikçi, ihracatçı, ithalatçı vb.                 |
+| Kanıt Kuralı JSON         | Long text        | Tamamlanma kanıtı kuralı                            |
+| Onay Kapısı               | Boolean          | Adımın yetkili onay gerektirip gerektirmediği       |
+
+`Sorumlu Türü` bir sorumlu adı değildir; atama kategorisidir. İki ayrı alanla birlikte kullanılacaktır:
+
+- `Sorumlu Fonksiyonu`
+- `Gerekli Proje Tarafı Rolü`
+
+Mevcut `Sorumlu Rol (bu kalıpta)` alanı eski kayıtların eşlemesi tamamlanana kadar korunacaktır. Silinmeyecektir.
+
+## 4.5. Proje Dalları
+
+Mevcut alanlar korunarak şu alanlar önerilir:
+
+| Alan                | Tip                     | Görevi                                        |
+| ------------------- | ----------------------- | --------------------------------------------- |
+| Üst Dal             | Link to Proje Dalları   | İç içe dal ilişkisi                           |
+| Kalıp Satırları     | Link to Süreç Kalıpları | Dalın hangi kalıp satırlarından oluştuğu      |
+| Dal Türü            | Single select           | Koşullu / alternatif / paralel / isteğe bağlı |
+| Koşul Sonucu        | Single select           | Bekliyor / Uygun / Uygun Değil / Hata         |
+| Koşul Snapshot JSON | Long text               | Dal açılırken değerlendirilen parametreler    |
+| Kaynak Kalıp Sürümü | Text                    | Dalın hangi sürümden geldiği                  |
+| Açan Kullanıcı      | Text                    | Dalı açan aktör                               |
+| Kapatan Kullanıcı   | Text                    | Dalı kapatan aktör                            |
+| Kapanış Nedeni      | Long text               | Dalın neden kapandığı                         |
+
+Bir dal kapatıldığında o dala bağlı kayıtlar silinmez.
+
+## 4.6. Süreç Adımları
+
+Mevcut `Süreç Adımları` tablosu gerçek proje işi olarak kalacaktır.
+
+Önerilen alanlar:
+
+| Alan                     | Tip                       | Görevi                                 |
+| ------------------------ | ------------------------- | -------------------------------------- |
+| Düğüm                    | Link to Süreç Düğümleri   | Kütüphane düğümü                       |
+| Ticaret Bacağı           | Link to Ticaret Bacakları | Adımın ticari bağlamı                  |
+| Sorumlu Fonksiyonu       | Text veya select          | Gerçek işi yapan fonksiyon             |
+| Başlangıç Tarihi         | Date                      | İşin başlangıcı                        |
+| Tamamlanma Tarihi        | Date                      | Tamamlanma zamanı                      |
+| Engel Nedeni             | Long text                 | Engellenme açıklaması                  |
+| İptal Nedeni             | Long text                 | İptal açıklaması                       |
+| Başarısızlık Nedeni      | Long text                 | Başarısızlık açıklaması                |
+| Tekrar No                | Number                    | Yeniden deneme sayısı                  |
+| Kanıt Gerekli            | Boolean                   | Tamamlanma için kanıt zorunluluğu      |
+| Kanıt Muafiyet Gerekçesi | Long text                 | Kanıtsız tamamlamanın onaylı gerekçesi |
+| Kalıp Sürümü Snapshot    | Text                      | Adımın üretildiği kalıp sürümü         |
+| Düğüm Sürümü Snapshot    | Text                      | Adımın üretildiği düğüm sürümü         |
+| Koşul Snapshot JSON      | Long text                 | Adımın oluşturulduğu koşullar          |
+
+`Kalıp Satırı`, `Proje Dalı`, `Sorumlu Taraf`, `Sorumlu Firma`, `Kanıt Belgesi` alanları korunacaktır.
+
+Bir adım şablondan üretildiyse `Kalıp Satırı` dolu olmalıdır. Kullanıcı onaylı kütüphaneden doğrudan adım eklerse `Düğüm` dolu, `Kalıp Satırı` boş olabilir.
+
+---
+
+# 5. Açılması önerilen altı yeni tablo
+
+Bu altı tablo mevcut tabloların kopyası değildir. Her biri bugün mevcut yapıda bağımsız ve güvenilir biçimde temsil edilemeyen bir veri türünü karşılar.
+
+## 5.1. Ticaret Bacakları
+
+**Neden gerekli?**
+
+Bir projede farklı satıcılar, alıcılar, ihracatçılar, ithalatçılar, Incoterm'ler, ödeme yöntemleri ve para birimleri olabilir.
+
+`Projeler.Incoterm` veya `Projeler.Ödeme Yöntemi` bu ayrıntıları taşıyamaz. `Sevkiyatlar` ise yalnız taşıma kaydını temsil eder; ticari işlemin tamamını temsil etmez.
+
+**Alan tasarımı:**
+
+| Alan                         | Tip                       | Açıklama                                                   |
+| ---------------------------- | ------------------------- | ---------------------------------------------------------- |
+| Bacak Kodu                   | Text / primary            | Benzersiz ticari bacak kodu                                |
+| Proje                        | Link to Projeler          | Ana proje                                                  |
+| Üst Bacak                    | Link to Ticaret Bacakları | Alt ticari bacak                                           |
+| Bacak Türü                   | Single select             | Tedarik / ihracat / ithalat / iç satış / kiralama / hizmet |
+| Durum                        | Single select             | Taslak / Planlandı / Aktif / Tamamlandı / İptal / Arşiv    |
+| Başlangıç Tarihi             | Date                      | Başlangıç                                                  |
+| Bitiş Tarihi                 | Date                      | Bitiş                                                      |
+| Menşe Ülke                   | Text                      | Malın menşei                                               |
+| Çıkış Ülkesi                 | Text                      | Ticari çıkış ülkesi                                        |
+| Varış Ülkesi                 | Text                      | Ticari varış ülkesi                                        |
+| Incoterm                     | Single select             | Resmi Incoterms kuralı                                     |
+| Incoterm Sürümü              | Text                      | Örn. Incoterms 2020                                        |
+| Adlandırılmış Teslim Noktası | Text                      | Tam teslim yeri                                            |
+| Yerel Teslim Terimi          | Text                      | Resmi Incoterm olmayan yerel ticari terim                  |
+| Ödeme Yöntemi                | Text veya select          | LC, TT, Escrow vb.                                         |
+| Para Birimi                  | Text                      | ISO para birimi kodu                                       |
+| Ticari Tutar                 | Number                    | Bacak tutarı                                               |
+| Miktar                       | Number                    | Ticari miktar                                              |
+| Birim                        | Text                      | ton, adet, kg vb.                                          |
+| Satıcı Tarafı                | Link to Proje Tarafları   | Satıcı                                                     |
+| Alıcı Tarafı                 | Link to Proje Tarafları   | Alıcı                                                      |
+| Üretici Tarafı               | Link to Proje Tarafları   | Üretici                                                    |
+| Tedarikçi Tarafı             | Link to Proje Tarafları   | Tedarikçi                                                  |
+| İhracatçı Tarafı             | Link to Proje Tarafları   | İhracatçı                                                  |
+| İthalatçı Tarafı             | Link to Proje Tarafları   | İthalatçı                                                  |
+| Gümrük Beyan Tarafı          | Link to Proje Tarafları   | Beyan sahibi                                               |
+| Taşıyıcı Tarafı              | Link to Proje Tarafları   | Taşıyıcı                                                   |
+| Sigortacı Tarafı             | Link to Proje Tarafları   | Sigortacı                                                  |
+| Fatura Keseni                | Link to Proje Tarafları   | Fatura düzenleyen                                          |
+| Fatura Alıcısı               | Link to Proje Tarafları   | Fatura alıcısı                                             |
+| Gerçek Veri                  | Boolean                   | Demo/gerçek ayrımı                                         |
+| Kalıcı Kimlik (UUID)         | Text                      | Kalıcı kimlik                                              |
+
+Rol alanları çoklu bağlantıyı desteklemelidir. Aynı ticari bacakta birden fazla tedarikçi veya taşıyıcı bulunabilir.
+
+**İlişki:**
+
+- Proje 1 → N Ticaret Bacağı
+- Ticaret Bacağı N ↔ N Proje Tarafı
+- Ticaret Bacağı N ↔ N Sözleşme
+- Ticaret Bacağı 1 → N Ticari Dağılım
+- Ticaret Bacağı 1 → N Finansal Hareket
+
+## 5.2. Ticari Dağılımlar
+
+**Neden gerekli?**
+
+Mevcut `Sevkiyatlar.Lotlar` bağlantısı bir sevkiyatta birden fazla lot bulunmasını sağlayabilir. Ancak bir lotun miktarının farklı sevkiyatlara bölünmesi veya bir faturanın birden fazla lot ve sevkiyata dağıtılması durumunda her ilişki için miktar ve tutar saklayamaz.
+
+Bu nedenle yalnızca bağlantı alanı yeterli değildir.
+
+**Alan tasarımı:**
+
+| Alan                 | Tip                       | Açıklama                                                 |
+| -------------------- | ------------------------- | -------------------------------------------------------- |
+| Dağılım Kodu         | Text / primary            | Benzersiz dağılım kodu                                   |
+| Ticaret Bacağı       | Link to Ticaret Bacakları | İlgili ticari işlem                                      |
+| Dağılım Türü         | Single select             | Fatura-lot / lot-sevkiyat / fatura-sevkiyat / gümrük-lot |
+| Fatura Belgesi       | Link to Belgeler          | Fatura başlığı                                           |
+| Fatura Kalem No      | Text                      | Fatura satırı                                            |
+| Lot                  | Link to Ekipman Lotları   | İlgili mal lotu                                          |
+| Sevkiyat             | Link to Sevkiyatlar       | İlgili sevkiyat                                          |
+| Gümrük İşlemi        | Link to Gümrük İşlemleri  | İlgili beyan                                             |
+| Sözleşme             | Link to Sözleşmeler       | İlgili sözleşme                                          |
+| Miktar               | Number                    | Dağıtılan miktar                                         |
+| Birim                | Text                      | ton, adet, kg vb.                                        |
+| Birim Fiyat          | Number                    | Birim fiyat                                              |
+| Para Birimi          | Text                      | İşlem para birimi                                        |
+| Dağıtım Tutarı       | Number                    | Dağıtılan tutar                                          |
+| Kur Kaydı            | Link to Kur Takibi        | Kullanılan kur                                           |
+| Gerçek Veri          | Boolean                   | Demo/gerçek ayrımı                                       |
+| Kalıcı Kimlik (UUID) | Text                      | Kalıcı kimlik                                            |
+
+**Kural:** Her satır tek bir dağılımı temsil eder.
+
+Örnek: Aynı fatura kalemi iki ayrı sevkiyata ve üç ayrı lota dağıtılıyorsa, miktar ve tutarlar her dağılım satırında ayrı saklanır. Toplam dağılım fatura ve lot toplamlarıyla mutabık olmalıdır.
+
+Bu tablo fatura-lot-sevkiyat ilişkisini ve miktar/tutar dağılımını yönetir. Ayrı bir Faturalar tablosu açılmaz.
+
+## 5.3. Finansal Hareketler
+
+**Neden gerekli?**
+
+Mevcut tablolar kredi, taksit, kira, tahsilat ve gider planlarını tutuyor. Ancak bütün proje türlerinde kullanılabilecek genel bir gerçekleşen finansal hareket defteri bulunmuyor.
+
+`Geri Ödeme Planı`, `Kira ve Tahsilat Planı` ve `Giderler ve Vergiler` tek başına genel nakit hareketi kaydı değildir.
+
+**Alan tasarımı:**
+
+| Alan                  | Tip                                   | Açıklama                                                                 |
+| --------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
+| Hareket Kodu          | Text / primary                        | Benzersiz hareket kodu                                                   |
+| Proje                 | Link to Projeler                      | Ana proje                                                                |
+| Ticaret Bacağı        | Link to Ticaret Bacakları             | İlgili ticari işlem                                                      |
+| Firma / Proje Tarafı  | Link to Firmalar veya Proje Tarafları | Karşı taraf                                                              |
+| Sözleşme              | Link to Sözleşmeler                   | İlgili sözleşme                                                          |
+| Fatura Belgesi        | Link to Belgeler                      | İlgili fatura                                                            |
+| Gider Kaydı           | Link to Giderler ve Vergiler          | İlgili gider                                                             |
+| Kredi                 | Link to Krediler                      | İlgili kredi                                                             |
+| Geri Ödeme Satırı     | Link to Geri Ödeme Planı              | İlgili taksit                                                            |
+| Kira Tahsilat Satırı  | Link to Kira ve Tahsilat Planı        | İlgili kira                                                              |
+| Hareket Türü          | Single select                         | Tahsilat / ödeme / anapara / faiz / komisyon / vergi / iade / ters kayıt |
+| Yön                   | Single select                         | Giriş / çıkış                                                            |
+| İşlem Tarihi          | Date                                  | Gerçekleşen işlem tarihi                                                 |
+| Kayıt Tarihi          | Date                                  | Sisteme kayıt tarihi                                                     |
+| Vade Tarihi           | Date                                  | İlgili vade                                                              |
+| Tutar                 | Number                                | İşlem tutarı                                                             |
+| Para Birimi           | Text                                  | İşlem para birimi                                                        |
+| Kur Kaydı             | Link to Kur Takibi                    | Kullanılan kur                                                           |
+| Raporlama Para Birimi | Text                                  | Proje raporlama para birimi                                              |
+| Raporlama Tutarı      | Number                                | Çevrilmiş tutar                                                          |
+| Banka İşlem Grubu     | Text                                  | Aynı banka transferini gruplar                                           |
+| Harici İşlem ID       | Text                                  | Banka veya sistem referansı                                              |
+| Dağılım Sırası        | Number                                | Aynı transferin parçaları                                                |
+| Ters Kayıt            | Link to Finansal Hareketler           | İptal/ters kayıt bağlantısı                                              |
+| Ters Kayıt Nedeni     | Long text                             | Düzeltme açıklaması                                                      |
+| Onay Durumu           | Single select                         | Bekliyor / Onaylandı / Reddedildi                                        |
+| Kanıt Belgesi         | Link to Belgeler                      | Dekont veya belge                                                        |
+| Gerçek Veri           | Boolean                               | Gerçek hareket işareti                                                   |
+| Kalıcı Kimlik (UUID)  | Text                                  | Kalıcı kimlik                                                            |
+
+**Kritik kurallar:**
+
+1. Bu tablo yalnızca gerçekleşen finansal hareketleri tutar; planlanan taksitler mevcut plan tablolarında kalır.
+2. Kısmi tahsilat veya ödeme ayrı hareket satırlarıyla kaydedilir.
+3. Tek banka transferi birden fazla faturaya dağıtılmışsa aynı `Banka İşlem Grubu` ile birden fazla dağılım kaydı tutulabilir.
+4. Aynı harici banka işlem ID'si ve dağılım sırası ikinci kez işlenemez. Bu kontrol Apps Script tarafından yapılır.
+5. Hatalı hareket silinmez; ters kayıt ve düzeltme bağlantısıyla kapatılır.
+6. Süreç adımı tamamlandı diye otomatik finansal hareket oluşturulmaz.
+
+## 5.4. Proje Olay Günlüğü
+
+**Neden gerekli?**
+
+Mevcut `SYS-011` AI çalışma günlüğüdür. Ticari proje süreçlerinin durum geçmişi için kullanılmamalıdır.
+
+Bir süreç adımı tamamlandıktan sonra yeniden açılırsa, dal kapatılırsa, modül eklenirse veya proje yapılandırması değişirse bunun geçmişi korunmalıdır.
+
+**Alan tasarımı:**
+
+| Alan                  | Tip                    | Açıklama                                                                                        |
+| --------------------- | ---------------------- | ----------------------------------------------------------------------------------------------- |
+| Olay Kodu             | Text / primary         | Benzersiz olay                                                                                  |
+| Proje                 | Link to Projeler       | İlgili proje                                                                                    |
+| Süreç Adımı           | Link to Süreç Adımları | İlgili adım                                                                                     |
+| Proje Dalı            | Link to Proje Dalları  | İlgili dal                                                                                      |
+| Olay Türü             | Single select          | Adım oluşturma / durum değişimi / dal açma-kapama / modül ekleme / yapılandırma değişimi / onay |
+| Olay Tarihi           | Date-time              | Gerçek olay zamanı                                                                              |
+| Aktör Türü            | Single select          | Kullanıcı / sistem / entegrasyon                                                                |
+| Aktör Kimliği         | Text                   | İşlemi yapan aktör                                                                              |
+| Önceki Durum          | Text                   | Önceki değer                                                                                    |
+| Yeni Durum            | Text                   | Yeni değer                                                                                      |
+| Değişiklik Nedeni     | Long text              | Gerekçe                                                                                         |
+| Kaynak Kayıt UUID     | Text                   | Değişen kaydın kalıcı kimliği                                                                   |
+| İstek / Korelasyon ID | Text                   | İşlem grubu                                                                                     |
+| Olay Verisi JSON      | Long text              | Değişiklik ayrıntısı ve snapshot                                                                |
+| Önceki Olay Hash      | Text                   | Önceki olayın özeti                                                                             |
+| Olay Hash             | Text                   | Bu olayın bütünlük özeti                                                                        |
+| Kalıcı Kimlik (UUID)  | Text                   | Kalıcı kimlik                                                                                   |
+
+**Değişmezlik kuralı:** Olay kaydı oluşturulduktan sonra düzenlenmez ve silinmez. Hatalı olay yeni düzeltme olayıyla açıklanır.
+
+Baserow tek başına değişmez kayıt garantisi vermez. Bu nedenle yazma işlemi kontrollü Apps Script servisinden yapılmalı; doğrudan güncelleme/silme yetkisi sınırlandırılmalıdır.
+
+## 5.5. Varlıklar
+
+**Neden gerekli?**
+
+Mevcut `Makineler` tablosu makineye özgü alanlarla doludur. Gayrimenkul, arazi, gemi, uçak, tren ve diğer varlıklar aynı alanlara zorlanmamalıdır.
+
+`Varlıklar` ortak varlık kimliğini tutar. `Makineler` makineye özel detay tablosu olarak korunur.
+
+**Alan tasarımı:**
+
+| Alan                 | Tip                     | Açıklama                                                         |
+| -------------------- | ----------------------- | ---------------------------------------------------------------- |
+| Varlık Kodu          | Text / primary          | Benzersiz varlık kodu                                            |
+| Varlık Adı           | Text                    | Varlık adı                                                       |
+| Varlık Türü          | Single select           | Makine / araç / gayrimenkul / arazi / gemi / uçak / tren / diğer |
+| Proje                | Link to Projeler        | İlgili proje                                                     |
+| Lot                  | Link to Ekipman Lotları | Varlığın geldiği lot                                             |
+| Hukuki Malik         | Link to Firmalar        | Hukuki malik                                                     |
+| Fiili Kullanıcı      | Link to Firmalar        | Fiili kullanıcı                                                  |
+| Ülke                 | Text                    | Ülke                                                             |
+| Konum                | Text                    | Konum                                                            |
+| Edinim Tarihi        | Date                    | Edinim tarihi                                                    |
+| Edinim Bedeli        | Number                  | Edinim değeri                                                    |
+| Para Birimi          | Text                    | Para birimi                                                      |
+| Mülkiyet Durumu      | Single select           | Tedarikçide / transit / gümrükte / SPC / TOO / üçüncü taraf      |
+| Tescil Türü          | Text                    | Ruhsat, tapu, sicil, bayrak, klas vb.                            |
+| Tescil Numarası      | Text                    | Resmi kayıt numarası                                             |
+| Tescil Ülkesi        | Text                    | Tescil ülkesi                                                    |
+| Durum                | Single select           | Aktif / pasif / satıldı / kirada / bakımda / uyuşmazlıkta        |
+| Belgeler             | Link to Belgeler        | Mülkiyet ve tescil kanıtları                                     |
+| Gerçek Veri          | Boolean                 | Demo/gerçek ayrımı                                               |
+| Kalıcı Kimlik (UUID) | Text                    | Kalıcı kimlik                                                    |
+
+**İlişki:**
+
+- `Makineler` tablosuna `Varlık` bağlantısı eklenir.
+- `Tahsisler` tablosuna `Varlık` bağlantısı eklenir.
+- Mevcut makine alanları silinmez; makineye özgü detaylar `Makineler` tablosunda kalır.
+
+## 5.6. Mevzuat Oranları
+
+**Neden gerekli?**
+
+Mevcut `Kur Takibi` tablosu döviz kurları içindir. KDV, gümrük vergisi, HS/GTİP, ticaret tedbirleri ve ülkeye özgü resmi oranların tek bir tarihsel referans yapısında tutulması gerekir.
+
+Her ülke için ayrı tablo açılmayacaktır.
+
+**Alan tasarımı:**
+
+| Alan                  | Tip              | Açıklama                                                                        |
+| --------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| Referans Kodu         | Text / primary   | Benzersiz referans kodu                                                         |
+| Ülke                  | Text             | Oranın uygulandığı ülke                                                         |
+| Oran Türü             | Single select    | KDV / gümrük / stopaj / özel vergi / ticaret tedbiri / diğer                    |
+| İşlem Türü            | Single select    | İthalat / ihracat / transit / yerel                                             |
+| Ürün Kod Sistemi      | Text             | HS / GTİP / ulusal tarife                                                       |
+| Ürün Kodu             | Text             | İlgili tarife kodu                                                              |
+| Menşe Ülke            | Text             | Menşe koşulu                                                                    |
+| Oran                  | Number           | Uygulanacak oran                                                                |
+| Oran Birimi           | Text             | %, tutar/ton vb.                                                                |
+| Matrah Tanımı         | Text             | Oranın uygulandığı matrah                                                       |
+| Geçerlilik Başlangıcı | Date             | Başlangıç tarihi                                                                |
+| Geçerlilik Bitişi     | Date             | Bitiş tarihi                                                                    |
+| Yayın Tarihi          | Date             | Resmi yayın tarihi                                                              |
+| Alınma Tarihi         | Date             | Sisteme alınma tarihi                                                           |
+| Kaynak Kurum          | Text             | Resmi kaynak                                                                    |
+| Kaynak URL            | Text             | Resmi kaynak bağlantısı                                                         |
+| Kaynak Belgesi        | Link to Belgeler | Resmi belge                                                                     |
+| Onay Durumu           | Single select    | Kaynak bekliyor / kaynak doğrulandı / uzman incelemesi / onaylandı / reddedildi |
+| Onaylayan             | Text             | Yetkili insan                                                                   |
+| Onay Tarihi           | Date             | İnsan onayı                                                                     |
+| Kayıt Sınıfı          | Single select    | REFERENCE / DEMO / REAL                                                         |
+| Kalıcı Kimlik (UUID)  | Text             | Kalıcı kimlik                                                                   |
+
+**Kritik kural:** Resmi kaynaktan alınmış oran, insan kontrolü ve gerekli hukuk/vergi onayı olmadan otomatik olarak uygulanmış sayılmaz.
+
+Gerçekleşmiş bir gümrük işlemi, oran sonradan değişti diye geçmişe dönük yeniden hesaplanmaz. İşlem tarihinde kullanılan oran ve kaynak kaydı korunur.
+
+---
+
+# 6. Diğer mevcut tablolarda ilişki ve alan düzeni
+
+## 6.1. Belgeler
+
+Yeni `Faturalar` tablosu açılmayacaktır. `Belgeler` tablosunda `Tür = Ticari Fatura` veya `Satış Faturası` olan kayıtlar fatura başlığı olarak kullanılacaktır.
+
+Önerilen fatura alanları:
+
+- Fatura No
+- Fatura Tarihi
+- Satıcı Tarafı
+- Alıcı Tarafı
+- Para Birimi
+- Net Tutar
+- Vergi Tutarı
+- Brüt Tutar
+- Ödeme Vadesi
+- Fatura Durumu
+
+Fatura kalemlerinin lot ve sevkiyatlara dağılımı `Ticari Dağılımlar` tablosunda tutulacaktır.
+
+Böylece belge dosyası ile ticari fatura bilgisi aynı kayıt üzerinden izlenir; dağılımlar ayrı tutulur.
+
+## 6.2. Sözleşmeler
+
+Mevcut sözleşme tablosu korunacaktır.
+
+Yeni ilişki:
+
+- `Ticaret Bacakları` bağlantısı
+
+Bir sözleşme birden fazla ticari bacağı kapsayabilir. Bir ticaret bacağı da birden fazla sözleşmeye bağlanabilir.
+
+Incoterm'in tek doğruluk kaynağı sözleşme tablosu olmayacaktır. Ticari şart, `Ticaret Bacakları.Incoterm` alanında tutulacaktır. Proje Incoterm'i varsayılan; sevkiyat Incoterm'i ise mevcut kayıtlar için tarihsel/snapshot bilgisi olarak korunacaktır.
+
+## 6.3. Ekipman Lotları
+
+Bu tablo yalnızca makineye özgü kullanılmamalıdır. Emtia ve diğer ticari mallar için de lot kaydı olarak kullanılacaktır.
+
+Önerilen alanlar:
+
+- Mal Sınıfı
+- Ticari Tanım
+- Menşe Ülke
+- Kalite Özellikleri JSON
+- Para Birimi
+- Birim Fiyat
+- Kur Kaydı
+
+Mevcut `Adet`, `Birim`, `HS Kodu`, `Proje`, `Tedarikçi`, `Sevkiyatlar`, `Sözleşmeler` bağlantıları korunacaktır.
+
+`Birim Fiyat USD` alanı eski kayıtlar için korunur. Yeni çok para birimli yapı doğrulandıktan sonra USD karşılığı formülü kontrollü biçimde güncellenir.
+
+## 6.4. Sevkiyatlar
+
+Mevcut `Sevkiyatlar` tablosu gerçek taşıma kaydı olarak kalır.
+
+`Lotlar` bağlantısı geçmiş kayıtlar için korunur. Yeni miktar/tutar dağılımları `Ticari Dağılımlar` üzerinden yönetilir.
+
+Böylece bir sevkiyat birden fazla lot taşıyabilir; bir lot da birden fazla sevkiyata bölünebilir.
+
+## 6.5. Gümrük İşlemleri
+
+Mevcut `Gümrük İşlemleri` tablosu korunur.
+
+Önerilen bağlantılar:
+
+- Mevzuat Referansı → `Mevzuat Oranları`
+- Kur Kaydı → `Kur Takibi`
+- Ticari Dağılımlar → ilgili lot, sevkiyat ve fatura dağılımları
+
+Bir sevkiyat birden fazla gümrük işlemi içerebilir. Bir gümrük işlemi birden fazla lotu kapsayabilir. Her lot için ayrı tarife veya oran uygulanması gerekiyorsa bu ayrım `Ticari Dağılımlar` üzerinden yapılır.
+
+## 6.6. Kur Takibi
+
+Mevcut `Kur Takibi` tablosu korunur.
+
+Eksik alanlar:
+
+- Kaynak Kurum
+- Kaynak URL
+- Yayın Tarihi
+- Geçerlilik Bitişi
+- Onay Durumu
+- Baz Para Birimi
+- Hedef Para Birimi
+- Kaynak Belgesi
+
+Mevcut `Kur Türü` korunur: Merkez Bankası, Muhasebe, Banka İşlem, Sözleşme ve Senaryo.
+
+Bu kur türleri birbirine karıştırılmaz.
+
+## 6.7. Finans planları ve özetleri
+
+- `Krediler` finansman anlaşmasını tutar.
+- `Geri Ödeme Planı` planlanan kredi taksitlerini tutar.
+- `Kira ve Tahsilat Planı` planlanan kira ve tahsilatı tutar.
+- `Giderler ve Vergiler` gider yükümlülüklerini tutar.
+- `Finansal Hareketler` gerçekleşen finansal hareketleri tutar.
+- `Gelir Gider Dengesi` dönemsel proje raporlamasını tutar.
+
+Kredi, kira, gider ve vergi tablolarına `Finansal Hareketler` bağlantısı eklenir.
+
+Gerçekleşen tahsilat ve ödeme bilgileri finansal hareketten gelir. Eski manuel alanlar geçiş döneminde korunur; formüller ancak mutabakat testi sonrasında değiştirilir.
+
+## 6.8. Makineler ve Tahsisler
+
+`Makineler` makineye özgü detay tablosu olarak kalır.
+
+`Varlıklar` ortak varlık kaydı olur. `Makineler.Varlık` bağlantısı makine detayını genel varlıkla eşleştirir.
+
+`Tahsisler` tablosuna `Varlık` bağlantısı eklenir. Eski `Makine` bağlantısı geçmiş kayıtlar için korunur.
+
+---
+
+# 7. Süreç motorunun kesin çalışma kuralları
+
+## 7.1. Kalıp ve gerçek adım ayrımı
+
+- `Süreç Düğümleri`: Kütüphanedeki tekrar kullanılabilir iş tanımı.
+- `Süreç Kalıpları`: Bir proje türünde düğümün nasıl kullanılacağını belirleyen kalıp satırı.
+- `Süreç Adımları`: Projede oluşturulmuş gerçek iş adımı.
+
+Kalıp satırı güncellendiğinde daha önce oluşturulmuş proje adımlarının anlamı geriye dönük değişmez.
+
+## 7.2. Kalıp sürümü
+
+Ayrı bir kalıp başlık tablosu şu aşamada açılmayacaktır.
+
+Sürüm şu şekilde yönetilir:
+
+1. `Proje Türleri.Yayın Sürümü` aktif kalıp paketini gösterir.
+2. `Süreç Kalıpları.Sürüm` her kalıp satırının sürümünü taşır.
+3. Proje oluşturulurken `Projeler.Kullanılan Kalıp Sürümü` doldurulur.
+4. Oluşturulan her süreç adımı kaynak kalıp satırının UUID'sini ve sürümünü saklar.
+5. `Proje Olay Günlüğü` proje oluşturma anındaki kalıp manifestini JSON olarak saklar.
+6. Yayınlanmış kalıp satırı doğrudan üzerine yazılmaz; yeni sürüm satırları oluşturulur.
+
+Böylece kalıp 1.0 ile açılan bir proje, kalıp 1.1 yayınlandığında otomatik olarak değişmez.
+
+## 7.3. Koşul motoru
+
+Mevcut `Dal Koşulu` alanı serbest metindir. İnsan okuyabilir; ancak uygulama tarafından güvenilir biçimde çalıştırılamaz.
+
+Yeni `Dal Koşulu JSON` alanı standart bir JSON yapısı kullanacaktır.
+
+Örnek:
+
+```
+{
+  "all": [
+    {
+      "field": "trade_leg.incoterm",
+      "op": "eq",
+      "value": "EXW"
+    },
+    {
+      "field": "trade_leg.destination_country",
+      "op": "eq",
+      "value": "KZ"
+    }
+  ]
+}
+```
+
+İç içe koşul örneği:
+
+```
+{
+  "all": [
+    {
+      "field": "trade_leg.incoterm",
+      "op": "in",
+      "value": ["EXW", "FCA"]
+    },
+    {
+      "any": [
+        {
+          "field": "trade_leg.payment_method",
+          "op": "eq",
+          "value": "LC"
+        },
+        {
+          "field": "trade_leg.payment_method",
+          "op": "eq",
+          "value": "SBLC"
+        }
+      ]
+    }
+  ]
+}
+```
+
+İzin verilen operatörler:
+
+- `eq`, `ne`
+- `in`, `not_in`
+- `gt`, `gte`, `lt`, `lte`
+- `exists`
+- `all`, `any`, `not`
+
+Uygulama motoru yalnızca önceden tanımlanmış alan adlarını ve operatörleri kabul eder. JSON içindeki metin kod olarak çalıştırılmaz; `eval` benzeri bir yöntem kullanılmaz.
+
+## 7.4. Ön koşul ve birleşme mantığı
+
+İki ayrı konu vardır:
+
+1. **Dal koşulu:** Hangi koşulda dal açılacak?
+2. **Bağımlılık koşulu:** Bir adımın başlayabilmesi için hangi önceki adımlar tamamlanmalı?
+
+Bunlar tek alanda tutulmayacaktır.
+
+- `Önceki Adım` bağlantısı öncül adımları gösterir.
+- `Bağımlılık Mantığı = ALL` ise tüm öncüller tamamlanmalıdır.
+- `Bağımlılık Mantığı = ANY` ise öncüllerden biri yeterlidir.
+- Daha karmaşık `(A VE B) VE (C VEYA D)` gibi mantıklar `Bağımlılık JSON` ile tanımlanır.
+
+Süreç motoru döngüsel bağımlılıkları reddeder. Süreç grafı yönlü ve döngüsüz olmalıdır.
+
+## 7.5. Zorunluluk ve isteğe bağlı dallar
+
+`Zorunlu` alanının anlamı:
+
+- Ana dalda zorunlu adım: ana süreçte bulunur.
+- Koşullu dalda zorunlu adım: dal açıldığında zorunludur.
+- İsteğe bağlı dal: koşul sağlanmadığında adım oluşturulmaz.
+- Dal sonradan kapatılırsa mevcut adımlar silinmez; gerekçeli biçimde `Uygulanmaz` durumuna alınabilir.
+
+Bir adımın tamamlanması, otomatik olarak finansal olay üretmez.
+
+## 7.6. Durum yönetimi
+
+Önerilen süreç adımı durumları:
+
+| Durum         | Anlamı                 | İlerleme hesabı                         |
+| ------------- | ---------------------- | --------------------------------------- |
+| Bekliyor      | Henüz başlamadı        | Paydada                                 |
+| Devam Ediyor  | İşlem sürüyor          | Paydada                                 |
+| Onay Bekliyor | Yetkili onayı bekliyor | Paydada                                 |
+| Tamam         | Tamamlandı             | Payda ve payda                          |
+| Engelli       | Engel var              | Paydada, tamamlanmış sayılmaz           |
+| Başarısız     | Deneme başarısız       | Paydada, tamamlanmış sayılmaz           |
+| İptal         | Onaylı iptal           | Önerilen kurala göre paydadan çıkarılır |
+| Uygulanmaz    | Artık uygulanmıyor     | Paydadan çıkarılır                      |
+
+`Geri Açıldı` ayrı bir durum olmak zorunda değildir. Adım `Devam Ediyor` durumuna döner; yeniden açılma olayı `Proje Olay Günlüğü`ne yazılır.
+
+## 7.7. Uygulanmaz formül hatası
+
+Canlı `Süreç Adımları` formüllerinde:
+
+- `Geçerli Sayı`, adımın geçerli olup olmadığını kontrol ediyor.
+- `Geçerli Tamam Sayı`, tamamlanmış geçerli adımı sayıyor.
+
+Ancak `Uygulanmaz` durumu `Geçerli Sayı` paydasından çıkarılmıyor.
+
+Önerilen formül mantığı:
+
+```
+Geçerli Sayı =
+Geçerli mi VE Durum Uygulanmaz değilse 1, aksi halde 0
+
+Geçerli Tamam Sayı =
+Geçerli mi VE Durum Tamam ise 1, aksi halde 0
+```
+
+İptal edilen adımların paydadan çıkarılması da gerekçeli ve onaylı iptal kuralına bağlanmalıdır.
+
+Bu formül değişikliği yapılmadan `Uygulanmaz` durumunun aktif kullanıma açılması önerilmez. Önce mevcut formülün tam metni SYS-004'e kaydedilmeli, bağımsız beklenen değerlerle regresyon testi yapılmalıdır.
+
+## 7.8. Kanıt ve onay
+
+Kanıt kuralı üç seviyede tanımlanır:
+
+1. Süreç düğümünde varsayılan kanıt politikası.
+2. Kalıp satırında proje türüne özel kanıt kuralı.
+3. Gerçek süreç adımında oluşturulma anındaki kanıt kuralı snapshot'ı.
+
+Bir adımın tamamlanması için belge gerekiyorsa `Kanıt Belgesi` dolu olmalıdır.
+
+Kanıttan istisna yapılacaksa gerekçe ve yetkili onay kaydı bulunmalıdır.
+
+Mevcut `Adım Kontrolü` formülü tamamlanan adımda `Not` alanına bakıyor; `Kanıt Belgesi` zorunluluğunu genel olarak denetlemiyor. Bu kontrol, yeni kanıt kuralıyla değiştirilmelidir.
+
+---
+
+# 8. Incoterm ve ticari teslim koşulu
+
+Incoterm'in tek doğruluk kaynağı `Ticaret Bacakları.Incoterm` olacaktır.
+
+- `Projeler.Incoterm`: varsayılan proje değeri.
+- `Ticaret Bacakları.Incoterm`: ticari bacağın geçerli kuralı.
+- `Sevkiyatlar.Incoterm`: mevcut sevkiyat kaydının tarihsel/snapshot değeri.
+
+Bir projede birden fazla Incoterm bulunabilir.
+
+Resmi Incoterms 2020 kuralları:
+
+EXW, FCA, CPT, CIP, DAP, DPU, DDP, FAS, FOB, CFR, CIF.
+
+`Sınır Teslimi` resmi Incoterm seçeneği olarak değerlendirilmemelidir. Yerel ticari teslim terimiyse `Yerel Teslim Terimi` alanında tutulmalıdır. Mevcut seçenek geçmiş kayıtlar için korunur; silinmesi veya yeniden sınıflandırılması ayrıca onay gerektirir.
+
+### Mevcut CN kalıbı için somut bulgular
+
+- CN-08 ve CN-15 aynı Gümrük düğümünü kullanıyor; ancak farklı iş kapsamları ve koşulları var. Otomatik birleştirilmemelidir.
+- CN-13 `ANA` dalında ve `Zorunlu = true` iken yalnızca `Çıkış Modeli = D` koşulunu taşıyor. Bu gerçek bir tasarım çelişkisidir; mevcut kayıt değiştirilmeden önce iş kuralı kararlaştırılmalıdır.
+- CN-19 alıcı sigortası koşulunda DAP da bulunuyor. Sigorta sorumluluğu yalnızca Incoterm'den otomatik çıkarılmamalı; sözleşme ve ticari karar dikkate alınmalıdır.
+- CN-20 teslim koşulunda DAP, DPU ve DDP aynı kanıt kuralına bağlanmamalıdır. DPU boşaltma kanıtı gerektirebilir; DAP/DDP teslim kanıtı farklıdır.
+
+Bu bulgular tasarımda dikkate alınmıştır; mevcut kalıp satırları değiştirilmemiştir.
+
+---
+
+# 9. Finansal model ve anlık kâr-zarar
+
+## 9.1. Plan ve gerçekleşen ayrımı
+
+Planlanan finansal kayıtlar mevcut tablolarda kalır:
+
+- Krediler
+- Geri Ödeme Planı
+- Kira ve Tahsilat Planı
+- Giderler ve Vergiler
+
+Gerçekleşen finansal hareketler `Finansal Hareketler` tablosuna kaydedilir.
+
+Bu ayrım sayesinde:
+
+- Planlanan tahsilat ile fiili tahsilat karışmaz.
+- Kısmi tahsilat izlenir.
+- Birden fazla banka transferi tek bir yükümlülüğe bağlanabilir.
+- Bir banka transferi birden fazla fatura veya taksite dağıtılabilir.
+- İptal ve ters kayıt geçmişi korunur.
+
+## 9.2. Dashboard
+
+Dashboard doğrudan YZ hesaplamasına bağımlı olmayacaktır.
+
+Raporlar mevcut formüller ve deterministik Apps Script hesaplamaları üzerinden hazırlanır.
+
+Önerilen proje metrikleri:
+
+- Toplam ticari satış/alım tutarı
+- Gerçekleşen gelir
+- Gerçekleşen gider
+- Ödenen vergi ve gümrük
+- Gerçek nakit girişi ve çıkışı
+- Bekleyen tahsilat
+- Bekleyen ödeme
+- Finansman bakiyesi
+- Faiz ve komisyon maliyeti
+- Proje net kârı
+- Proje nakit pozisyonu
+- Ticaret bacağı bazında kâr/zarar
+- Ülke, firma, sözleşme ve ürün bazında kârlılık
+
+`Gelir Gider Dengesi` dönemsel raporlama tablosu olarak korunur. Finansal hareketlerden gelen gerçek sonuçları özetlemek için kullanılabilir.
+
+## 9.3. Senaryo motoru
+
+Mevcut altı senaryo tablosu korunur.
+
+Senaryo kayıtları:
+
+- Gerçek ticari işlem değildir.
+- Gerçek finansal hareket üretmez.
+- `Gerçek Veri = Hayır` olarak kalır.
+- Hesaplama sonucu, kullanılan varsayım ve kaynakla birlikte saklanır.
+
+Seçilen senaryo, gerçek projeye otomatik kopyalanmaz. Gerçek projeye geçiş kullanıcı onayı ve ayrı kayıt oluşturma işlemi gerektirir.
+
+---
+
+# 10. İki pilotun mimari karşılığı
+
+## 10.1. Rusya → Kazakistan buğday ticareti
+
+Tek proje içinde örnek ticaret bacakları:
+
+1. Rusya'da tedarik ve satın alma.
+2. Rusya ihracat işlemi.
+3. Uluslararası lojistik.
+4. Kazakistan ithalat ve gümrük.
+5. Kazakistan iç satış veya depolama.
+6. Vagon/elevator/depo kiralama veya işletme gibi ek operasyonlar.
+
+Her bacak kendi:
+
+- Firmalarını/proje taraflarını,
+- Sözleşmelerini,
+- Incoterm'ini,
+- Para birimini,
+- Miktarını,
+- Sevkiyatlarını,
+- Faturalarını,
+- Gümrük işlemlerini,
+- Finansal hareketlerini
+
+taşır.
+
+Rusya'da kendi TOO'muzun kurulması yeni proje gerektirmez. İlgili şirket `Firmalar` tablosuna eklenir ve `Proje Tarafları` üzerinden projeye bağlanır. Personel, depo ve diğer yerel operasyonlar gerektiğinde ayrı kaynak/insan yönetimi tasarımına alınır.
+
+## 10.2. Çin makine ithalatı ve kiralama
+
+Tek proje içinde örnek bacaklar:
+
+1. Çin'de üretici veya tedarikçiden satın alma.
+2. İhracat ve uluslararası taşıma.
+3. Kazakistan ithalat ve gümrük.
+4. Finansman ve kredi dilimleri.
+5. SPC/TOO mülkiyet ve kullanım düzeni.
+6. Kiralama, tahsilat ve bakım.
+7. Gerekirse satış veya yeniden tahsis.
+
+SINOMACH, üretici, SPC, TOO, finansör ve diğer taraflar `Proje Tarafları` üzerinden yönetilir. Firma adı süreç fonksiyonu olarak yazılmaz.
+
+Makine varlığı `Varlıklar` kaydına, makineye özel detayları `Makineler` kaydına bağlanır.
+
+---
+
+# 11. İlişki haritası
+
+```
+PROJELER
+ ├── 1:N Proje Türleri
+ ├── 1:N Proje Tarafları
+ │     └── N:1 Firmalar
+ ├── 1:N Proje Dalları
+ │     ├── 1:N Süreç Adımları
+ │     └── N:N Süreç Kalıp Satırları
+ ├── 1:N Süreç Adımları
+ │     ├── N:1 Süreç Kalıpları
+ │     ├── N:1 Süreç Düğümleri
+ │     ├── N:1 Proje Dalları
+ │     └── N:1 Proje Tarafları
+ ├── 1:N Ticaret Bacakları
+ │     ├── N:N Proje Tarafları
+ │     ├── N:N Sözleşmeler
+ │     ├── 1:N Ticari Dağılımlar
+ │     └── 1:N Finansal Hareketler
+ ├── 1:N Varlıklar
+ └── 1:N Proje Olay Günlüğü
+
+PROJE TÜRÜ
+ └── 1:N SÜREÇ KALIPLARI
+       ├── N:1 SÜREÇ DÜĞÜMLERİ
+       └── N:N ÖNCEKİ KALIP SATIRLARI
+
+TİCARET BACAĞI
+ └── 1:N TİCARİ DAĞILIMLAR
+       ├── N:1 BELGELER (fatura)
+       ├── N:1 EKİPMAN LOTLARI
+       ├── N:1 SEVKİYATLAR
+       ├── N:1 GÜMRÜK İŞLEMLERİ
+       └── N:1 SÖZLEŞMELER
+
+FİNANSAL HAREKETLER
+ ├── N:1 PROJELER
+ ├── N:1 TİCARET BACAĞI
+ ├── N:1 BELGELER
+ ├── N:1 KREDİLER
+ ├── N:1 GERİ ÖDEME PLANI
+ ├── N:1 KİRA VE TAHSİLAT PLANI
+ └── N:1 KUR TAKİBİ
+
+VARLIKLAR
+ ├── 1:0..1 MAKİNELER
+ ├── 1:N TAHSİSLER
+ └── N:N BELGELER
+
+GÜMRÜK İŞLEMLERİ
+ └── N:1 MEVZUAT ORANLARI
+```
+
+Not: Bu harita hedef ilişki tasarımıdır. Mevcut Baserow ilişkilerinin tamamı bugün bu şekilde dolu değildir.
+
+---
+
+# 12. Ayrı tablo açılmayacak konular
+
+Tablo disiplini gereği aşağıdakiler için şu aşamada ayrı tablo açılmasını önermiyorum:
+
+| Öneri                              | Neden açılmıyor?                                                |
+| ---------------------------------- | --------------------------------------------------------------- |
+| Modüller                           | Mevcut select alanları başlangıç için yeterli                   |
+| Modül Bağımlılıkları               | Önce mevcut kalıp/koşul motoru test edilmeli                    |
+| Proje Modülleri                    | `Projeler.Etkin Süreç Modülleri` alanı yeterli başlangıç çözümü |
+| Kalıp Başlıkları                   | Proje Türü + kalıp sürümü ile ilk sürüm yönetilebilir           |
+| Faturalar                          | `Belgeler` fatura başlığı olarak kullanılabilir                 |
+| Ülke başına ayrı mevzuat tabloları | Tek `Mevzuat Oranları` tablosu kullanılmalı                     |
+| Her proje için ayrı süreç tablosu  | Kalıp ve proje adımı kayıtları kullanılmalı                     |
+| Her ticaret bacağı için ayrı tablo | `Ticaret Bacakları` kayıtları kullanılmalı                      |
+
+Personel, depo stokları, çalışan vardiyaları, emtia kalite laboratuvar sonuçları ve ortak kaynak kapasitesi gibi konular ayrı bir alan modeline ihtiyaç duyabilir. Ancak ilk pilotlarda somut ihtiyaç ve veri ilişkisi görülmeden yeni tablolar açılmamalıdır.
+
+---
+
+# 13. Uygulama sırası
+
+Bu tasarımın doğrudan canlıya uygulanması önerilmez. Sıralı geçiş gerekir.
+
+## Aşama 1 — Tasarımın kabulü
+
+- Mevcut tablo/alan/ilişki haritası onaylanır.
+- Altı yeni tablo önerisi ayrı ayrı değerlendirilir.
+- Incoterm, rol, dal ve kalıp sürümü kararları netleştirilir.
+- İki pilotun masa başı modeli hazırlanır.
+
+## Aşama 2 — Süreç motoru
+
+- Süreç düğümlerinin anlamı doğrulanır.
+- Modül sınıflandırması yapılır.
+- Kalıp satırlarının koşulları makine tarafından okunabilir hale getirilir.
+- Önceki adım ve birleşme kuralları belirlenir.
+- Kanıt ve onay politikaları tanımlanır.
+- Kalıp sürümü ve proje snapshot mekanizması kurulur.
+
+## Aşama 3 — Ticari model
+
+- Ticaret bacakları oluşturulur.
+- Proje tarafları gerçek ticari rollere bağlanır.
+- Sözleşmeler ticari bacaklarla eşleştirilir.
+- Fatura, lot, sevkiyat ve gümrük dağılımları test edilir.
+
+## Aşama 4 — Finans ve referans verisi
+
+- Finansal hareketler oluşturulur.
+- Kısmi tahsilat ve ödeme senaryoları test edilir.
+- Kur kaydı ve tarihsel kur kullanımı doğrulanır.
+- Mevzuat oranlarının resmi kaynak ve geçerlilik tarihleri kontrol edilir.
+- Hukuk/vergi/gümrük onay kapıları tanımlanır.
+
+## Aşama 5 — Varlık ve operasyon
+
+- Varlıklar tablosu kurulur.
+- Makineler ve Tahsisler bağlantıları test edilir.
+- Varlık mülkiyet ve kullanım geçmişi doğrulanır.
+- Diğer varlık türleri pilot ihtiyacına göre genişletilir.
+
+## Aşama 6 — Dashboard ve otomasyon
+
+- Apps Script süreç koşullarını deterministik biçimde değerlendirir.
+- Finansal hareketlerden rapor sonuçları üretilir.
+- Dashboard önceden hesaplanmış sonuçları okur.
+- Günlük kontrol, veri bütünlüğü ve senkron raporları oluşturulur.
+- AI bulunmadığında da normal operasyon devam eder.
+
+## Aşama 7 — Git ve SYS
+
+- Canlı Baserow şeması Git envanteriyle eşitlenir.
+- Mimari belge Git'te sürümlenir.
+- Değişiklikler ayrı dalda hazırlanır.
+- Test sonuçları SYS-006'ya gerçek kanıtla kaydedilir.
+- Kararlar SYS-005'e, görevler mevcut SYS-008 görevlerine işlenir.
+- Git main'e doğrudan yazılmaz.
+
+---
+
+# 14. Kabul testleri
+
+Mimari ancak aşağıdaki testler geçtikten sonra uygulamaya hazır sayılmalıdır.
+
+1. Aynı proje içinde en az iki farklı ticaret bacağı farklı Incoterm ve para birimiyle çalışabilmeli.
+2. Aynı firma aynı projede birden fazla rol üstlenebilmeli.
+3. Aynı firma farklı projelerde farklı rollerde bulunabilmeli.
+4. Bir fatura birden fazla lota dağıtılabilmeli.
+5. Bir lot birden fazla sevkiyata bölünebilmeli.
+6. Bir sevkiyat birden fazla lot taşıyabilmeli.
+7. Ticari dağılımların toplam miktarı ve tutarı kaynak fatura/lot/sevkiyatla mutabık olmalı.
+8. EXW, FCA, CIF, CIP, CPT, DAP, DPU, DDP, FAS, FOB ve CFR koşulları için süreç dalları ayrı test edilmeli.
+9. `(A VE B) VE (C VEYA D)` bağımlılığı doğru değerlendirilmelidir.
+10. Koşulu sağlanmayan dal oluşturulmamalı.
+11. Açılmış dal kapatıldığında geçmiş adımlar silinmemeli.
+12. Kalıp sürümü değişince eski proje adımları değişmemeli.
+13. `Uygulanmaz` adımlar ilerleme paydasından çıkarılmalı.
+14. `Engelli` ve `Başarısız` adımlar tamamlanmış sayılmamalı.
+15. Tamamlanma kanıtı zorunlu adımlarda belge olmadan tamamlanma engellenmeli.
+16. Kanıtsız tamamlanma istisnası yetkili onay ve gerekçe ile kaydedilmeli.
+17. Süreç adımı tamamlanması finansal hareket oluşturmamalı.
+18. Kısmi tahsilat ve ödeme ayrı finansal hareketlerle izlenmeli.
+19. Aynı banka işlemi tekrar işlendiğinde mükerrer kayıt engellenmeli.
+20. Yanlış finansal kayıt silinmeden ters kayıtla düzeltilebilmeli.
+21. Kur değişince geçmiş işlemin raporlama tutarı değişmemeli.
+22. Vergi oranı geçerlilik tarihi dışında otomatik uygulanmamalı.
+23. Hukuk/vergi/gümrük onayı olmadan ilgili işlem onaylı sayılmamalı.
+24. Demo kayıtlar gerçek projeye dönüştürülürken demo kayıtlar değişmemeli.
+25. İki ayrı proje arasında firma, sözleşme, finansman, lot, sevkiyat, belge veya süreç adımı bağlantısı sızmamalı.
+26. Proje arşive alındığında silinmemeli ve raporlanmaya devam etmeli.
+27. AI kapalıyken süreç, finans ve dashboard hesapları çalışmaya devam etmeli.
+28. Bağımsız bir AI veya insan yalnızca SYS/Git/Baserow kaynaklarıyla aynı mimariyi anlayabilmeli.
+
+---
+
+# 15. Mevcut açık kararlar
+
+Aşağıdaki konular teknik tasarımda öneri olarak ele alınmıştır; kullanıcı kararı yerine geçmez.
+
+1. CN-13 kira/tahsilat ve bakım adımının A/B/C/D çıkış modellerine göre bölünmesi.
+2. CN-08/CN-15 gümrük işlerinin EXW koşulunda nasıl ayrılacağı.
+3. CN-19 alıcı sigortası koşulunda DAP'ın tutulup tutulmayacağı.
+4. CN-20 teslim ve boşaltma kanıtlarının ayrılması.
+5. “Sınır Teslimi” ifadesinin yerel teslim terimi olarak tutulması.
+6. CPT/DPU/FAS/CFR için eksik koşullu süreçlerin tanımlanması.
+7. SINOMACH/SPC gibi firma adlarının görev fonksiyonundan ayrılması.
+8. K57'ye özel isimlerin genel kütüphane yerine proje parametresi olması.
+9. Hangi süreç adımlarında belge kanıtının zorunlu olacağı.
+10. Kalıp sürümünün proje oluşturulurken sabitlenmesi.
+11. Proje dallarının `Proje Dalları` üzerinden yönetilmesi; `Üst Proje` alanının bağımsız alt projeler için kullanılması.
+12. `Proje Tarafları.Pay Oranı (%)` alanının rol oranı mı, ortaklık payı mı olduğunun belirlenmesi. Bu netleşmeden kullanılmamalıdır.
+13. Incoterm'in ticaret bacağı düzeyinde tek doğruluk kaynağı olması.
+14. `Uygulanmaz` ve `İptal` ilerleme formüllerinin test edilmesi.
+15. Altı yeni tablonun açılması ve alan eklemelerinin ayrı uygulama onayına bağlanması.
+
+---
+
+# 16. Nihai teknik sonuç
+
+CIN EXIM'in mevcut Baserow yapısı tamamen yeniden yazılmamalıdır. Çünkü mevcut tabloların önemli bölümü kullanılabilir bir iş çekirdeği oluşturuyor.
+
+Bununla birlikte mevcut model, çoklu ticaret bacağı, fatura-lot-sevkiyat dağılımı, genel finansal hareket, sektörler arası varlık, mevzuat referansı ve değişmez süreç geçmişi açısından eksiktir.
+
+Bu tasarımın önerdiği nihai yaklaşım:
+
+- Mevcut 55 tablo korunur.
+- Beş süreç tablosu yeni mimarinin çekirdeği olarak kullanılır.
+- Mevcut iş tabloları yeni ilişki alanlarıyla genişletilir.
+- Yalnızca altı yeni tablo önerilir: `Ticaret Bacakları`, `Ticari Dağılımlar`, `Finansal Hareketler`, `Proje Olay Günlüğü`, `Varlıklar`, `Mevzuat Oranları`.
+- Ayrı modül, fatura, kalıp başlık, ülke ve proje tabloları açılmaz.
+- Gerçek finansal hareketler süreç adımlarından bağımsız tutulur.
+- Proje ve süreç geçmişi silinmez.
+- Senaryo ve gerçek veri ayrımı korunur.
+- Uygulama motoru deterministik çalışır; AI yalnızca destekleyici rol üstlenir.
+
+**Bu belge alan ve ilişki seviyesinde teknik tasarım önerisidir; henüz canlıya uygulanmış veya test edilmiş sistem değildir.**
+
+## **Son değerlendirmem**
+
+Bu belge artık genel bir mimari talimatı değil; mevcut Baserow tablolarına dayalı teknik tasarımın ilk tam sürümüdür. Fakat özellikle altı yeni tablo önerisinin ve mevcut alan eklemelerinin her biri, kullanıcı onayı olmadan canlıya uygulanmayacak.
+
+Bir sonraki doğru iş, bu tasarımı iki pilotta — Rusya'dan Kazakistan'a buğday ve Çin makine/leasing — kayıt bazında sınamaktır. Böylece gereksiz alan veya tablo açmadan önce hangi ilişkilerin gerçekten gerektiğini kanıtlayabiliriz.
+
+Canlı Baserow, SYS kayıtları veya Git üzerinde bu yanıt kapsamında hiçbir değişiklik yapmadım. Git'teki V4/V4.1 taslakları da `main`e alınmış değildir.
+
+Kaynak belgeler: [Git main mimari belgesi v0.5](https://github.com/ahm345/CIN-EXIM-SYSTEM/blob/main/01_SYSTEM_TREE/MASTER_SYSTEM_ARCHITECTURE.md?utm_source=chatgpt.com) · [GPT V4 taslağı](https://github.com/ahm345/CIN-EXIM-SYSTEM/blob/ai/gpt/surec-mimari-v4-20261210/01_SYSTEM_TREE/PROCESS_ARCHITECTURE_DESIGN_v4_DRAFT.md?utm_source=chatgpt.com) · [Claude V4.1 incelemesi](https://github.com/ahm345/CIN-EXIM-SYSTEM/blob/ai/claude/surec-mimari-v4-1-devir-20261210/01_SYSTEM_TREE/PROCESS_ARCHITECTURE_v4_1_CLAUDE_EKLER.md?utm_source=chatgpt.com).&#x20;
