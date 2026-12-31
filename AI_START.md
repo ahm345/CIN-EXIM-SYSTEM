@@ -111,6 +111,7 @@ Adımlar ve etki analizi şablonu: `05_AI_PROTOCOLS/FEATURE_REQUEST_WORKFLOW.md`
 | `05_AI_PROTOCOLS/GIT_ACCESS.md` | Bu depoya AI'lar nasıl girer, kim yazabilir (sır içermez); public/private durumu |
 | `06_TASKS_AND_HANDOVER/BLOCKED_BY_MISSING_INFO.md` | Bilgi yüzünden duran işler (anlık görüntü) |
 | `06_TASKS_AND_HANDOVER/LOG_ARCHIVE/` | Arşivlenmiş log satırları |
+| `01_SYSTEM_TREE/SAHA_DIL_CRM_KOMISYON_GEREKSINIMLERI.md` | Saha, çok dil, dış katılımcı, CRM, tedarik, finans, komisyon ve dosya yükleme gereksinimleri (TASLAK, onaysız); görev SYS-008 `TASK-SAHA-001` |
 
 | Komut (depo kökünden) | Ne yapar |
 |---|---|

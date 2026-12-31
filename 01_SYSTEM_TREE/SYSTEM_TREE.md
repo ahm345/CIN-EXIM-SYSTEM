@@ -60,6 +60,8 @@ Alan ayrıntısı: `02_DATABASE_SCHEMA/TABLES.md`.
 
 Süreç veya proje mimarisi işinde: SYS-005 `DEC-SYS-039` (ilkeler) → `01_SYSTEM_TREE/PROCESS_ARCHITECTURE_v1_1_ANA_BELGE.md` (bekleyen kararlar §4) → `01_SYSTEM_TREE/PROCESS_REVIZYON_KURALLARI.md` (onaylı, `DEC-SYS-040`).
 
+Saha, dil, CRM, finans, komisyon ve dosya gereksinimleri (taslak, onaysız): `01_SYSTEM_TREE/SAHA_DIL_CRM_KOMISYON_GEREKSINIMLERI.md`
+
 ## Henüz olmayanlar (öneri; onaysız kurma, ikizini yaratma)
 
 - Grup firması işareti ve ödeyen/alan bazlı tek finansal hareket tablosu (grup kârı için)
